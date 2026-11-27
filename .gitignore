@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+.env.txt
+
+# Rebuildable outputs (free to regenerate)
+Episode*.mp4
+*.tmp.mp4
+build/
+preview/
+build_log*.txt
+photos_review_sheet.jpg
+vid_*.jpg
+
+# Downloaded / regenerable tools
+voices/
+audio/tts/
+node_modules/
+.vercel/
+
+# Third-party footage (not ours to store or share)
+photos/Pan down the main gallery.mp4
+
+# KEEP (paid assets): audio/eleven/ (voice lines), avatar/*.mp4 (Handler clips)

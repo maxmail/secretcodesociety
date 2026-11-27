@@ -1,0 +1,237 @@
+{
+  "case": "02",
+  "title": "THE COFFEE SHOP CLUE",
+  "output": "Episode02_The_Coffee_Shop_Clue.mp4",
+  "photos_dir": "photos/ep02",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "INN",
+  "dial_key": 12,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Stein gallery wide",
+      "photo_note": "Long row of stein cases, wide. Vertical.",
+      "say": "Agents. Handler here. You cracked the first clue. The word was hotel.",
+      "show": "Agents. *Handler* here. You cracked it: *HOTEL*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_stein_gallery",
+      "photo_label": "Stein gallery",
+      "photo_note": "Long row of stein cases.",
+      "label": "BEER STEIN COLLECTION",
+      "say": "The trail leads to the old Mason Hotel coffee shop, where Mr. Davis once displayed his steins.",
+      "show": "The trail leads to the old *Mason Hotel coffee shop*, where Mr. Davis once displayed his *steins*.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_big_stein",
+      "photo_label": "Family-size stein",
+      "photo_note": "The largest stein, close.",
+      "label": "FAMILY-SIZE STEIN",
+      "say": "Some of these steins are huge. Big enough for a whole family to share.",
+      "show": "Some of these steins are *huge*. Big enough for a whole *family* to share.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_stein_lid",
+      "photo_label": "Ornate lid",
+      "photo_note": "Lid or German inscription, close.",
+      "label": "MADE IN GERMANY",
+      "say": "Most came from Germany, with hinged lids, and pictures molded right into them.",
+      "show": "Most came from *Germany*, with hinged lids and pictures molded right into them.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_stein_row",
+      "photo_label": "Steins on a shelf",
+      "photo_note": "A shelf of steins, one spot empty or turned.",
+      "label": "INSIDE A LID",
+      "say": "But tucked inside one lid, we found another note.",
+      "show": "But tucked inside one lid, we found another *note*...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "YOU'LL NEVER",
+            "FIND THE",
+            "LEDGER."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_stein_placard",
+      "photo_label": "Collection placard",
+      "photo_note": "Placard showing the stein count.",
+      "label": "THE NUMBERS",
+      "say": "Mr. Davis collected about twelve hundred steins. Drop the zeros, and your number is twelve.",
+      "show": "Mr. Davis collected about *1,200 steins*. Drop the zeros, and your number is *12*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "12",
+          "sub": "DROP THE ZEROS",
+          "at_word": "your number is",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "CODED CLUE #2",
+      "say": "Set your dial so A lines up with twelve. Then, decode the Eraser's next clue.",
+      "show": "Set your dial so *A* lines up with *12*. Then decode the Eraser's next clue.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #2",
+          "code": "20 · 25 · 25",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Crack it, and meet me at the next stop. Handler out.",
+      "show": "Crack it, and meet me at the *next stop*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: CASE FILE 03"
+        }
+      ]
+    }
+  ]
+}

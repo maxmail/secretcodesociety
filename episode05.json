@@ -1,0 +1,237 @@
+{
+  "case": "05",
+  "title": "THE SECRET SONG",
+  "output": "Episode05_The_Secret_Song.mp4",
+  "photos_dir": "photos/ep05",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "OCTAVE",
+  "dial_key": 19,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Music box area",
+      "photo_note": "Music box area, wide.",
+      "say": "Agents. The word was tale. Now listen closely. The next clue is hidden in a song.",
+      "show": "Agents. The word was *TALE*. Listen closely: the next clue is hidden in a *song*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_music_boxes",
+      "photo_label": "Music boxes",
+      "photo_note": "Music box area, wide.",
+      "label": "MUSIC BOXES",
+      "say": "Before radios, families played music on boxes like these.",
+      "show": "Before radios, families played music on *boxes* like these.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_cylinder",
+      "photo_label": "Pinned cylinder",
+      "photo_note": "The pinned cylinder, close.",
+      "label": "THE PINNED CYLINDER",
+      "say": "Tiny pins on a spinning cylinder pluck metal teeth, one note at a time.",
+      "show": "Tiny *pins* on a spinning cylinder pluck metal *teeth*, one note at a time.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_comb",
+      "photo_label": "The comb",
+      "photo_note": "The metal comb (teeth), close.",
+      "label": "AN EARLY PROGRAM",
+      "say": "The pins are a code for the song. Change the pins, and you change the music.",
+      "show": "The pins are a *code* for the song. Change the pins, and you change the *music*.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_music_case",
+      "photo_label": "Decorated case",
+      "photo_note": "A decorated music box case.",
+      "label": "A CHANGED SONG",
+      "say": "Somebody changed the pins in one box. And left this.",
+      "show": "Somebody changed the pins in one box. And left *this*...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "CAN YOU",
+            "HEAR ME",
+            "NOW?"
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_music_label",
+      "photo_label": "Era label",
+      "photo_note": "Label giving the era.",
+      "label": "THE NUMBERS",
+      "say": "These music boxes come from the nineteenth century. Your number is nineteen.",
+      "show": "These music boxes come from the *19th century*. Your number is *19*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "19",
+          "sub": "THE 19TH CENTURY",
+          "at_word": "Your number is",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "CODED CLUE #5",
+      "say": "Set your dial so A lines up with nineteen. Then, decode the next clue.",
+      "show": "Set your dial so *A* lines up with *19*. Then decode the next clue.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #5",
+          "code": "7 · 21 · 12 · 19 · 14 · 23",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Crack it, and meet me at the next stop. Handler out.",
+      "show": "Crack it, and meet me at the *next stop*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: CASE FILE 06"
+        }
+      ]
+    }
+  ]
+}

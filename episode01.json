@@ -1,0 +1,244 @@
+{
+  "case": "01",
+  "title": "THE MISSING LEDGER",
+  "output": "Episode01_The_Missing_Ledger.mp4",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "scenes": [
+    {
+      "photo": "shot01_museum_exterior",
+      "photo_label": "Museum exterior",
+      "photo_note": "Front of the J.M. Davis museum. Wide, vertical, good light.",
+      "say": "Agents. This is Handler. We have a situation.",
+      "show": "Agents. This is *Handler*. We have a situation.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "CLASSIFIED",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "shot02_museum_gallery",
+      "photo_label": "Gallery wide shot",
+      "photo_note": "Long view down the main gun gallery rows. Vertical.",
+      "label": "J.M. DAVIS ARMS & HISTORICAL MUSEUM\nCLAREMORE, OKLAHOMA",
+      "say": "This is the J. M. Davis Arms and Historical Museum, in Claremore, Oklahoma.",
+      "show": "This is the *J.M. Davis* Arms & Historical Museum in *Claremore, Oklahoma*.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "shot03_mason_hotel",
+      "photo_label": "Mason Hotel (archival)",
+      "photo_note": "Archival photo of the Mason Hotel or its lobby. Ask museum staff.",
+      "label": "1929 · MASON HOTEL LOBBY",
+      "say": "In nineteen twenty-nine, Mr. Davis put ninety-nine guns on display, in the lobby of his Mason Hotel.",
+      "show": "In *1929*, Mr. Davis put *99 guns* on display in the lobby of his *Mason Hotel*.",
+      "zoom": [
+        1.02,
+        1.02
+      ],
+      "pan": [
+        [
+          0.22,
+          0.5
+        ],
+        [
+          0.78,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "shot04_guest_ledger",
+      "photo_label": "Guest ledger (prop)",
+      "photo_note": "An old ledger book, open, handwriting visible. A staged prop is fine.",
+      "label": "EVIDENCE · GUEST LEDGER",
+      "say": "Visitors signed his guest ledger. Page after page of history.",
+      "show": "Visitors signed his *guest ledger*. Page after page of *history*.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.4,
+          0.52
+        ]
+      ]
+    },
+    {
+      "photo": "shot05_empty_case",
+      "photo_label": "Empty display case",
+      "photo_note": "A case or shelf with an obvious gap where the ledger was.",
+      "label": "LAST NIGHT",
+      "say": "Last night, that ledger vanished. All we found was this.",
+      "show": "Last night, that ledger *vanished*. All we found was this...",
+      "hold": 3.4,
+      "zoom": [
+        1.12,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "HISTORY IS",
+            "EASY TO",
+            "ERASE."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ],
+      "pan": [
+        [
+          0.4,
+          0.52
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ]
+    },
+    {
+      "photo": "shot06_davis_portrait",
+      "photo_label": "J.M. Davis portrait",
+      "photo_note": "The J.M. Davis portrait in the museum, framed tight.",
+      "label": "J.M. DAVIS",
+      "say": "To follow the trail, you need one number. J. M. Davis got his first gun at age seven.",
+      "show": "To follow the trail, you need *one number*. J.M. Davis got his first gun at age *seven*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.4
+        ],
+        [
+          0.48,
+          0.3
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "7",
+          "sub": "REMEMBER THIS NUMBER",
+          "at_word": "seven",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "shot07_decoder_dial",
+      "photo_label": "Decoder on a desk",
+      "photo_note": "Your decoder medallion on wood or paper. Later: a clip of the dial turning.",
+      "label": "CODED CLUE #1",
+      "say": "Here's the Eraser's first clue. Turn your dial until A lines up with that number. Then, crack the code.",
+      "show": "Here's the Eraser's first clue. Turn your dial until *A* lines up with *that number*. Then crack the code.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #1",
+          "code": "14 · 21 · 26 · 11 · 18",
+          "dial": "SET DIAL:  A = ?",
+          "sfx": "whoosh",
+          "at_word": "crack"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36
+    },
+    {
+      "photo": "shot08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Cork board or desk with photos, string, and notes. A staged prop.",
+      "say": "Solve it, and you'll know where we search next. Handler out.",
+      "show": "Solve it, and you'll know where we search *next*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: CASE FILE 02"
+        }
+      ]
+    }
+  ],
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb"
+}

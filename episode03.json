@@ -1,0 +1,237 @@
+{
+  "case": "03",
+  "title": "THE WARTIME CODE",
+  "output": "Episode03_The_Wartime_Code.mp4",
+  "photos_dir": "photos/ep03",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "SPY",
+  "dial_key": 17,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Poster wall",
+      "photo_note": "WWI poster wall, wide.",
+      "say": "Agents. The word was inn. And the Eraser's trail leads to a wall of wartime posters.",
+      "show": "Agents. The word was *INN*. The trail leads to a wall of *wartime posters*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_poster_wall",
+      "photo_label": "Poster wall",
+      "photo_note": "WWI poster wall, wide.",
+      "label": "WORLD WAR I POSTERS",
+      "say": "During World War One, posters like these asked Americans to help win the war.",
+      "show": "During *World War I*, posters like these asked Americans to help win the war.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_poster_1917",
+      "photo_label": "1917 poster",
+      "photo_note": "A poster or label dated 1917.",
+      "label": "1917",
+      "say": "In nineteen seventeen, the United States joined the war.",
+      "show": "In *1917*, the United States joined the war.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_poster_detail",
+      "photo_label": "Poster close-up",
+      "photo_note": "Poster with strong graphics or slogan.",
+      "label": "THE ZIMMERMANN TELEGRAM",
+      "say": "One reason was a secret German telegram. British codebreakers cracked it, and shared it with America.",
+      "show": "One reason was a secret German *telegram*. British *codebreakers* cracked it and shared it with America.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_wwi_artifact",
+      "photo_label": "WWI artifact",
+      "photo_note": "A helmet, medal, or letter nearby.",
+      "label": "CODEBREAKERS",
+      "say": "Cracking one code changed history. The Eraser left us this.",
+      "show": "Cracking one code *changed history*. The Eraser left us this...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "CRACK THIS",
+            "ONE, IF",
+            "YOU CAN."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_poster_label",
+      "photo_label": "Dated label",
+      "photo_note": "Label or poster with 1917 on it.",
+      "label": "THE NUMBERS",
+      "say": "Your number is the year America joined the war. Nineteen seventeen. Use the last two digits: seventeen.",
+      "show": "Your number: the year America joined the war, *1917*. Use the last two digits: *17*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "17",
+          "sub": "LAST TWO DIGITS",
+          "at_word": "Use the last",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "CODED CLUE #3",
+      "say": "Set your dial so A lines up with seventeen. Then, decode the next clue.",
+      "show": "Set your dial so *A* lines up with *17*. Then decode the next clue.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #3",
+          "code": "9 · 6 · 15",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Crack it, and meet me at the next stop. Handler out.",
+      "show": "Crack it, and meet me at the *next stop*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: CASE FILE 04"
+        }
+      ]
+    }
+  ]
+}

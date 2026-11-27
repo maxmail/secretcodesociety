@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Code Society | Crack the code. Discover the history.</title>
+<meta name="description" content="Short museum mysteries for young agents. Watch an episode, crack the coded clue with your decoder, and discover real history. Free printable decoder.">
+<meta property="og:title" content="Secret Code Society">
+<meta property="og:description" content="Crack the code. Discover the history. Short museum mysteries for young agents, with a free printable decoder.">
+<meta property="og:image" content="/img/handler.jpg">
+<link rel="icon" href="/img/favicon.png">
+<style>
+@font-face{font-family:"Anton";src:url(/fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fonts/Montserrat-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Typewriter";src:url(/fonts/AnonymousPro-Bold.ttf) format("truetype");font-display:swap}
+:root{
+  --ink:#141210; --panel:#221d18; --brass:#d4a63a; --brass-deep:#a97f22;
+  --paper:#f2e6c9; --signal:#b3261e; --muted:#b8ab8f;
+  --display:"Anton",Impact,sans-serif; --body:"Montserrat",system-ui,sans-serif; --type:"Typewriter",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brass)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--paper)}
+h3{font-size:1.6rem}
+p{margin:.8rem 0;max-width:62ch}
+.btn{display:inline-block;font-family:var(--body);font-weight:800;font-size:1rem;text-decoration:none;padding:.95rem 1.4rem;border-radius:6px;border:2px solid var(--brass)}
+.btn-primary{background:var(--brass);color:var(--ink)}
+.btn-primary:hover{background:#e3b94f}
+.btn-ghost{color:var(--paper);background:transparent}
+.btn-ghost:hover{background:rgba(212,166,58,.12)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.mark{display:flex;align-items:center;gap:.7rem;font-family:var(--display);font-size:1.35rem;color:var(--paper);text-decoration:none}
+.mark img{width:40px;height:40px;border-radius:50%;border:2px solid var(--brass)}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:1.4rem;font-weight:600;font-size:.95rem}
+.top nav a:hover{color:var(--paper)}
+@media (max-width:720px){.top nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:4px solid var(--brass)}
+.hero::before{content:"";position:absolute;inset:0;background:url(/img/caseboard.jpg) center/cover;opacity:.16;filter:blur(2px)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:3rem;align-items:center;padding:3.5rem 0 4.5rem}
+.hero h1{font-size:clamp(3.6rem,10vw,7.4rem);line-height:.92;color:var(--paper)}
+.hero h1 span{display:block;color:var(--brass)}
+.hero .lede{font-size:1.2rem;margin-top:1.4rem;max-width:34ch}
+.hero .actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.handler{position:relative;justify-self:center;width:min(380px,100%)}
+.handler img{border-radius:50%;border:8px solid var(--brass);box-shadow:0 0 0 10px rgba(212,166,58,.15)}
+.badge{position:absolute;left:-8%;bottom:4%;background:var(--paper);color:var(--ink);font-family:var(--type);font-size:.95rem;padding:.7rem 1rem;transform:rotate(-4deg);box-shadow:0 8px 24px rgba(0,0,0,.45);border-top:5px solid var(--signal)}
+.badge strong{display:block;font-family:var(--display);font-weight:400;font-size:1.4rem;letter-spacing:.02em}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr;gap:2.2rem;padding-top:1.5rem}.handler{width:min(300px,80%)}.badge{bottom:-12%;left:-6%}}
+
+section{padding:5rem 0}
+.intro{color:var(--muted);font-size:1.1rem}
+
+/* decoder lab */
+.lab{background:var(--paper);color:var(--ink)}
+.lab h2{color:var(--ink)}
+.lab .intro{color:#5a4f3c}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2.2rem}
+@media (max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.wheel{width:min(440px,100%);margin-inline:auto}
+.wheel svg{width:100%;height:auto;display:block}
+#dial{transition:transform .45s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 160px}
+.card{background:#fffaf0;border-top:6px solid var(--signal);padding:1.6rem;box-shadow:0 10px 30px rgba(60,40,10,.18);font-family:var(--type)}
+.card h3{font-family:var(--display);color:var(--signal);font-size:1.8rem}
+.code{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.04em;margin:.4rem 0 1rem;color:var(--ink)}
+.keyrow{display:flex;align-items:center;gap:.8rem;margin:1rem 0;font-size:1.05rem}
+.keyrow button{width:44px;height:44px;font-size:1.4rem;font-weight:800;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.keyrow button:hover{background:var(--ink);color:var(--paper)}
+.keyval{font-family:var(--display);font-size:1.8rem;min-width:5.5ch;text-align:center}
+.answer{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.answer input{flex:1;min-width:10ch;font-family:var(--type);font-size:1.3rem;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:6px;background:#fff;text-transform:uppercase;letter-spacing:.15em}
+.answer button{font-family:var(--body);font-weight:800;padding:.6rem 1.1rem;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+#result{min-height:1.6em;margin-top:.8rem;font-weight:700}
+.ok{color:#2d6a2d}.no{color:var(--signal)}
+
+/* how a season works: real sequence */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{border-left:4px solid var(--brass);padding-left:1.2rem}
+.step h3{color:var(--paper);display:flex;gap:.7rem;align-items:baseline}
+.step h3::before{counter-increment:s;content:counter(s);color:var(--brass);font-size:2.4rem}
+.step p{color:var(--muted)}
+
+/* season case file */
+.season{background:var(--panel)}
+.files{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.files li{background:var(--paper);color:var(--ink);padding:1.1rem 1.2rem 1.2rem;position:relative;font-family:var(--type);font-size:.95rem;line-height:1.45}
+.files li:nth-child(odd){transform:rotate(-.6deg)}.files li:nth-child(even){transform:rotate(.5deg)}
+.files .n{font-family:var(--display);color:var(--signal);font-size:1rem;letter-spacing:.04em}
+.files strong{display:block;font-family:var(--display);font-weight:400;font-size:1.45rem;margin:.15rem 0 .3rem;letter-spacing:.01em}
+.soon{margin-top:1.6rem;color:var(--muted)}
+
+/* two columns */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:2.5rem}}
+.split ul{padding-left:1.1rem;margin:.8rem 0}
+.split li{margin:.35rem 0}
+.split h2{font-size:clamp(2rem,4vw,2.8rem)}
+.decoder-photo{border-radius:50%;width:min(260px,70%);margin:0 0 1.4rem;border:6px solid var(--brass)}
+
+footer{border-top:4px solid var(--brass);padding:2.5rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="/"><img src="/img/handler.jpg" alt="">Secret Code Society</a>
+      <nav aria-label="Main">
+        <a href="#try">Try the decoder</a>
+        <a href="#season">Season 1</a>
+        <a href="#families">Families &amp; teachers</a>
+        <a href="#museums">Museums</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <h1>Secret Code<span>Society</span></h1>
+        <p class="lede">Crack the code. Discover the history. Short museum mysteries for young agents, each ending with a coded clue you solve with your own decoder.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/downloads/secret-code-society-decoder.pdf" download>Download the free decoder</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+      <div class="handler">
+        <img src="/img/handler.jpg" alt="Handler, the chief of the Secret Code Society" width="640" height="640">
+        <div class="badge">Your briefing officer<strong>HANDLER</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">Try it right now, agent</h2>
+    <p class="intro">Every episode ends with a code card like this one. Turn the number wheel until the key number sits under the letter A, then read the letter above each number.</p>
+    <div class="lab-grid">
+      <div class="wheel">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Decoder wheel. Outer ring A to Z, inner ring numbers 1 to 26.">
+          <circle cx="160" cy="160" r="156" fill="#d4a63a"/>
+          <circle cx="160" cy="160" r="148" fill="#f7eed6" stroke="#141210" stroke-width="1.5"/>
+          <g id="letters" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" fill="#141210" text-anchor="middle"></g>
+          <circle cx="160" cy="160" r="118" fill="#d4a63a" stroke="#141210" stroke-width="1.5"/>
+          <g id="dial">
+            <circle cx="160" cy="160" r="114" fill="#fffaf0"/>
+            <g id="numbers" font-family="Montserrat, sans-serif" font-weight="800" font-size="14" fill="#141210" text-anchor="middle"></g>
+            <circle cx="160" cy="160" r="82" fill="none" stroke="#141210" stroke-width="1"/>
+          </g>
+          <circle cx="160" cy="160" r="60" fill="#141210"/>
+          <text x="160" y="153" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="17" fill="#f2e6c9">SECRET CODE</text>
+          <text x="160" y="175" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="17" fill="#d4a63a">SOCIETY</text>
+          <path d="M160 2 l-7 -0 l7 12 l7 -12 z" fill="#b3261e"/>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Practice clue</h3>
+        <div class="code" aria-label="Code: 5, 11, 9, 18, 24">5 · 11 · 9 · 18 · 24</div>
+        <div>Key: A = 5</div>
+        <div class="keyrow">
+          <button type="button" id="minus" aria-label="Turn dial back one">&minus;</button>
+          <div class="keyval" id="keyval" aria-live="polite">A = 1</div>
+          <button type="button" id="plus" aria-label="Turn dial forward one">+</button>
+        </div>
+        <form class="answer" id="answer">
+          <label class="sr" for="guess">Your answer</label>
+          <input id="guess" autocomplete="off" maxlength="12" placeholder="Answer">
+          <button type="submit">Check answer</button>
+        </form>
+        <div id="result" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How a season works</h2>
+    <div class="steps">
+      <div class="step"><h3>Watch an episode</h3><p>Handler takes you inside a real museum, one gallery at a time, and shares a piece of true history in under a minute.</p></div>
+      <div class="step"><h3>Crack the clue</h3><p>Each episode hides a key number in the story. Set your decoder, solve the code card, and find out where the trail leads next.</p></div>
+      <div class="step"><h3>Claim the passphrase</h3><p>The first letters of every word you decode spell a secret passphrase. Say it at the museum's front desk to close the case.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="season" id="season" aria-labelledby="season-h">
+  <div class="wrap">
+    <h2 id="season-h">Season 1: The Missing Ledger</h2>
+    <p class="intro">A guest ledger from 1929 has vanished, and a villain called The Eraser is wiping history away one page at a time. Seven episodes, filmed at a real history museum in Oklahoma.</p>
+    <ol class="files">
+      <li><span class="n">Case file 01</span><strong>The Missing Ledger</strong>A 1929 hotel lobby and the clue that starts it all.</li>
+      <li><span class="n">Case file 02</span><strong>The Coffee Shop Clue</strong>A note tucked inside a family-size stein.</li>
+      <li><span class="n">Case file 03</span><strong>The Wartime Code</strong>How cracking one telegram changed history.</li>
+      <li><span class="n">Case file 04</span><strong>Stories in Plaster</strong>Little statues that told big stories.</li>
+      <li><span class="n">Case file 05</span><strong>The Secret Song</strong>A music box with a code in its pins.</li>
+      <li><span class="n">Case file 06</span><strong>The Written Code</strong>Sequoyah and the gift of writing.</li>
+      <li><span class="n">Case file 07</span><strong>Case Closed</strong>The ledger is found, and the passphrase is yours.</li>
+    </ol>
+    <p class="soon">New episodes every week on YouTube once the season launches.</p>
+  </div>
+</section>
+
+<section id="families" aria-labelledby="fam-h">
+  <div class="wrap split">
+    <div>
+      <img class="decoder-photo" src="/img/decoder.jpg" alt="A gold 3D-printed Secret Code Society decoder wheel" width="900" height="900" loading="lazy">
+      <h2 id="fam-h">For families and teachers</h2>
+      <p>Every episode is under a minute and built around one true piece of history, so it works as a quick lesson starter or a car-ride puzzle.</p>
+      <ul>
+        <li>Practice letter-number codes, place value and simple addition</li>
+        <li>Learn real history from real museum collections</li>
+        <li>Printable decoder for every child, free for home and classroom use</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/downloads/secret-code-society-decoder.pdf" download>Download the free decoder</a></p>
+      <p class="intro">Print on cardstock, cut out both wheels, and join them with a paper brad.</p>
+    </div>
+    <div id="museums">
+      <h2>Bring a season to your museum</h2>
+      <p>Secret Code Society turns your galleries into a seven-episode mystery that sends families through your door. You share your history; we produce the episodes, the decoders and the passphrase rewards.</p>
+      <ul>
+        <li>Seven short videos about your collection, yours to share</li>
+        <li>A custom decoder for your gift shop</li>
+        <li>A passphrase reward that brings visitors to the front desk</li>
+      </ul>
+      <p><a class="btn btn-ghost" href="mailto:info@secretcodesociety.com?subject=Secret%20Code%20Society%20for%20our%20museum">Email us about your museum</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project</div>
+    <div><a href="mailto:info@secretcodesociety.com">info@secretcodesociety.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SEG = 360/26, CX = 160, CY = 160, NS = "http://www.w3.org/2000/svg";
+  function place(group, items, r, dy){
+    items.forEach(function(t,i){
+      var a = i*SEG, rad = (a-90)*Math.PI/180;
+      var el = document.createElementNS(NS,"text");
+      el.setAttribute("x", CX + r*Math.cos(rad));
+      el.setAttribute("y", CY + r*Math.sin(rad) + dy);
+      el.setAttribute("transform","rotate("+a+" "+(CX + r*Math.cos(rad))+" "+(CY + r*Math.sin(rad))+")");
+      el.textContent = t; group.appendChild(el);
+    });
+  }
+  var L=[],N=[]; for(var i=0;i<26;i++){L.push(String.fromCharCode(65+i)); N.push(String(i+1));}
+  place(document.getElementById("letters"), L, 133, 6);
+  place(document.getElementById("numbers"), N, 99, 5);
+  var key = 1, turns = 0, dial = document.getElementById("dial"), kv = document.getElementById("keyval");
+  function set(delta){
+    key = ((key - 1 + delta) % 26 + 26) % 26 + 1; turns += delta;
+    dial.style.transform = "rotate(" + (-turns*SEG) + "deg)";
+    kv.textContent = "A = " + key;
+  }
+  document.getElementById("plus").onclick = function(){ set(1); };
+  document.getElementById("minus").onclick = function(){ set(-1); };
+  document.getElementById("answer").onsubmit = function(e){
+    e.preventDefault();
+    var g = document.getElementById("guess").value.trim().toUpperCase().replace(/[^A-Z]/g,"");
+    var r = document.getElementById("result");
+    if(!g){ r.className="no"; r.textContent="Type the word you decoded, then check it."; return; }
+    if(g === "AGENT"){ r.className="ok"; r.textContent="Correct, agent. You're ready for Case File 01."; }
+    else { r.className="no"; r.textContent="Not quite. Set the dial to A = 5 and read the letter above each number."; }
+  };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

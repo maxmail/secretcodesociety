@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - CASE FILE 01: THE MISSING LEDGER
+
+[00:00:00] SCENE 1 - photo: shot01_museum_exterior
+HANDLER: Agents. This is Handler. We have a situation.
+
+[00:00:05] SCENE 2 - photo: shot02_museum_gallery
+HANDLER: This is the J. M. Davis Arms and Historical Museum, in Claremore, Oklahoma.
+
+[00:00:11] SCENE 3 - photo: shot03_mason_hotel
+HANDLER: In nineteen twenty-nine, Mr. Davis put ninety-nine guns on display, in the lobby of his Mason Hotel.
+
+[00:00:19] SCENE 4 - photo: shot04_guest_ledger
+HANDLER: Visitors signed his guest ledger. Page after page of history.
+
+[00:00:24] SCENE 5 - photo: shot05_empty_case
+HANDLER: Last night, that ledger vanished. All we found was this.
+
+[00:00:31] SCENE 6 - photo: shot06_davis_portrait
+HANDLER: To follow the trail, you need one number. J. M. Davis got his first gun at age seven.
+
+[00:00:39] SCENE 7 - photo: shot07_decoder_dial
+HANDLER: Here's the Eraser's first clue. Turn your dial until A lines up with that number. Then, crack the code.
+
+[00:00:51] SCENE 8 - photo: shot08_case_board
+HANDLER: Solve it, and you'll know where we search next. Handler out.
+

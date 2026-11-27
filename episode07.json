@@ -1,0 +1,237 @@
+{
+  "case": "07",
+  "title": "CASE CLOSED",
+  "output": "Episode07_Case_Closed.mp4",
+  "photos_dir": "photos/ep07",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "YOU",
+  "dial_key": 15,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Outlaw gallery wide",
+      "photo_note": "Outlaw & Lawman gallery, wide.",
+      "say": "Agents. The word was read. Now, the final case. Let's find that ledger.",
+      "show": "Agents. The word was *READ*. Now, the *final case*. Let's find that ledger.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_lawman_gallery",
+      "photo_label": "Outlaw & Lawman gallery",
+      "photo_note": "Gallery, wide.",
+      "label": "OUTLAW & LAWMAN GALLERY",
+      "say": "This gallery remembers the lawmen of the Old West, and the outlaws they chased.",
+      "show": "This gallery remembers the *lawmen* of the Old West, and the outlaws they chased.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_badges",
+      "photo_label": "Lawman badges",
+      "photo_note": "Badges, close.",
+      "label": "SOLVED WITH EVIDENCE",
+      "say": "Lawmen solved cases with records and careful notes. Just like you, agents.",
+      "show": "Lawmen solved cases with *records* and careful notes. Just like *you*, agents.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_ledger_found",
+      "photo_label": "Ledger found",
+      "photo_note": "Prop ledger on an archive shelf (staged with staff).",
+      "label": "THE LEDGER IS FOUND",
+      "say": "And look what we found on an archive shelf. The missing ledger, safe all along.",
+      "show": "And look what we found on an archive shelf: the *missing ledger*, safe all along.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_records",
+      "photo_label": "Old records",
+      "photo_note": "Wanted posters or old records.",
+      "label": "ONE LAST NOTE",
+      "say": "The Eraser left one last note.",
+      "show": "The Eraser left *one last note*...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "YOU CAN'T",
+            "REMEMBER",
+            "FOREVER."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_plaque",
+      "photo_label": "Dedication plaque",
+      "photo_note": "Plaque or sign with the 1969 opening.",
+      "label": "THE NUMBERS",
+      "say": "This museum opened in nineteen sixty-nine. Add six and nine. Fifteen.",
+      "show": "This museum opened in *1969*. Add 6 + 9: *15*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "15",
+          "sub": "6 + 9",
+          "at_word": "Add six",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "FINAL CLUE",
+      "say": "Set your dial so A lines up with fifteen, and decode the final word.",
+      "show": "Set your dial so *A* lines up with *15*, and decode the *final word*.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "FINAL CLUE",
+          "code": "13 · 3 · 9",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Take the first letter of every word you decoded. That's your passphrase. Bring it to the J. M. Davis Museum. Handler out.",
+      "show": "Take the *first letter* of every word you decoded. That's your *passphrase*. Bring it to the J.M. Davis Museum.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "CASE CLOSED",
+          "body": "First letter of each word = passphrase",
+          "next": "SAY IT AT THE MUSEUM"
+        }
+      ]
+    }
+  ]
+}

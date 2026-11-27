@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - CASE FILE 03: THE WARTIME CODE
+
+[00:00:00] SCENE 1 - photo: s01_title_bg
+HANDLER: Agents. The word was inn. And the Eraser's trail leads to a wall of wartime posters.
+
+[00:00:08] SCENE 2 - photo: s02_poster_wall
+HANDLER: During World War One, posters like these asked Americans to help win the war.
+
+[00:00:14] SCENE 3 - photo: s03_poster_1917
+HANDLER: In nineteen seventeen, the United States joined the war.
+
+[00:00:18] SCENE 4 - photo: s04_poster_detail
+HANDLER: One reason was a secret German telegram. British codebreakers cracked it, and shared it with America.
+
+[00:00:26] SCENE 5 - photo: s05_wwi_artifact
+HANDLER: Cracking one code changed history. The Eraser left us this.
+
+[00:00:34] SCENE 6 - photo: s06_poster_label
+HANDLER: Your number is the year America joined the war. Nineteen seventeen. Use the last two digits: seventeen.
+
+[00:00:44] SCENE 7 - photo: s07_decoder
+HANDLER: Set your dial so A lines up with seventeen. Then, decode the next clue.
+
+[00:00:54] SCENE 8 - photo: s08_case_board
+HANDLER: Crack it, and meet me at the next stop. Handler out.
+

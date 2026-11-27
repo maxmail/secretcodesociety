@@ -1,0 +1,237 @@
+{
+  "case": "04",
+  "title": "STORIES IN PLASTER",
+  "output": "Episode04_Stories_In_Plaster.mp4",
+  "photos_dir": "photos/ep04",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "TALE",
+  "dial_key": 16,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Statuary wide",
+      "photo_note": "Rogers statuary display, wide.",
+      "say": "Agents. The word was spy. And the Eraser is spying on a gallery full of little statues.",
+      "show": "Agents. The word was *SPY*. The Eraser is spying on a gallery of *little statues*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_rogers_display",
+      "photo_label": "Statuary display",
+      "photo_note": "Rogers Groups display, wide.",
+      "label": "JOHN ROGERS STATUARY",
+      "say": "These are Rogers Groups, small statues made by sculptor John Rogers in the eighteen hundreds.",
+      "show": "These are *Rogers Groups*, small statues by sculptor *John Rogers* in the 1800s.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_rogers_scene",
+      "photo_label": "Statue scene",
+      "photo_note": "One group showing faces and action.",
+      "label": "STORIES IN PLASTER",
+      "say": "Each one shows a scene from everyday life. Like a story, frozen in plaster.",
+      "show": "Each one shows a scene from everyday life. Like a *story* frozen in *plaster*.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_rogers_second",
+      "photo_label": "Second statue",
+      "photo_note": "Another group, close.",
+      "label": "IN AMERICA'S PARLORS",
+      "say": "Families bought copies for their parlors, the way we hang pictures today.",
+      "show": "Families bought copies for their *parlors*, the way we hang pictures today.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_rogers_label",
+      "photo_label": "Maker's mark",
+      "photo_note": "Label naming John Rogers or maker's mark.",
+      "label": "BEHIND A STATUE",
+      "say": "One statue was turned to face the wall. Behind it, we found this.",
+      "show": "One statue was turned to face the wall. Behind it, we found *this*...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "EVERY STORY",
+            "HAS AN",
+            "ENDING."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_claremore",
+      "photo_label": "Claremore history",
+      "photo_note": "Any museum photo of early Claremore, or the Davis portrait.",
+      "label": "THE NUMBERS",
+      "say": "Your number: Mr. Davis came to Claremore in nineteen sixteen. Take the last two digits. Sixteen.",
+      "show": "Your number: Mr. Davis came to Claremore in *1916*. Take the last two digits: *16*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "16",
+          "sub": "LAST TWO DIGITS",
+          "at_word": "Take the last",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "CODED CLUE #4",
+      "say": "Set your dial so A lines up with sixteen. Then, decode the next clue.",
+      "show": "Set your dial so *A* lines up with *16*. Then decode the next clue.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #4",
+          "code": "9 · 16 · 1 · 20",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Crack it, and meet me at the next stop. Handler out.",
+      "show": "Crack it, and meet me at the *next stop*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: CASE FILE 05"
+        }
+      ]
+    }
+  ]
+}

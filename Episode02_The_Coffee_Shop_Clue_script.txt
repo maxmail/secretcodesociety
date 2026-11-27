@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - CASE FILE 02: THE COFFEE SHOP CLUE
+
+[00:00:00] SCENE 1 - photo: s01_title_bg
+HANDLER: Agents. Handler here. You cracked the first clue. The word was hotel.
+
+[00:00:07] SCENE 2 - photo: s02_stein_gallery
+HANDLER: The trail leads to the old Mason Hotel coffee shop, where Mr. Davis once displayed his steins.
+
+[00:00:14] SCENE 3 - photo: s03_big_stein
+HANDLER: Some of these steins are huge. Big enough for a whole family to share.
+
+[00:00:19] SCENE 4 - photo: s04_stein_lid
+HANDLER: Most came from Germany, with hinged lids, and pictures molded right into them.
+
+[00:00:25] SCENE 5 - photo: s05_stein_row
+HANDLER: But tucked inside one lid, we found another note.
+
+[00:00:32] SCENE 6 - photo: s06_stein_placard
+HANDLER: Mr. Davis collected about twelve hundred steins. Drop the zeros, and your number is twelve.
+
+[00:00:40] SCENE 7 - photo: s07_decoder
+HANDLER: Set your dial so A lines up with twelve. Then, decode the Eraser's next clue.
+
+[00:00:51] SCENE 8 - photo: s08_case_board
+HANDLER: Crack it, and meet me at the next stop. Handler out.
+

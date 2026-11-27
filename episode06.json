@@ -1,0 +1,237 @@
+{
+  "case": "06",
+  "title": "THE WRITTEN CODE",
+  "output": "Episode06_The_Written_Code.mp4",
+  "photos_dir": "photos/ep06",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "decodes_to": "READ",
+  "dial_key": 13,
+  "scenes": [
+    {
+      "photo": "s01_title_bg",
+      "photo_label": "Cherokee exhibit wide",
+      "photo_note": "Cooweescoowee District exhibit, wide.",
+      "say": "Agents. The word was octave. Next, a code that isn't a secret at all. It's a way of writing.",
+      "show": "Agents. The word was *OCTAVE*. Next: a code that isn't secret at all. It's *writing*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.14,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "pan": [
+        [
+          0.63,
+          0.5
+        ],
+        [
+          0.58,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s02_cherokee_exhibit",
+      "photo_label": "Exhibit wide",
+      "photo_note": "Cooweescoowee District exhibit, wide.",
+      "label": "COOWEESCOOWEE DISTRICT",
+      "say": "This exhibit shares the history of the Cherokee people, here in northeast Oklahoma.",
+      "show": "This exhibit shares the history of the *Cherokee* people here in northeast *Oklahoma*.",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        [
+          0.5,
+          0.55
+        ],
+        [
+          0.5,
+          0.45
+        ]
+      ]
+    },
+    {
+      "photo": "s03_sequoyah",
+      "photo_label": "Sequoyah display",
+      "photo_note": "Sequoyah or syllabary display.",
+      "label": "SEQUOYAH",
+      "say": "In the eighteen twenties, a Cherokee man named Sequoyah created a way to write his language.",
+      "show": "In the *1820s*, a Cherokee man named *Sequoyah* created a way to write his language.",
+      "zoom": [
+        1.12,
+        1.02
+      ],
+      "pan": [
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "photo": "s04_syllabary",
+      "photo_label": "Syllabary chart",
+      "photo_note": "Syllabary chart, straight on (with permission).",
+      "label": "THE CHEROKEE SYLLABARY",
+      "say": "Each symbol stands for a sound. Soon, thousands of Cherokee people could read and write.",
+      "show": "Each symbol stands for a *sound*. Soon, thousands of Cherokee people could *read and write*.",
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ]
+    },
+    {
+      "photo": "s05_artifact",
+      "photo_label": "Exhibit artifact",
+      "photo_note": "An artifact staff recommend.",
+      "label": "A TORN PAGE",
+      "say": "The Eraser thinks writing can be wiped away. He left this.",
+      "show": "The Eraser thinks writing can be *wiped away*. He left this...",
+      "hold": 3.4,
+      "zoom": [
+        1.08,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "WORDS",
+            "ALWAYS",
+            "FADE."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_syllabary_detail",
+      "photo_label": "Syllabary detail",
+      "photo_note": "A closer view of the syllabary.",
+      "label": "THE NUMBERS",
+      "say": "The syllabary has eighty-five characters. Add the digits. Eight plus five is thirteen.",
+      "show": "The syllabary has *85 characters*. Add the digits: 8 + 5 = *13*.",
+      "hold": 1.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "13",
+          "sub": "8 + 5",
+          "at_word": "Eight plus five",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Reuses your decoder photo. Copy photos/shot07_decoder_dial.png here, or shoot a new angle.",
+      "label": "CODED CLUE #6",
+      "say": "Set your dial so A lines up with thirteen. Then, decode the next clue.",
+      "show": "Set your dial so *A* lines up with *13*. Then decode the next clue.",
+      "hold": 4.6,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "pan": [
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0.42
+        ]
+      ],
+      "fit": "contain",
+      "contain_width": 0.8,
+      "contain_y": 0.36,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "CODED CLUE #6",
+          "code": "4 · 17 · 13 · 16",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Reuses the case board. Copy photos/shot08_case_board.png here.",
+      "say": "Crack it, and meet me for the final case. Handler out.",
+      "show": "Crack it, and meet me for the *final case*. Handler out.",
+      "hold": 2.4,
+      "fade_out": 0.7,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "NO DECODER?",
+          "body": "Free printable in the description",
+          "next": "NEXT: THE FINAL CASE"
+        }
+      ]
+    }
+  ]
+}

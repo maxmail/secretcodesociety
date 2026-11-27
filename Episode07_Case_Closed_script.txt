@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - CASE FILE 07: CASE CLOSED
+
+[00:00:00] SCENE 1 - photo: s01_title_bg
+HANDLER: Agents. The word was read. Now, the final case. Let's find that ledger.
+
+[00:00:07] SCENE 2 - photo: s02_lawman_gallery
+HANDLER: This gallery remembers the lawmen of the Old West, and the outlaws they chased.
+
+[00:00:13] SCENE 3 - photo: s03_badges
+HANDLER: Lawmen solved cases with records and careful notes. Just like you, agents.
+
+[00:00:19] SCENE 4 - photo: s04_ledger_found
+HANDLER: And look what we found on an archive shelf. The missing ledger, safe all along.
+
+[00:00:25] SCENE 5 - photo: s05_records
+HANDLER: The Eraser left one last note.
+
+[00:00:31] SCENE 6 - photo: s06_plaque
+HANDLER: This museum opened in nineteen sixty-nine. Add six and nine. Fifteen.
+
+[00:00:39] SCENE 7 - photo: s07_decoder
+HANDLER: Set your dial so A lines up with fifteen, and decode the final word.
+
+[00:00:49] SCENE 8 - photo: s08_case_board
+HANDLER: Take the first letter of every word you decoded. That's your passphrase. Bring it to the J. M. Davis Museum. Handler out.
+
