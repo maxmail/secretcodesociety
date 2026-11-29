@@ -215,6 +215,138 @@ ZOO = {
     ],
 }
 
-for m in (MUSEUM, ZOO):
+LIBRARY = {
+    "slug": "library",
+    "mission_no": 3,
+    "mission": "The Book of Lost Codes",
+    "series": "The Library Files",
+    "host": "Librarian Quill",
+    "host_img": "img/quill.jpg",
+    "file_label": "Library File",
+    "accent": "#1f4e8c",
+    "passphrase": "BORROW RETURN",
+    "passphrase_rule": "Write the first letter of every decoded word, in order. "
+                       "Then add the final word at the end.",
+    "story": (
+        "The rarest book in the Old Oak Library, The Book of Lost Codes, has vanished from its glass "
+        "case, and the only clue is a dog-eared bookmark left by the mysterious Dog-Ear Bandit. "
+        "Librarian Quill and Hoot the owl lead students through the library in seven short episodes. "
+        "Each one teaches a real library skill and ends with a coded clue."
+    ),
+    "goals": [
+        "Use a substitution cipher: match numbers to letters with a shifting key.",
+        "Practice number sense: adding the digits of years, call numbers and degrees.",
+        "Find books on purpose: call numbers for nonfiction, author last names for fiction.",
+        "Use the catalog and read a book's record, including its call number and ISBN.",
+        "Ask good questions and understand that a library is shared: borrow, then return.",
+    ],
+    "episodes": [
+        {
+            "title": "The Missing Bookmark",
+            "about": "Librarian Quill and Hoot find the glass case empty. The rarest book is gone, "
+                     "and the only thing left is a dog-eared bookmark.",
+            "number": "Ben Franklin helped start one of America's first lending libraries in 1731. "
+                      "1 + 7 + 3 + 1 = 12.",
+            "key": 12, "word": "BADGE",
+            "qs": ["What does a library card let you do?",
+                   "Why would a town want a library that lends books for free?"],
+        },
+        {
+            "title": "The Number Trail",
+            "about": "Every nonfiction book has a call number on its spine, so books on the same "
+                     "subject sit together on the shelf.",
+            "number": "Ocean books live at call number 551. 5 + 5 + 1 = 11.",
+            "key": 11, "word": "OCEANS",
+            "qs": ["Why is it helpful to keep books on the same subject together?",
+                   "Pick a topic you love. Ask a librarian what number it lives at."],
+        },
+        {
+            "title": "Fact or Fiction?",
+            "about": "Fiction is made up and shelved in ABC order by the author's last name. "
+                     "Nonfiction is true and shelved by number.",
+            "number": "Treasure Island was first printed as a book in 1883. 1 + 8 + 8 + 3 = 20.",
+            "key": 20, "word": "REAL",
+            "qs": ["Name a fiction book and a nonfiction book you've read. How can you tell which is which?",
+                   "Treasure Island is by Robert Louis Stevenson. Where would you find it on the shelf?"],
+        },
+        {
+            "title": "The Catalog Clue",
+            "about": "The catalog lists everything a library owns. Long ago it was paper cards in "
+                     "wooden drawers. Today it is a search screen that shows each book's record.",
+            "number": "Every new book has an ID called an ISBN, and it is 13 digits long.",
+            "key": 13, "word": "RECORD",
+            "qs": ["What information would you expect to find in a book's catalog record?",
+                   "How is a library catalog like a search engine? How is it different?"],
+        },
+        {
+            "title": "Ask the Expert",
+            "about": "Librarians at the reference desk help people find answers. Asking a clear "
+                     "question is a real research skill.",
+            "number": "An owl can turn its head 270 degrees. 2 + 7 + 0 = 9.",
+            "key": 9, "word": "OWL",
+            "qs": ["What makes a good research question?",
+                   "Ask a partner a question that can't be answered with yes or no."],
+        },
+        {
+            "title": "The Oldest Secret",
+            "about": "The first libraries kept clay tablets, then scrolls. The printing press made "
+                     "books faster, so libraries could share far more of them.",
+            "number": "People began writing things down more than 5,000 years ago. Use the 5.",
+            "key": 5, "word": "WRITING",
+            "qs": ["Why might clay tablets last longer than paper?",
+                   "How did the printing press change who could own books?"],
+        },
+        {
+            "title": "Case Closed",
+            "about": "The Book of Lost Codes was never stolen. The Bandit checked it out with a "
+                     "library card and brought it back.",
+            "number": "The due date stamp said December 10. 1 + 0 = 1.",
+            "key": 1, "word": "RETURN",
+            "qs": ["Why is it important to return library books on time?",
+                   "What does it mean that a library is shared by everyone?"],
+        },
+    ],
+    "sensitivity": [
+        ("A generic library",
+         "The Old Oak Library is fictional, so the mission works with any school or public library. "
+         "Call numbers in the episodes follow the Dewey Decimal Classification that most U.S. school "
+         "and public libraries use. Your library's labels may look a little different."),
+        ("Example numbers",
+         "The ISBN shown in Library File 04, 978-1-234-56789-7, is a common example number, not a "
+         "real book. Facts are simplified for grades 3–8."),
+    ],
+    "plan": ("Ways to run the mission",
+             "The mission works in the classroom on its own, and pairs well with a visit to your "
+             "school or public library.",
+             [("In the classroom", [
+                 "One episode a day as a 5-minute lesson starter, or all seven in one 45-minute class.",
+                 "Print a decoder for each student (cardstock works best) and the Agent Log.",
+                 "Practice with the code 5 · 11 · 9 · 18 · 24 and key A = 5. The answer is AGENT.",
+              ]),
+              ("With a library visit", [
+                 "Watch Library Files 01 and 02 before the visit so students know how the decoder works.",
+                 "Use the Library Hunt sheet. Students find a call number, a fiction author, a catalog "
+                 "record and the reference desk.",
+                 "Challenge: add the digits of a call number to make a key, the way Librarian Quill does.",
+              ]),
+              ("After the mission", [
+                 "Watch Library File 07 together and reveal the passphrase: BORROW RETURN.",
+                 "Hand out Mission Complete certificates (free on secretcodesociety.com).",
+                 "Action project: help every student who doesn't have one sign up for a library card.",
+              ])]),
+    "hunt": ("Library Hunt: Agent Field Notes", [
+        ("Library card", "Ask how to get a library card. What do you need to sign up?"),
+        ("Call number", "Find a nonfiction book about animals. Write its call number."),
+        ("Fiction shelf", "Find a fiction book. Write the author's last name and where it sits."),
+        ("Catalog", "Search the catalog for a topic you like. Write one title and its call number."),
+        ("Reference desk", "Ask a librarian one question. What did you learn?"),
+        ("Old and new", "Find the oldest-looking book you can. What year was it printed?"),
+        ("Make a key", "Add the digits of any call number. Use it as a key, Quill-style."),
+    ]),
+    "extension": "<b>Library designers.</b> Design a label system for your classroom library and "
+                 "explain how a new student would find any book.",
+}
+
+for m in (MUSEUM, ZOO, LIBRARY):
     for e in m["episodes"]:
         e["code"] = enc(e["word"], e["key"])

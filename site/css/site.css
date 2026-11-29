@@ -104,6 +104,7 @@ footer a{color:var(--paper)}
 /* ---------- shared additions ---------- */
 :root{--accent:#b3261e;--accent-on-dark:#e0675e}
 body.zoo{--accent:#2f6b3a;--accent-on-dark:#7cc488}
+body.library{--accent:#1f4e8c;--accent-on-dark:#7fa8e0}
 .top{position:relative;z-index:2}
 .top nav a[aria-current="page"]{color:var(--paper);border-bottom:2px solid var(--brass)}
 .subnav{background:var(--ink);border-bottom:4px solid var(--brass)}
@@ -143,6 +144,7 @@ body.zoo{--accent:#2f6b3a;--accent-on-dark:#7cc488}
 /* case files list (dark section) */
 .files li .t{font-family:var(--body);font-size:.9rem;color:#5a4f3c;display:block;margin-top:.3rem}
 body.zoo .files .n{color:var(--accent)}
+body.library .files .n{color:var(--accent)}
 
 /* kit */
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}

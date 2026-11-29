@@ -1,4 +1,5 @@
 """Build Secret Code Society educator guides and certificates (PDF)."""
+import os
 import sys
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
@@ -10,10 +11,10 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 NextPageTemplate)
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
-from content import MUSEUM, ZOO
+from content import MUSEUM, ZOO, LIBRARY
 
-F = "/home/claude/pdffonts/"
-S = "/home/claude/scs_site/"
+F = os.environ.get("SCS_PDF_FONTS", "/home/claude/pdffonts/")
+S = os.environ.get("SCS_SITE", "/home/claude/scs_site/")
 pdfmetrics.registerFont(TTFont("Mont", F + "Montserrat-Regular.ttf"))
 pdfmetrics.registerFont(TTFont("MontSB", F + "Montserrat-SemiBold.ttf"))
 pdfmetrics.registerFont(TTFont("MontXB", F + "Montserrat-ExtraBold.ttf"))
@@ -86,7 +87,11 @@ class Boxes(Flowable):
 
 def visit_plan(m, edition, st):
     out = []
-    if m["slug"] == "museum" and edition == "jmdavis":
+    if m.get("plan"):
+        head, intro, plan = m["plan"]
+        out.append(Paragraph(head, st["h2"]))
+        out.append(Paragraph(intro, st["body"]))
+    elif m["slug"] == "museum" and edition == "jmdavis":
         out.append(Paragraph("Planning your visit to the J.M. Davis Arms &amp; Historical Museum", st["h2"]))
         out.append(Paragraph(
             "The episodes were filmed in the museum's own galleries, so students can stand where "
@@ -168,7 +173,12 @@ def visit_plan(m, edition, st):
 
 def hunt(m, edition, st):
     out = []
-    if m["slug"] == "museum":
+    if m.get("hunt"):
+        out.append(Paragraph(m["hunt"][0], st["h1"]))
+        out.append(Paragraph("Agent name: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
+        out.append(Spacer(1, 6))
+        rows = m["hunt"][1]
+    elif m["slug"] == "museum":
         title = "Gallery Hunt" if edition == "jmdavis" else "Museum Hunt"
         out.append(Paragraph(f"{title}: Agent Field Notes", st["h1"]))
         out.append(Paragraph("Agent name: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
@@ -306,7 +316,7 @@ def build_guide(m, edition, path):
         if venue:
             c.setFont("MontXB", 10); c.setFillColor(BRASS)
             c.drawString(M, H - 4.1 * inch, "SCHOOL VISIT EDITION: J.M. DAVIS ARMS & HISTORICAL MUSEUM")
-        img = S + ("img/handler.jpg" if m["slug"] == "museum" else "img/keeper_wren.jpg")
+        img = S + m.get("host_img", "img/handler.jpg" if m["slug"] == "museum" else "img/keeper_wren.jpg")
         r = 1.15 * inch
         c.drawImage(img, W - M - 2 * r, H - 3.55 * inch, 2 * r, 2 * r, mask="auto")
         c.setStrokeColor(BRASS); c.setLineWidth(3); c.rect(W - M - 2 * r, H - 3.55 * inch, 2 * r, 2 * r)
@@ -405,7 +415,7 @@ def build_guide(m, edition, path):
         "What happens to each number when the key goes up by one? Why does 27 wrap back to 1?",
         "<b>Codes in history.</b> Research one real code or writing system and present how it worked "
         "and who used it.",
-        ("<b>Object stories.</b> Choose an object from home that is older than you. Write its museum "
+        m.get("extension") or ("<b>Object stories.</b> Choose an object from home that is older than you. Write its museum "
          "label: what it is, when it was made, and the story it tells."
          if m["slug"] == "museum" else
          "<b>Adaptation design.</b> Invent an animal for your schoolyard. Give it three adaptations "
@@ -450,13 +460,18 @@ def build_certificate(m, path):
     c.line(1.3 * inch, y, 4.3 * inch, y); c.drawString(1.3 * inch, y - 16, "Date")
     c.line(c_w - 4.3 * inch, y, c_w - 1.3 * inch, y)
     c.drawString(c_w - 4.3 * inch, y - 16, f"{m['host']}, Secret Code Society")
-    img = S + ("img/handler.jpg" if m["slug"] == "museum" else "img/keeper_wren.jpg")
+    img = S + m.get("host_img", "img/handler.jpg" if m["slug"] == "museum" else "img/keeper_wren.jpg")
     c.drawImage(img, c_w / 2 - 0.55 * inch, 0.8 * inch, 1.1 * inch, 1.1 * inch, mask="auto")
     c.showPage(); c.save()
 
 
 if __name__ == "__main__":
     out = sys.argv[1]
+    if len(sys.argv) > 2 and sys.argv[2] == "library":
+        build_guide(LIBRARY, "site", f"{out}/mission-3-library-educator-guide.pdf")
+        build_certificate(LIBRARY, f"{out}/mission-3-certificate.pdf")
+        print("built library")
+        sys.exit()
     build_guide(MUSEUM, "jmdavis", f"{out}/SCS_Mission1_Educator_Guide_JM_Davis_Visit.pdf")
     build_guide(MUSEUM, "site", f"{out}/mission-1-museum-educator-guide.pdf")
     build_guide(ZOO, "site", f"{out}/mission-2-zoo-educator-guide.pdf")

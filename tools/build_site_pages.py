@@ -5,11 +5,14 @@ import html
 def h(w):
     return hashlib.sha256(("scs:" + w).encode()).hexdigest()[:16]
 
+CUR = ' aria-current="page"'
+
+
 def header(current, bg, body_class=""):
     nav = [("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
            ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues")]
     links = "\n".join(
-        f'        <a href="{u}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for u, t, k in nav)
+        f'        <a href="{u}"{CUR if k == current else ""}>{t}</a>' for u, t, k in nav)
     return links
 
 HEAD = """<!DOCTYPE html>
@@ -24,6 +27,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:image" content="{og}">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="{body_class}">
 """
@@ -94,6 +98,29 @@ MISSIONS = [
         ],
         "guide": "/downloads/mission-2-zoo-educator-guide.pdf",
         "cert": "/downloads/mission-2-certificate.pdf",
+    },
+    {
+        "slug": "library", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
+        "host": "Librarian Quill", "host_img": "/img/quill.jpg", "bg": "/img/library-caseboard.jpg",
+        "label": "Library file", "body_class": "library",
+        "lede": "The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is "
+                "a dog-eared bookmark. Librarian Quill and Hoot the owl need agents to crack codes hidden in "
+                "how libraries really work.",
+        "host_line": "Your guide: Librarian Quill",
+        "presented": None,
+        "pass": "BORROW RETURN",
+        "pass_rule": "Write the first letter of every word you decoded, in order. Then add the final word at the end.",
+        "files": [
+            ("The Missing Bookmark", "A rare book vanishes, leaving one dog-eared bookmark.", "BADGE"),
+            ("The Number Trail", "Call numbers lead the way to the ocean shelf.", "OCEANS"),
+            ("Fact or Fiction?", "A pirate story and the two halves of every library.", "REAL"),
+            ("The Catalog Clue", "Card catalogs, search screens and the 13-digit ISBN.", "RECORD"),
+            ("Ask the Expert", "The reference desk, and a wise owl named Hoot.", "OWL"),
+            ("The Oldest Secret", "Clay tablets, scrolls and the printing press.", "WRITING"),
+            ("Case Closed", "The book comes back, and the passphrase is yours.", "RETURN"),
+        ],
+        "guide": "/downloads/mission-3-library-educator-guide.pdf",
+        "cert": "/downloads/mission-3-certificate.pdf",
     },
 ]
 
@@ -248,6 +275,19 @@ def educators_page():
           <a class="btn btn-ghost" href="/missions/zoo/">Mission page</a>
         </div>
       </div>
+      <div class="guide" style="--m:#1f4e8c">
+        <span class="tag">Mission 3 &middot; The Library Files &middot; with Librarian Quill</span>
+        <h3>The Book of Lost Codes</h3>
+        <ul>
+          <li>Library skills: library cards, call numbers, fiction and nonfiction, the catalog and the reference desk</li>
+          <li>History: clay tablets, scrolls, the printing press and Ben Franklin's lending library</li>
+          <li>Pairs with a visit to any school or public library</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/downloads/mission-3-library-educator-guide.pdf" download>Download the guide</a>
+          <a class="btn btn-ghost" href="/missions/library/">Mission page</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -258,7 +298,7 @@ def educators_page():
     <div class="steps">
       <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Agent Log while you take attendance.</p></div>
       <div class="step"><h3 style="color:var(--ink)">One class period</h3><p style="color:#5a4f3c">Watch all seven episodes in about 45 minutes, decoding as you go, and finish with the passphrase.</p></div>
-      <div class="step"><h3 style="color:var(--ink)">Field trip</h3><p style="color:#5a4f3c">Watch episodes 1 and 2 before the trip, then use the field-trip sheet on site to find the real objects and animals.</p></div>
+      <div class="step"><h3 style="color:var(--ink)">Field trip</h3><p style="color:#5a4f3c">Watch episodes 1 and 2 before the trip, then use the field-trip sheet on site to find the real objects, animals and shelves.</p></div>
     </div>
     <p style="margin-top:2.5rem"><a class="btn btn-primary" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a></p>
   </div>
@@ -289,6 +329,8 @@ def educators_page():
 
 if __name__ == "__main__":
     for m in MISSIONS:
+        import os
+        os.makedirs(f"missions/{m['slug']}", exist_ok=True)
         open(f"missions/{m['slug']}/index.html", "w").write(mission_page(m))
     open("educators/index.html", "w").write(educators_page())
     print("pages written")
