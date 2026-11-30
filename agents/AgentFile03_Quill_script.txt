@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - AGENT FILE 03: LIBRARIAN QUILL
+
+[00:00:00] SCENE 1 - photo: s01_dossier
+LIBRARIAN QUILL: Agents, I'm Librarian Quill, and this is Hoot. Here's my agent file.
+
+[00:00:07] SCENE 2 - photo: s02_jumbled_letters
+LIBRARIAN QUILL: When I was a little girl, reading was hard for me. The letters jumbled, and I felt left behind.
+
+[00:00:15] SCENE 3 - photo: s03_code_book
+LIBRARIAN QUILL: Then a kind librarian handed me a book of codes. She said, reading is just cracking a code. You can do this.
+
+[00:00:25] SCENE 4 - photo: s04_reading_corner
+LIBRARIAN QUILL: I read that book three times, cover to cover. And I've loved reading ever since.
+
+[00:00:32] SCENE 5 - photo: s05_stormy_window
+LIBRARIAN QUILL: Years later, on a stormy night, an owl tapped at my library window. He had a note tied to his leg.
+
+[00:00:44] SCENE 6 - photo: s06_three_reads
+LIBRARIAN QUILL: Here's your number. I read that code book three times.
+
+[00:00:50] SCENE 7 - photo: s07_decoder
+LIBRARIAN QUILL: Set your dial so A lines up with three. Then, decode what every good reader does.
+
+[00:01:02] SCENE 8 - photo: s08_case_board
+LIBRARIAN QUILL: Now put all three words together, and say the agent oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.
+

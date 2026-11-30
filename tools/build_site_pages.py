@@ -9,7 +9,7 @@ CUR = ' aria-current="page"'
 
 
 def header(current, bg, body_class=""):
-    nav = [("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
+    nav = [("/agents/", "Agents", "agents"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
            ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues")]
     links = "\n".join(
         f'        <a href="{u}"{CUR if k == current else ""}>{t}</a>' for u, t, k in nav)
@@ -55,7 +55,7 @@ FOOT = """
 
 MISSIONS = [
     {
-        "slug": "museum", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
+        "slug": "museum", "agent": "handler", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
         "host": "Handler", "host_img": "/img/handler.jpg", "bg": "/img/caseboard.jpg", "label": "Case file",
         "body_class": "",
         "lede": "A guest ledger from 1929 has vanished from a history museum, and a villain called The Eraser "
@@ -77,7 +77,7 @@ MISSIONS = [
         "cert": "/downloads/mission-1-certificate.pdf",
     },
     {
-        "slug": "zoo", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
+        "slug": "zoo", "agent": "wren", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
         "host": "Keeper Wren", "host_img": "/img/keeper_wren.jpg", "bg": "/img/zoo-caseboard.jpg",
         "label": "Zoo file", "body_class": "zoo",
         "lede": "The keepers' field guide, every page they ever wrote about the animals, has disappeared. "
@@ -100,7 +100,7 @@ MISSIONS = [
         "cert": "/downloads/mission-2-certificate.pdf",
     },
     {
-        "slug": "library", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
+        "slug": "library", "agent": "quill", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
         "host": "Librarian Quill", "host_img": "/img/quill.jpg", "bg": "/img/library-caseboard.jpg",
         "label": "Library file", "body_class": "library",
         "lede": "The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is "
@@ -142,6 +142,7 @@ def mission_page(m):
           <a class="btn btn-primary" href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
+        <p class="meet">New here? <a href="/agents/#{m['agent']}">Watch {e(m['host'])}'s Agent File</a> to find out why this mission matters.</p>
       </div>
       <div class="host">
         <img src="{m['host_img']}" alt="{e(m['host'])}, host of {e(m['series'])}" width="640" height="640">
@@ -295,6 +296,7 @@ def educators_page():
 <section class="lab" aria-labelledby="run-h">
   <div class="wrap">
     <h2 id="run-h">Three ways to run a mission</h2>
+    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Agent Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Agent Oath. Print the free <a href="/downloads/agent-id-cards.pdf" download>Agent ID cards</a> to swear them in.</p>
     <div class="steps">
       <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Agent Log while you take attendance.</p></div>
       <div class="step"><h3 style="color:var(--ink)">One class period</h3><p style="color:#5a4f3c">Watch all seven episodes in about 45 minutes, decoding as you go, and finish with the passphrase.</p></div>
@@ -326,6 +328,154 @@ def educators_page():
     out += FOOT.format(scripts="")
     return out
 
+YT = "https://www.youtube.com/@SecretCodeSociety"   # swap for the Agent Files playlist once uploaded
+
+AGENTS = [
+    {"id": "handler", "no": 1, "name": "Handler", "role": "Chief of the Secret Code Society",
+     "img": "/img/handler.jpg", "flash": "/img/agent-handler.jpg",
+     "flash_alt": "A boy at a desk at night, working out a code from old letters",
+     "mission": ("museum", 1, "The Museum Files"), "first": "Age 10",
+     "story": "When Handler was a boy, he found a dusty box of old letters in his grandmother's attic, all "
+              "written in a code nobody could read. It took him a whole summer, one letter at a time, but he "
+              "cracked it, and found a family story no one had heard in a hundred years.",
+     "why": "A story nobody remembers is a story that's lost."},
+    {"id": "wren", "no": 2, "name": "Keeper Wren", "role": "Zookeeper and field-guide keeper",
+     "img": "/img/keeper_wren.jpg", "flash": "/img/agent-wren.jpg",
+     "flash_alt": "Little green frogs sitting on a lily pad in a creek",
+     "mission": ("zoo", 2, "The Zoo Files"), "first": "Age 8",
+     "story": "As a girl, Wren sketched every animal she met by the creek behind her house. Her favorites were "
+              "the little green frogs. Then one summer the creek dried up, and the frogs were gone. That's when "
+              "she decided to spend her life helping people really see animals.",
+     "why": "When people really see animals, they want to protect them."},
+    {"id": "quill", "no": 3, "name": "Librarian Quill", "role": "Librarian, with Hoot the owl",
+     "img": "/img/quill.jpg", "flash": "/img/agent-quill.jpg",
+     "flash_alt": "A barn owl at a rainy library window at night",
+     "mission": ("library", 3, "The Library Files"), "first": "Read it 3 times",
+     "story": "Reading was hard for Quill when she was little. Then a kind librarian handed her a book of codes "
+              "and said, reading is just cracking a code. Years later, on a stormy night, an owl tapped at her "
+              "library window with a note tied to his leg. His name is Hoot, and the note was signed "
+              "“A Friend.” Who sent it is still a mystery.",
+     "why": "Reading is just cracking a code. You can do this."},
+]
+
+
+def agents_page():
+    e = html.escape
+    out = HEAD.format(title="Meet the Agents | Secret Code Society",
+                      desc="Meet Handler, Keeper Wren and Librarian Quill. Watch the three Agent Files, decode one word "
+                           "from each, and take the Agent Oath. Free printable Agent ID cards.",
+                      og="/img/handler.jpg", body_class="")
+    out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
+    out += TOP.format(links=header("agents", ""))
+    out += f"""    <div class="phero-inner">
+      <div>
+        <p class="crumb"><a href="/">Home</a> / Agents</p>
+        <h1><small>START HERE &middot; THE AGENT FILES</small>Meet the Agents</h1>
+        <p class="lede">Before your first mission, open the three Agent Files. Find out who your handlers are, why they joined the Secret Code Society, and who they're up against. Each file ends with one coded word. Crack all three and you can take the Agent Oath.</p>
+        <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
+          <a class="btn btn-primary" href="{YT}" rel="noopener">Watch the Agent Files</a>
+          <a class="btn btn-ghost" href="#oath">Take the oath</a>
+        </div>
+      </div>
+      <div class="host trio">
+        <img src="/img/handler.jpg" alt="" width="640" height="640">
+        <img src="/img/keeper_wren.jpg" alt="" width="640" height="640">
+        <img src="/img/quill.jpg" alt="" width="640" height="640">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="season" aria-labelledby="files-h">
+  <div class="wrap">
+    <h2 id="files-h">The three Agent Files</h2>
+    <p class="intro">Watch them in order. About a minute each.</p>
+    <div class="dossiers">
+"""
+    for a in AGENTS:
+        slug, mno, series = a["mission"]
+        out += f"""      <article class="dossier" id="{a['id']}">
+        <div class="dossier-pics">
+          <img class="portrait" src="{a['img']}" alt="{e(a['name'])}" width="640" height="640" loading="lazy">
+          <img class="flash" src="{a['flash']}" alt="{e(a['flash_alt'])}" width="600" height="800" loading="lazy">
+        </div>
+        <div class="dossier-body">
+          <span class="n">Agent File {a['no']:02d}</span>
+          <h3>{e(a['name'])}</h3>
+          <p class="role">{e(a['role'])}</p>
+          <p>{e(a['story'])}</p>
+          <blockquote>&ldquo;{e(a['why'])}&rdquo;</blockquote>
+          <dl class="facts">
+            <div><dt>Hosts</dt><dd><a href="/missions/{slug}/">Mission {mno} &middot; {e(series)}</a></dd></div>
+            <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="{YT}" rel="noopener">Watch Agent File {a['no']:02d}</a>
+        </div>
+      </article>
+"""
+    out += """    </div>
+
+    <article class="wanted" aria-labelledby="eraser-h">
+      <img src="/img/agent-eraser.jpg" alt="A dim, empty archive room lit by one lamp" width="600" height="800" loading="lazy">
+      <div>
+        <span class="n">Wanted</span>
+        <h3 id="eraser-h">The Eraser</h3>
+        <p>Nobody knows who The Eraser is. Nobody has ever seen him. He leaves notes behind, and every note says the same thing in a different way: he wants the world to forget its stories, its animals and its books.</p>
+        <p class="note">&ldquo;THE WORLD WILL FORGET.&rdquo;</p>
+        <p>That's why the Secret Code Society needs agents like you.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="lab" id="oath" aria-labelledby="oath-h">
+  <div class="wrap">
+    <h2 id="oath-h">Take the Agent Oath</h2>
+    <p class="intro">Each Agent File ends with a code card. Set your decoder, crack the word, and check it here. Your answers stay on your device.</p>
+    <div class="checkers">
+      <div class="card">
+        <h3>Check a word</h3>
+        <form data-check="" data-ok="Correct! That's one word of the oath." data-no="Not quite. Check the key number and count again.">
+          <label for="ep">Agent File</label>
+          <select id="ep">
+"""
+    for a, w in zip(AGENTS, ("REMEMBER", "LOOK", "THINK")):
+        out += f'            <option value="{h(w)}">Agent File {a["no"]:02d}: {e(a["name"])}</option>\n'
+    out += f"""          </select>
+          <div class="answer">
+            <label class="sr" for="clue">Your decoded word</label>
+            <input id="clue" autocomplete="off" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+      <div class="card">
+        <h3>Say the oath</h3>
+        <p style="font-family:var(--body);margin-top:0">Put your three words in the order Librarian Quill says them in the oath, then swear in.</p>
+        <form data-check="{h('LOOKTHINKREMEMBER')}" data-reveal="sworn" data-ok="You're sworn in, Agent! Print your Agent ID card below." data-no="Not yet. Listen to the end of Agent File 03 for the order.">
+          <div class="answer">
+            <label class="sr" for="pass">The three words</label>
+            <input id="pass" autocomplete="off" maxlength="24" placeholder="Three words">
+            <button type="submit">Swear in</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+    <div id="sworn" class="sworn" hidden>
+      <p class="oath">&ldquo;I will look closely, think carefully, and never let the world forget.&rdquo;</p>
+      <a class="btn btn-primary" href="/downloads/agent-id-cards.pdf" download>Print your Agent ID card</a>
+      <a class="btn btn-ghost dark" href="/#missions">Start Mission 1</a>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n')
+    return out
+
 
 if __name__ == "__main__":
     for m in MISSIONS:
@@ -333,4 +483,6 @@ if __name__ == "__main__":
         os.makedirs(f"missions/{m['slug']}", exist_ok=True)
         open(f"missions/{m['slug']}/index.html", "w").write(mission_page(m))
     open("educators/index.html", "w").write(educators_page())
+    os.makedirs("agents", exist_ok=True)
+    open("agents/index.html", "w").write(agents_page())
     print("pages written")

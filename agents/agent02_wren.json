@@ -1,0 +1,217 @@
+{
+  "case": "02",
+  "file_label": "AGENT FILE",
+  "title": "KEEPER WREN",
+  "presented_by": "",
+  "host_name": "KEEPER WREN",
+  "host_image": "keeper_wren",
+  "output": "agents/AgentFile02_Wren.mp4",
+  "photos_dir": "agents/photos/wren",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "avatar_model": "kling",
+  "avatar_prompt": "A friendly young zookeeper with red hair speaking warmly to camera, natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1440,
+  "stamp_y": 1790,
+  "decodes_to": "LOOK",
+  "dial_key": 8,
+  "scenes": [
+    {
+      "photo": "s01_dossier",
+      "photo_label": "Agent dossier",
+      "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "say": "Agents, it's Keeper Wren. Handler says it's my turn to open my agent file.",
+      "show": "Agents, it's *Keeper Wren*. Handler says it's my turn to open my *agent file*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s02_creek_sketch",
+      "photo_label": "Creek sketchbook",
+      "photo_note": "A girl's open sketchbook with pencil drawings of frogs and birds on a rock beside a sunny creek. Wide 16:9.",
+      "label": "THE CREEK",
+      "say": "When I was a girl, I sketched every animal I met by the creek behind my house.",
+      "show": "When I was a girl, I *sketched* every animal I met by the creek behind my house.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s03_frogs",
+      "photo_label": "Green frogs",
+      "photo_note": "Little green frogs sitting on lily pads in a clear creek. Wide 16:9.",
+      "label": "MY FAVORITES",
+      "say": "My favorites were the little green frogs. Every spring, I drew them again.",
+      "show": "My favorites were the little *green frogs*. Every spring, I drew them again.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s04_dry_creek",
+      "photo_label": "Dry creek",
+      "photo_note": "A dried-up creek bed with cracked mud and an empty notebook page. Wide 16:9.",
+      "label": "ONE SUMMER",
+      "say": "Then one summer, the creek dried up, and the frogs were gone. That's why I became a zookeeper. When people really see animals, they want to protect them.",
+      "show": "Then the creek *dried up*, and the frogs were gone. That's why I became a *zookeeper*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s05_notebooks",
+      "photo_label": "Notebooks",
+      "photo_note": "A stack of worn field notebooks with animal sketches on a zookeeper's desk. Wide 16:9.",
+      "label": "THE ERASER",
+      "say": "But the Eraser wants people to forget about animals, too. He left a note in my notebook.",
+      "show": "But *the Eraser* wants people to forget about animals, too. He left a note...",
+      "hold": 3.4,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "OUT OF SIGHT,",
+            "OUT OF",
+            "MIND."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_first_notebook",
+      "photo_label": "First notebook",
+      "photo_note": "A child's first nature notebook with a frog drawing and a pencil. Wide 16:9.",
+      "label": "AGENT FACT",
+      "say": "Here's your number. I was eight years old when I filled my first notebook.",
+      "show": "I was *8 years old* when I filled my first notebook.",
+      "hold": 1.6,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "8",
+          "sub": "MY AGE",
+          "at_word": "eight years old",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "AGENT CODE",
+      "say": "Set your dial so A lines up with eight. Then, decode the word that starts every discovery.",
+      "show": "Set your dial so *A* lines up with *8*. Then decode the word that starts every discovery.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "AGENT CODE",
+          "code": "19 · 22 · 22 · 18",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "Solve it, and keep your eyes open, agent. Keeper Wren out.",
+      "show": "Solve it, and keep your *eyes open*, agent. Keeper Wren out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.04
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "AGENT FILE 02",
+          "body": "Collect all three words",
+          "next": "NEXT: LIBRARIAN QUILL"
+        }
+      ]
+    }
+  ]
+}

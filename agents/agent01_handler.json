@@ -1,0 +1,217 @@
+{
+  "case": "01",
+  "file_label": "AGENT FILE",
+  "title": "HANDLER",
+  "presented_by": "",
+  "host_name": "HANDLER",
+  "host_image": "handler",
+  "output": "agents/AgentFile01_Handler.mp4",
+  "photos_dir": "agents/photos/handler",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "avatar_model": "kling",
+  "avatar_prompt": "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1500,
+  "stamp_y": 1690,
+  "decodes_to": "REMEMBER",
+  "dial_key": 10,
+  "scenes": [
+    {
+      "photo": "s01_dossier",
+      "photo_label": "Agent dossier",
+      "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "say": "Agents, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.",
+      "show": "Agents, Handler here. Today's file is about *me*. It's time you knew *why* the Society exists.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s02_attic_box",
+      "photo_label": "Attic box",
+      "photo_note": "A dusty wooden box of old letters tied with string in a sunlit attic, 1970s. Wide 16:9.",
+      "label": "GRANDMOTHER'S ATTIC",
+      "say": "When I was a boy, I found a dusty box in my grandmother's attic. Inside were old letters, written in a code nobody could read.",
+      "show": "When I was a boy, I found a dusty box in my grandmother's attic. Inside were old letters, written in *code*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s03_boy_desk",
+      "photo_label": "Boy cracking code",
+      "photo_note": "A boy of about ten at a desk at night with a lamp, pencil and old letters, working out a code. Wide 16:9.",
+      "label": "ONE SUMMER",
+      "say": "It took me a whole summer, one letter at a time. But I cracked it.",
+      "show": "It took me a *whole summer*, one letter at a time. But I *cracked it*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s04_family_photo",
+      "photo_label": "Old family photo",
+      "photo_note": "An old sepia family photograph from the early 1900s lying on handwritten letters. Wide 16:9.",
+      "label": "A LOST STORY",
+      "say": "Inside was a family story no one had heard in a hundred years. A story nobody remembers is a story that's lost.",
+      "show": "Inside was a family story no one had heard in *100 years*. A story nobody remembers is a story that's *lost*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s05_dark_room",
+      "photo_label": "Dark archive",
+      "photo_note": "A dim archive room with empty shelves and a single lamp. Wide 16:9.",
+      "label": "THE ERASER",
+      "say": "But someone wants the world to forget. We call him the Eraser. Years ago, he left me this.",
+      "show": "But someone wants the world to *forget*. We call him *the Eraser*. Years ago, he left me this...",
+      "hold": 3.4,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "THE WORLD",
+            "WILL",
+            "FORGET."
+          ],
+          "sign": "— THE ERASER",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_first_code",
+      "photo_label": "First cracked code",
+      "photo_note": "A child's notebook page with a code worked out in pencil, letters and numbers. Wide 16:9.",
+      "label": "AGENT FACT",
+      "say": "Here's your number. I was ten years old when I cracked my first code.",
+      "show": "I was *10 years old* when I cracked my first code.",
+      "hold": 1.6,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "10",
+          "sub": "MY AGE",
+          "at_word": "ten years old",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "AGENT CODE",
+      "say": "Set your dial so A lines up with ten. Then, decode the word I live by.",
+      "show": "Set your dial so *A* lines up with *10*. Then decode the word I live by.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "AGENT CODE",
+          "code": "1 · 14 · 22 · 14 · 22 · 11 · 14 · 1",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "Solve it, and you'll have the first word of the agent oath. Two agents still have files for you. Handler out.",
+      "show": "Solve it, and you'll have the *first word* of the agent oath. Handler out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.04
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "AGENT FILE 01",
+          "body": "Collect all three words",
+          "next": "NEXT: KEEPER WREN"
+        }
+      ]
+    }
+  ]
+}

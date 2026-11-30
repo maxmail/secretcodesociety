@@ -1,0 +1,217 @@
+{
+  "case": "03",
+  "file_label": "AGENT FILE",
+  "title": "LIBRARIAN QUILL",
+  "presented_by": "",
+  "host_name": "LIBRARIAN QUILL",
+  "host_image": "library/Librarian Quill 9x16",
+  "output": "agents/AgentFile03_Quill.mp4",
+  "photos_dir": "agents/photos/quill",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "sZOxraCzmhuqOElChOKx",
+  "avatar_model": "kling",
+  "avatar_prompt": "A kind, grandmotherly librarian with an owl on her shoulder speaking warmly to camera, gentle head movement, the owl blinks and stays still.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1440,
+  "stamp_y": 1790,
+  "decodes_to": "THINK",
+  "dial_key": 3,
+  "scenes": [
+    {
+      "photo": "s01_dossier",
+      "photo_label": "Agent dossier",
+      "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "say": "Agents, I'm Librarian Quill, and this is Hoot. Here's my agent file.",
+      "show": "Agents, I'm *Librarian Quill*, and this is *Hoot*. Here's my agent file.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "TOP SECRET",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s02_jumbled_letters",
+      "photo_label": "Jumbled letters",
+      "photo_note": "A young girl at a school desk looking at a page where the letters look jumbled, soft classroom light. Wide 16:9.",
+      "label": "WHEN I WAS LITTLE",
+      "say": "When I was a little girl, reading was hard for me. The letters jumbled, and I felt left behind.",
+      "show": "When I was little, *reading was hard* for me. The letters jumbled, and I felt left behind.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s03_code_book",
+      "photo_label": "Code book gift",
+      "photo_note": "A kind librarian's hands giving a small leather book of codes to a child in a cozy library. Wide 16:9.",
+      "label": "A GIFT",
+      "say": "Then a kind librarian handed me a book of codes. She said, reading is just cracking a code. You can do this.",
+      "show": "A kind librarian handed me a book of codes. She said, *reading is just cracking a code*. You can do this.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s04_reading_corner",
+      "photo_label": "Reading corner",
+      "photo_note": "A girl happily reading in a library window seat surrounded by books. Wide 16:9.",
+      "label": "COVER TO COVER",
+      "say": "I read that book three times, cover to cover. And I've loved reading ever since.",
+      "show": "I read it *three times*, cover to cover. And I've *loved reading* ever since.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    {
+      "photo": "s05_stormy_window",
+      "photo_label": "Stormy window",
+      "photo_note": "A barn owl at a rain-streaked library window at night, lamplight inside. Wide 16:9.",
+      "label": "A STORMY NIGHT",
+      "say": "Years later, on a stormy night, an owl tapped at my library window. He had a note tied to his leg.",
+      "show": "Years later, on a *stormy night*, an owl tapped at my window. He had a *note* tied to his leg...",
+      "hold": 3.4,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "KEEP",
+            "THE BOOKS",
+            "SAFE."
+          ],
+          "sign": "— A FRIEND",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "photo": "s06_three_reads",
+      "photo_label": "Well-read book",
+      "photo_note": "A small, well-worn leather code book with three bookmarks in it. Wide 16:9.",
+      "label": "AGENT FACT",
+      "say": "Here's your number. I read that code book three times.",
+      "show": "I read that code book *3 times*.",
+      "hold": 1.6,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "3",
+          "sub": "TIMES READ",
+          "at_word": "three times",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "AGENT CODE",
+      "say": "Set your dial so A lines up with three. Then, decode what every good reader does.",
+      "show": "Set your dial so *A* lines up with *3*. Then decode what every good reader does.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "AGENT CODE",
+          "code": "22 · 10 · 11 · 16 · 13",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE TO DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "Now put all three words together, and say the agent oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.",
+      "show": "Say the oath with me: *I will look closely, think carefully, and never let the world forget.*",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38,
+      "zoom": [
+        1.0,
+        1.04
+      ],
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "AGENT OATH",
+          "body": "Look. Think. Remember.",
+          "next": "WELCOME TO THE SOCIETY, AGENT"
+        }
+      ]
+    }
+  ]
+}

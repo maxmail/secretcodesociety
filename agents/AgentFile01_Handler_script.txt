@@ -1,0 +1,26 @@
+SECRET CODE SOCIETY - AGENT FILE 01: HANDLER
+
+[00:00:00] SCENE 1 - photo: s01_dossier
+HANDLER: Agents, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.
+
+[00:00:09] SCENE 2 - photo: s02_attic_box
+HANDLER: When I was a boy, I found a dusty box in my grandmother's attic. Inside were old letters, written in a code nobody could read.
+
+[00:00:18] SCENE 3 - photo: s03_boy_desk
+HANDLER: It took me a whole summer, one letter at a time. But I cracked it.
+
+[00:00:23] SCENE 4 - photo: s04_family_photo
+HANDLER: Inside was a family story no one had heard in a hundred years. A story nobody remembers is a story that's lost.
+
+[00:00:32] SCENE 5 - photo: s05_dark_room
+HANDLER: But someone wants the world to forget. We call him the Eraser. Years ago, he left me this.
+
+[00:00:42] SCENE 6 - photo: s06_first_code
+HANDLER: Here's your number. I was ten years old when I cracked my first code.
+
+[00:00:48] SCENE 7 - photo: s07_decoder
+HANDLER: Set your dial so A lines up with ten. Then, decode the word I live by.
+
+[00:00:59] SCENE 8 - photo: s08_case_board
+HANDLER: Solve it, and you'll have the first word of the agent oath. Two agents still have files for you. Handler out.
+

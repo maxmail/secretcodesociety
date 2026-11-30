@@ -22,3 +22,14 @@ photos/Pan down the main gallery.mp4
 
 # KEEP (paid assets): audio/eleven/ (voice lines), avatar/*.mp4 (Handler clips)
 Zoo*.mp4
+
+# Library mission renders (rebuildable)
+library/Library*.mp4
+library/scripts_src/check_*.jpg
+
+# agent files
+agents/*.mp4
+agents/_incoming/
+agents/photos/*/*.zip
+agents/photos/*.png
+agents/scripts_src/*.before_*

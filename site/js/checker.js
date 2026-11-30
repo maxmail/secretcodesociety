@@ -20,6 +20,8 @@
       if (ok) {
         out.className = "status ok";
         out.textContent = form.getAttribute("data-ok") || "Correct, agent!";
+        var rv = form.getAttribute("data-reveal");
+        if (rv && document.getElementById(rv)) document.getElementById(rv).hidden = false;
       } else {
         out.className = "status no";
         out.textContent = form.getAttribute("data-no") || "Not quite. Check your key number and try again.";
