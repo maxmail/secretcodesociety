@@ -11,7 +11,7 @@ def code(word, key):
     return " · ".join(str((ord(c) - 65 + key - 1) % 26 + 1) for c in word)
 
 def agent(n, slug, host, host_image, voice, prompt, word, key, key_word, lines, story, note, fact, dial, outro_say, outro):
-    sc = [{"photo": "s01_dossier", "photo_label": "Agent dossier", "photo_note": DOSSIER, "lead": 1.9, "hold": 0.5,
+    sc = [{"photo": "s01_dossier", "photo_label": "Keeper dossier", "photo_note": DOSSIER, "lead": 1.9, "hold": 0.5,
            "say": lines[0], "show": lines[1], **LOW, "zoom": [1.06, 1.0],
            "overlays": [{"type": "title", "at": -1.9}, {"type": "stamp", "text": "TOP SECRET", "at": -0.9, "sfx": "thud"}]}]
     for photo, label, pnote, lab, say, show in story:
@@ -27,15 +27,15 @@ def agent(n, slug, host, host_image, voice, prompt, word, key, key_word, lines, 
                **LOW, "zoom": [1.0, 1.06],
                "overlays": [{"type": "bignum", "text": big, "sub": sub, "at_word": at_word, "sfx": "thud"}]})
     assert "decode" in dial[0]
-    sc.append({"photo": "s07_decoder", "photo_label": "Decoder", "photo_note": DECODER, "label": "AGENT CODE",
+    sc.append({"photo": "s07_decoder", "photo_label": "Decoder", "photo_note": DECODER, "label": "KEEPER CODE",
                "say": dial[0], "show": dial[1], "hold": 4.6, "fit": "contain", "contain_width": 0.6, "contain_y": 0.78,
-               "overlays": [{"type": "codecard", "title": "AGENT CODE", "code": code(word, key), "dial": "SET DIAL:  A = ?",
+               "overlays": [{"type": "codecard", "title": "KEEPER CODE", "code": code(word, key), "dial": "SET DIAL:  A = ?",
                              "at_word": "decode", "sfx": "whoosh"},
                             {"type": "pause", "text": "PAUSE TO DECODE", "after_say": True, "at": 0.3}]})
     sc.append({"photo": "s08_case_board", "photo_label": "Case board", "photo_note": BOARD, "say": outro_say[0], "show": outro_say[1],
                "hold": 3.0, "fade_out": 0.7, **LOW, "zoom": [1.0, 1.04], "overlays": [{"type": "outro", "at": 0.0, **outro}]})
-    out = {"case": f"{n:02d}", "file_label": "AGENT FILE", "title": host.upper(), "presented_by": "", "host_name": host.upper(),
-           "host_image": host_image, "output": f"agents/AgentFile{n:02d}_{slug}.mp4", "photos_dir": f"agents/photos/{slug.lower()}",
+    out = {"case": f"{n:02d}", "file_label": "KEEPER FILE", "title": host.upper(), "presented_by": "", "host_name": host.upper(),
+           "host_image": host_image, "output": f"agents/KeeperFile{n:02d}_{slug}.mp4", "photos_dir": f"agents/photos/{slug.lower()}",
            "voice": "en_US-ryan-high", "length_scale": 1.05, "elevenlabs_voice_id": voice, "avatar_model": "kling",
            "avatar_prompt": prompt, "avatar_box": BOX, "avatar_under_overlays": True, "caption_top": 1066, "title_y": 1440 if " " in host else 1500, "stamp_y": 1790 if " " in host else 1690, "decodes_to": word, "dial_key": key, "scenes": sc}
     p = os.path.join(ROOT, "agents", f"agent{n:02d}_{slug.lower()}.json")
@@ -45,8 +45,8 @@ def agent(n, slug, host, host_image, voice, prompt, word, key, key_word, lines, 
 agent(1, "Handler", "Handler", "handler", "JBFqnCBsd6RMkjVDRZzb",
       "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
       "REMEMBER", 10, "ten",
-      ("Agents, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.",
-       "Agents, Handler here. Today's file is about *me*. It's time you knew *why* the Society exists."),
+      ("Code Keepers, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.",
+       "Code Keepers, Handler here. Today's file is about *me*. It's time you knew *why* the Society exists."),
       [("s02_attic_box", "Attic box", "A dusty wooden box of old letters tied with string in a sunlit attic, 1970s. Wide 16:9.", "GRANDMOTHER'S ATTIC",
         "When I was a boy, I found a dusty box in my grandmother's attic. Inside were old letters, written in a code nobody could read.",
         "When I was a boy, I found a dusty box in my grandmother's attic. Inside were old letters, written in *code*."),
@@ -60,20 +60,20 @@ agent(1, "Handler", "Handler", "handler", "JBFqnCBsd6RMkjVDRZzb",
        "But someone wants the world to forget. We call him the Eraser. Years ago, he left me this.",
        "But someone wants the world to *forget*. We call him *the Eraser*. Years ago, he left me this...",
        ["THE WORLD", "WILL", "FORGET."], "— THE ERASER"),
-      ("s06_first_code", "First cracked code", "A child's notebook page with a code worked out in pencil, letters and numbers. Wide 16:9.", "AGENT FACT",
+      ("s06_first_code", "First cracked code", "A child's notebook page with a code worked out in pencil, letters and numbers. Wide 16:9.", "KEEPER FACT",
        "Here's your number. I was ten years old when I cracked my first code.",
        "I was *10 years old* when I cracked my first code.", "10", "MY AGE", "ten years old"),
       ("Set your dial so A lines up with ten. Then, decode the word I live by.",
        "Set your dial so *A* lines up with *10*. Then decode the word I live by."),
-      ("Solve it, and you'll have the first word of the agent oath. Two agents still have files for you. Handler out.",
-       "Solve it, and you'll have the *first word* of the agent oath. Handler out."),
-      {"head": "AGENT FILE 01", "body": "Collect all three words", "next": "NEXT: KEEPER WREN"})
+      ("Solve it, and you'll have the first word of the Code Keeper's Oath. Two Keepers still have files for you. Handler out.",
+       "Solve it, and you'll have the *first word* of the Code Keeper's Oath. Handler out."),
+      {"head": "KEEPER FILE 01", "body": "Collect all three words", "next": "NEXT: KEEPER WREN"})
 
 agent(2, "Wren", "Keeper Wren", "keeper_wren", "XrExE9yKIg1WjnnlVkGX",
       "A friendly young zookeeper with red hair speaking warmly to camera, natural head movement.",
       "LOOK", 8, "eight",
-      ("Agents, it's Keeper Wren. Handler says it's my turn to open my agent file.",
-       "Agents, it's *Keeper Wren*. Handler says it's my turn to open my *agent file*."),
+      ("Code Keepers, it's Keeper Wren. Handler says it's my turn to open my Keeper File.",
+       "Code Keepers, it's *Keeper Wren*. Handler says it's my turn to open my *Keeper File*."),
       [("s02_creek_sketch", "Creek sketchbook", "A girl's open sketchbook with pencil drawings of frogs and birds on a rock beside a sunny creek. Wide 16:9.", "THE CREEK",
         "When I was a girl, I sketched every animal I met by the creek behind my house.",
         "When I was a girl, I *sketched* every animal I met by the creek behind my house."),
@@ -87,20 +87,20 @@ agent(2, "Wren", "Keeper Wren", "keeper_wren", "XrExE9yKIg1WjnnlVkGX",
        "But the Eraser wants people to forget about animals, too. He left a note in my notebook.",
        "But *the Eraser* wants people to forget about animals, too. He left a note...",
        ["OUT OF SIGHT,", "OUT OF", "MIND."], "— THE ERASER"),
-      ("s06_first_notebook", "First notebook", "A child's first nature notebook with a frog drawing and a pencil. Wide 16:9.", "AGENT FACT",
+      ("s06_first_notebook", "First notebook", "A child's first nature notebook with a frog drawing and a pencil. Wide 16:9.", "KEEPER FACT",
        "Here's your number. I was eight years old when I filled my first notebook.",
        "I was *8 years old* when I filled my first notebook.", "8", "MY AGE", "eight years old"),
       ("Set your dial so A lines up with eight. Then, decode the word that starts every discovery.",
        "Set your dial so *A* lines up with *8*. Then decode the word that starts every discovery."),
-      ("Solve it, and keep your eyes open, agent. Keeper Wren out.",
-       "Solve it, and keep your *eyes open*, agent. Keeper Wren out."),
-      {"head": "AGENT FILE 02", "body": "Collect all three words", "next": "NEXT: LIBRARIAN QUILL"})
+      ("Solve it, and keep your eyes open, Code Keeper. Keeper Wren out.",
+       "Solve it, and keep your *eyes open*, Code Keeper. Keeper Wren out."),
+      {"head": "KEEPER FILE 02", "body": "Collect all three words", "next": "NEXT: LIBRARIAN QUILL"})
 
 agent(3, "Quill", "Librarian Quill", "library/Librarian Quill 9x16", "sZOxraCzmhuqOElChOKx",
       "A kind, grandmotherly librarian with an owl on her shoulder speaking warmly to camera, gentle head movement, the owl blinks and stays still.",
       "THINK", 3, "three",
-      ("Agents, I'm Librarian Quill, and this is Hoot. Here's my agent file.",
-       "Agents, I'm *Librarian Quill*, and this is *Hoot*. Here's my agent file."),
+      ("Code Keepers, I'm Librarian Quill, and this is Hoot. Here's my Keeper File.",
+       "Code Keepers, I'm *Librarian Quill*, and this is *Hoot*. Here's my Keeper File."),
       [("s02_jumbled_letters", "Jumbled letters", "A young girl at a school desk looking at a page where the letters look jumbled, soft classroom light. Wide 16:9.", "WHEN I WAS LITTLE",
         "When I was a little girl, reading was hard for me. The letters jumbled, and I felt left behind.",
         "When I was little, *reading was hard* for me. The letters jumbled, and I felt left behind."),
@@ -114,11 +114,11 @@ agent(3, "Quill", "Librarian Quill", "library/Librarian Quill 9x16", "sZOxraCzmh
        "Years later, on a stormy night, an owl tapped at my library window. He had a note tied to his leg.",
        "Years later, on a *stormy night*, an owl tapped at my window. He had a *note* tied to his leg...",
        ["KEEP", "THE BOOKS", "SAFE."], "— A FRIEND"),
-      ("s06_three_reads", "Well-read book", "A small, well-worn leather code book with three bookmarks in it. Wide 16:9.", "AGENT FACT",
+      ("s06_three_reads", "Well-read book", "A small, well-worn leather code book with three bookmarks in it. Wide 16:9.", "KEEPER FACT",
        "Here's your number. I read that code book three times.",
        "I read that code book *3 times*.", "3", "TIMES READ", "three times"),
       ("Set your dial so A lines up with three. Then, decode what every good reader does.",
        "Set your dial so *A* lines up with *3*. Then decode what every good reader does."),
-      ("Now put all three words together, and say the agent oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.",
+      ("Now put all three words together, and say the Code Keeper's Oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.",
        "Say the oath with me: *I will look closely, think carefully, and never let the world forget.*"),
-      {"head": "AGENT OATH", "body": "Look. Think. Remember.", "next": "WELCOME TO THE SOCIETY, AGENT"})
+      {"head": "THE OATH", "body": "Look. Think. Remember.", "next": "WELCOME, CODE KEEPER"})

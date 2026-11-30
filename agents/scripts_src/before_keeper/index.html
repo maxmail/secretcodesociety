@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Code Society | Crack the code. Discover the history.</title>
+<meta name="description" content="Short mysteries for young agents at museums, zoos and more. Watch an episode, crack the coded clue with your decoder, and learn something true. Free printable decoder and educator guides.">
+<meta property="og:title" content="Secret Code Society">
+<meta property="og:description" content="Crack the code. Discover something true. Short mysteries for young agents at museums, zoos and more, with a free printable decoder.">
+<meta property="og:image" content="/img/handler.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="/"><img src="/img/handler.jpg" alt="">Secret Code Society</a>
+      <nav aria-label="Main">
+        <a href="/agents/">Agents</a>
+        <a href="#missions">Missions</a>
+        <a href="#try">Try the decoder</a>
+        <a href="/educators/">Educators</a>
+        <a href="#venues">For venues</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <h1>Secret Code<span>Society</span></h1>
+        <p class="lede">Crack the code. Discover something true. Short mysteries for young agents at museums, zoos and more. Every episode ends with a coded clue you solve with your own decoder.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/agents/">New agent? Start here</a>
+          <a class="btn btn-ghost" href="#missions">Choose a mission</a>
+          <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the free decoder</a>
+        </div>
+      </div>
+      <div class="handler">
+        <img src="/img/handler.jpg" alt="Handler, the chief of the Secret Code Society" width="640" height="640">
+        <div class="badge">Your briefing officer<strong>HANDLER</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">Try it right now, agent</h2>
+    <p class="intro">Every episode ends with a code card like this one. Turn the number wheel until the key number sits under the letter A, then read the letter above each number.</p>
+    <div class="lab-grid">
+      <div class="wheel">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Decoder wheel. Outer ring A to Z, inner ring numbers 1 to 26.">
+          <circle cx="160" cy="160" r="156" fill="#d4a63a"/>
+          <circle cx="160" cy="160" r="148" fill="#f7eed6" stroke="#141210" stroke-width="1.5"/>
+          <g id="letters" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" fill="#141210" text-anchor="middle"></g>
+          <circle cx="160" cy="160" r="118" fill="#d4a63a" stroke="#141210" stroke-width="1.5"/>
+          <g id="dial">
+            <circle cx="160" cy="160" r="114" fill="#fffaf0"/>
+            <g id="numbers" font-family="Montserrat, sans-serif" font-weight="800" font-size="14" fill="#141210" text-anchor="middle"></g>
+            <circle cx="160" cy="160" r="82" fill="none" stroke="#141210" stroke-width="1"/>
+          </g>
+          <circle cx="160" cy="160" r="60" fill="#141210"/>
+          <text x="160" y="153" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="17" fill="#f2e6c9">SECRET CODE</text>
+          <text x="160" y="175" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="17" fill="#d4a63a">SOCIETY</text>
+          <path d="M160 2 l-7 -0 l7 12 l7 -12 z" fill="#b3261e"/>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Practice clue</h3>
+        <div class="code" aria-label="Code: 5, 11, 9, 18, 24">5 · 11 · 9 · 18 · 24</div>
+        <div>Key: A = 5</div>
+        <div class="keyrow">
+          <button type="button" id="minus" aria-label="Turn dial back one">&minus;</button>
+          <div class="keyval" id="keyval" aria-live="polite">A = 1</div>
+          <button type="button" id="plus" aria-label="Turn dial forward one">+</button>
+        </div>
+        <form class="answer" id="answer">
+          <label class="sr" for="guess">Your answer</label>
+          <input id="guess" autocomplete="off" maxlength="12" placeholder="Answer">
+          <button type="submit">Check answer</button>
+        </form>
+        <div id="result" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How a mission works</h2>
+    <div class="steps">
+      <div class="step"><h3>Watch an episode</h3><p>Your host takes you inside a real place, a museum gallery or a zoo habitat, and shares one true story in under a minute.</p></div>
+      <div class="step"><h3>Crack the clue</h3><p>Each episode hides a key number in the story. Set your decoder, solve the code card, and find out where the trail leads next.</p></div>
+      <div class="step"><h3>Claim the passphrase</h3><p>Seven decoded words reveal the mission's secret passphrase. Check it on the mission page and print your Mission Complete certificate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents" aria-labelledby="agents-h">
+  <div class="wrap">
+    <h2 id="agents-h">Meet your handlers</h2>
+    <p class="intro">Every agent starts with the three Agent Files. Find out why Handler, Keeper Wren and Librarian Quill joined the Secret Code Society, crack one word from each, and take the Agent Oath.</p>
+    <div class="agents-strip">
+      <a href="/agents/#handler"><img src="/img/handler.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Handler</strong><span>The boy who cracked his grandmother's letters</span></div></a>
+      <a href="/agents/#wren"><img src="/img/keeper_wren.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Keeper Wren</strong><span>The girl who drew the creek frogs</span></div></a>
+      <a href="/agents/#quill"><img src="/img/quill.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Librarian Quill</strong><span>The reader who got a visit from an owl</span></div></a>
+    </div>
+    <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/agents/">Open the Agent Files</a></p>
+  </div>
+</section>
+
+<section class="season" id="missions" aria-labelledby="missions-h">
+  <div class="wrap">
+    <h2 id="missions-h">Choose your mission</h2>
+    <p class="intro">Each mission is seven short episodes in one real place, with its own host and its own final passphrase. Same decoder, new adventure.</p>
+    <ul class="missions">
+      <li class="mission" style="--m:#b3261e">
+        <img src="/img/caseboard.jpg" alt="A detective case board with a hotel photo, a guest ledger and a decoder" width="900" height="675" loading="lazy">
+        <div class="body">
+          <span class="tag">Mission 1 &middot; The Museum Files &middot; with Handler</span>
+          <h3>The Missing Ledger</h3>
+          <p>A 1929 guest ledger has vanished from a history museum. Follow the trail through steins, wartime posters, music boxes and more.</p>
+          <a class="btn" href="/missions/museum/">Open Mission 1</a>
+        </div>
+      </li>
+      <li class="mission" style="--m:#2f6b3a">
+        <img src="/img/zoo-caseboard.jpg" alt="A zoo case board with photos of a giraffe, octopus, elephant, bee, sloth, owl and tortoise" width="900" height="675" loading="lazy">
+        <div class="body">
+          <span class="tag">Mission 2 &middot; The Zoo Files &middot; with Keeper Wren</span>
+          <h3>The Missing Field Guide</h3>
+          <p>The keepers' field guide is gone. Crack codes hidden in true animal facts, from a giraffe's neck to a tortoise's hundred years.</p>
+          <a class="btn" href="/missions/zoo/">Open Mission 2</a>
+        </div>
+      </li>
+      <li class="mission" style="--m:#1f4e8c">
+        <img src="/img/library-caseboard.jpg" alt="A library case board with photos of reading rooms, old books and red string" width="900" height="675" loading="lazy">
+        <div class="body">
+          <span class="tag">Mission 3 &middot; The Library Files &middot; with Librarian Quill</span>
+          <h3>The Book of Lost Codes</h3>
+          <p>The rarest book in the library has vanished. Follow call numbers, catalog records and a wise owl named Hoot to crack the case.</p>
+          <a class="btn" href="/missions/library/">Open Mission 3</a>
+        </div>
+      </li>
+      <li class="mission next">
+        <div class="body">
+          <span class="tag">Mission 4 &middot; coming next</span>
+          <h3>Your venue here</h3>
+          <p>Parks, science centers and historic towns all have stories worth decoding. The next mission could be yours.</p>
+          <a class="btn" href="#venues">Bring a mission to your venue</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="families" aria-labelledby="fam-h">
+  <div class="wrap split">
+    <div>
+      <img class="decoder-photo" src="/img/decoder.jpg" alt="A gold 3D-printed Secret Code Society decoder wheel" width="900" height="900" loading="lazy">
+      <h2 id="fam-h">For families and educators</h2>
+      <p>Every episode is under a minute and built around one true fact, so it works as a quick lesson starter or a car-ride puzzle.</p>
+      <ul>
+        <li>Practice letter-number codes, place value and simple addition</li>
+        <li>Learn real history and real science from real places</li>
+        <li>Printable decoder for every child, free for home and classroom use</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/educators/">Free educator guides</a></p>
+      <p class="intro">Each guide has an episode-by-episode lesson plan, a student Agent Log, a field-trip sheet and an answer key. Print the decoder on cardstock and join the wheels with a paper brad.</p>
+    </div>
+    <div id="venues">
+      <h2>Bring a mission to your venue</h2>
+      <p>Secret Code Society turns your museum, zoo, library or park into a seven-episode mystery that sends families through your door. You share your stories; we produce the episodes, the decoders, the educator guide and the passphrase rewards.</p>
+      <ul>
+        <li>Seven short videos about your place, yours to share</li>
+        <li>A custom decoder for your gift shop</li>
+        <li>An educator guide for school groups and field trips</li>
+        <li>A passphrase reward that brings visitors to the front desk</li>
+      </ul>
+      <p><a class="btn btn-ghost" href="mailto:info@secretcodesociety.com?subject=A%20Secret%20Code%20Society%20mission%20for%20our%20venue">Email us about your venue</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project &middot; <a href="/educators/">Educators</a> &middot; <a href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">YouTube</a></div>
+    <div><a href="mailto:info@secretcodesociety.com">info@secretcodesociety.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SEG = 360/26, CX = 160, CY = 160, NS = "http://www.w3.org/2000/svg";
+  function place(group, items, r, dy){
+    items.forEach(function(t,i){
+      var a = i*SEG, rad = (a-90)*Math.PI/180;
+      var el = document.createElementNS(NS,"text");
+      el.setAttribute("x", CX + r*Math.cos(rad));
+      el.setAttribute("y", CY + r*Math.sin(rad) + dy);
+      el.setAttribute("transform","rotate("+a+" "+(CX + r*Math.cos(rad))+" "+(CY + r*Math.sin(rad))+")");
+      el.textContent = t; group.appendChild(el);
+    });
+  }
+  var L=[],N=[]; for(var i=0;i<26;i++){L.push(String.fromCharCode(65+i)); N.push(String(i+1));}
+  place(document.getElementById("letters"), L, 133, 6);
+  place(document.getElementById("numbers"), N, 99, 5);
+  var key = 1, turns = 0, dial = document.getElementById("dial"), kv = document.getElementById("keyval");
+  function set(delta){
+    key = ((key - 1 + delta) % 26 + 26) % 26 + 1; turns += delta;
+    dial.style.transform = "rotate(" + (-turns*SEG) + "deg)";
+    kv.textContent = "A = " + key;
+  }
+  document.getElementById("plus").onclick = function(){ set(1); };
+  document.getElementById("minus").onclick = function(){ set(-1); };
+  document.getElementById("answer").onsubmit = function(e){
+    e.preventDefault();
+    var g = document.getElementById("guess").value.trim().toUpperCase().replace(/[^A-Z]/g,"");
+    var r = document.getElementById("result");
+    if(!g){ r.className="no"; r.textContent="Type the word you decoded, then check it."; return; }
+    if(g === "AGENT"){ r.className="ok"; r.textContent="Correct, agent. Pick a mission and start with episode 1."; }
+    else { r.className="no"; r.textContent="Not quite. Set the dial to A = 5 and read the letter above each number."; }
+  };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

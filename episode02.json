@@ -167,7 +167,8 @@
           "at_word": "your number is",
           "sfx": "thud"
         }
-      ]
+      ],
+      "fit": "contain"
     },
     {
       "photo": "s07_decoder",

@@ -1,11 +1,11 @@
 {
   "case": "03",
-  "file_label": "AGENT FILE",
+  "file_label": "KEEPER FILE",
   "title": "LIBRARIAN QUILL",
   "presented_by": "",
   "host_name": "LIBRARIAN QUILL",
   "host_image": "library/Librarian Quill 9x16",
-  "output": "agents/AgentFile03_Quill.mp4",
+  "output": "agents/KeeperFile03_Quill.mp4",
   "photos_dir": "agents/photos/quill",
   "voice": "en_US-ryan-high",
   "length_scale": 1.05,
@@ -27,12 +27,12 @@
   "scenes": [
     {
       "photo": "s01_dossier",
-      "photo_label": "Agent dossier",
+      "photo_label": "Keeper dossier",
       "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
       "lead": 1.9,
       "hold": 0.5,
-      "say": "Agents, I'm Librarian Quill, and this is Hoot. Here's my agent file.",
-      "show": "Agents, I'm *Librarian Quill*, and this is *Hoot*. Here's my agent file.",
+      "say": "Code Keepers, I'm Librarian Quill, and this is Hoot. Here's my Keeper File.",
+      "show": "Code Keepers, I'm *Librarian Quill*, and this is *Hoot*. Here's my Keeper File.",
       "fit": "contain",
       "contain_width": 0.84,
       "contain_y": 0.775,
@@ -137,7 +137,7 @@
       "photo": "s06_three_reads",
       "photo_label": "Well-read book",
       "photo_note": "A small, well-worn leather code book with three bookmarks in it. Wide 16:9.",
-      "label": "AGENT FACT",
+      "label": "KEEPER FACT",
       "say": "Here's your number. I read that code book three times.",
       "show": "I read that code book *3 times*.",
       "hold": 1.6,
@@ -163,7 +163,7 @@
       "photo": "s07_decoder",
       "photo_label": "Decoder",
       "photo_note": "Copy branding/decoder_generic.png here.",
-      "label": "AGENT CODE",
+      "label": "KEEPER CODE",
       "say": "Set your dial so A lines up with three. Then, decode what every good reader does.",
       "show": "Set your dial so *A* lines up with *3*. Then decode what every good reader does.",
       "hold": 4.6,
@@ -173,7 +173,7 @@
       "overlays": [
         {
           "type": "codecard",
-          "title": "AGENT CODE",
+          "title": "KEEPER CODE",
           "code": "22 · 10 · 11 · 16 · 13",
           "dial": "SET DIAL:  A = ?",
           "at_word": "decode",
@@ -191,7 +191,7 @@
       "photo": "s08_case_board",
       "photo_label": "Case board",
       "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
-      "say": "Now put all three words together, and say the agent oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.",
+      "say": "Now put all three words together, and say the Code Keeper's Oath with me. I will look closely, think carefully, and never let the world forget. Librarian Quill out.",
       "show": "Say the oath with me: *I will look closely, think carefully, and never let the world forget.*",
       "hold": 3.0,
       "fade_out": 0.7,
@@ -207,9 +207,9 @@
         {
           "type": "outro",
           "at": 0.0,
-          "head": "AGENT OATH",
+          "head": "THE OATH",
           "body": "Look. Think. Remember.",
-          "next": "WELCOME TO THE SOCIETY, AGENT"
+          "next": "WELCOME, CODE KEEPER"
         }
       ]
     }

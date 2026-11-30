@@ -1,11 +1,11 @@
 {
   "case": "02",
-  "file_label": "AGENT FILE",
+  "file_label": "KEEPER FILE",
   "title": "KEEPER WREN",
   "presented_by": "",
   "host_name": "KEEPER WREN",
   "host_image": "keeper_wren",
-  "output": "agents/AgentFile02_Wren.mp4",
+  "output": "agents/KeeperFile02_Wren.mp4",
   "photos_dir": "agents/photos/wren",
   "voice": "en_US-ryan-high",
   "length_scale": 1.05,
@@ -27,12 +27,12 @@
   "scenes": [
     {
       "photo": "s01_dossier",
-      "photo_label": "Agent dossier",
+      "photo_label": "Keeper dossier",
       "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
       "lead": 1.9,
       "hold": 0.5,
-      "say": "Agents, it's Keeper Wren. Handler says it's my turn to open my agent file.",
-      "show": "Agents, it's *Keeper Wren*. Handler says it's my turn to open my *agent file*.",
+      "say": "Code Keepers, it's Keeper Wren. Handler says it's my turn to open my Keeper File.",
+      "show": "Code Keepers, it's *Keeper Wren*. Handler says it's my turn to open my *Keeper File*.",
       "fit": "contain",
       "contain_width": 0.84,
       "contain_y": 0.775,
@@ -137,7 +137,7 @@
       "photo": "s06_first_notebook",
       "photo_label": "First notebook",
       "photo_note": "A child's first nature notebook with a frog drawing and a pencil. Wide 16:9.",
-      "label": "AGENT FACT",
+      "label": "KEEPER FACT",
       "say": "Here's your number. I was eight years old when I filled my first notebook.",
       "show": "I was *8 years old* when I filled my first notebook.",
       "hold": 1.6,
@@ -163,7 +163,7 @@
       "photo": "s07_decoder",
       "photo_label": "Decoder",
       "photo_note": "Copy branding/decoder_generic.png here.",
-      "label": "AGENT CODE",
+      "label": "KEEPER CODE",
       "say": "Set your dial so A lines up with eight. Then, decode the word that starts every discovery.",
       "show": "Set your dial so *A* lines up with *8*. Then decode the word that starts every discovery.",
       "hold": 4.6,
@@ -173,7 +173,7 @@
       "overlays": [
         {
           "type": "codecard",
-          "title": "AGENT CODE",
+          "title": "KEEPER CODE",
           "code": "19 · 22 · 22 · 18",
           "dial": "SET DIAL:  A = ?",
           "at_word": "decode",
@@ -191,8 +191,8 @@
       "photo": "s08_case_board",
       "photo_label": "Case board",
       "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
-      "say": "Solve it, and keep your eyes open, agent. Keeper Wren out.",
-      "show": "Solve it, and keep your *eyes open*, agent. Keeper Wren out.",
+      "say": "Solve it, and keep your eyes open, Code Keeper. Keeper Wren out.",
+      "show": "Solve it, and keep your *eyes open*, Code Keeper. Keeper Wren out.",
       "hold": 3.0,
       "fade_out": 0.7,
       "fit": "contain",
@@ -207,7 +207,7 @@
         {
           "type": "outro",
           "at": 0.0,
-          "head": "AGENT FILE 02",
+          "head": "KEEPER FILE 02",
           "body": "Collect all three words",
           "next": "NEXT: LIBRARIAN QUILL"
         }

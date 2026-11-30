@@ -1,11 +1,11 @@
 {
   "case": "01",
-  "file_label": "AGENT FILE",
+  "file_label": "KEEPER FILE",
   "title": "HANDLER",
   "presented_by": "",
   "host_name": "HANDLER",
   "host_image": "handler",
-  "output": "agents/AgentFile01_Handler.mp4",
+  "output": "agents/KeeperFile01_Handler.mp4",
   "photos_dir": "agents/photos/handler",
   "voice": "en_US-ryan-high",
   "length_scale": 1.05,
@@ -27,12 +27,12 @@
   "scenes": [
     {
       "photo": "s01_dossier",
-      "photo_label": "Agent dossier",
+      "photo_label": "Keeper dossier",
       "photo_note": "A classified agent dossier on a dark wooden desk: manila folder stamped TOP SECRET, a magnifying glass, a decoder wheel, warm lamplight. Wide 16:9, no readable names.",
       "lead": 1.9,
       "hold": 0.5,
-      "say": "Agents, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.",
-      "show": "Agents, Handler here. Today's file is about *me*. It's time you knew *why* the Society exists.",
+      "say": "Code Keepers, Handler here. Today's file is about me. It's time you knew why the Secret Code Society exists.",
+      "show": "Code Keepers, Handler here. Today's file is about *me*. It's time you knew *why* the Society exists.",
       "fit": "contain",
       "contain_width": 0.84,
       "contain_y": 0.775,
@@ -137,7 +137,7 @@
       "photo": "s06_first_code",
       "photo_label": "First cracked code",
       "photo_note": "A child's notebook page with a code worked out in pencil, letters and numbers. Wide 16:9.",
-      "label": "AGENT FACT",
+      "label": "KEEPER FACT",
       "say": "Here's your number. I was ten years old when I cracked my first code.",
       "show": "I was *10 years old* when I cracked my first code.",
       "hold": 1.6,
@@ -163,7 +163,7 @@
       "photo": "s07_decoder",
       "photo_label": "Decoder",
       "photo_note": "Copy branding/decoder_generic.png here.",
-      "label": "AGENT CODE",
+      "label": "KEEPER CODE",
       "say": "Set your dial so A lines up with ten. Then, decode the word I live by.",
       "show": "Set your dial so *A* lines up with *10*. Then decode the word I live by.",
       "hold": 4.6,
@@ -173,7 +173,7 @@
       "overlays": [
         {
           "type": "codecard",
-          "title": "AGENT CODE",
+          "title": "KEEPER CODE",
           "code": "1 · 14 · 22 · 14 · 22 · 11 · 14 · 1",
           "dial": "SET DIAL:  A = ?",
           "at_word": "decode",
@@ -191,8 +191,8 @@
       "photo": "s08_case_board",
       "photo_label": "Case board",
       "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
-      "say": "Solve it, and you'll have the first word of the agent oath. Two agents still have files for you. Handler out.",
-      "show": "Solve it, and you'll have the *first word* of the agent oath. Handler out.",
+      "say": "Solve it, and you'll have the first word of the Code Keeper's Oath. Two Keepers still have files for you. Handler out.",
+      "show": "Solve it, and you'll have the *first word* of the Code Keeper's Oath. Handler out.",
       "hold": 3.0,
       "fade_out": 0.7,
       "fit": "contain",
@@ -207,7 +207,7 @@
         {
           "type": "outro",
           "at": 0.0,
-          "head": "AGENT FILE 01",
+          "head": "KEEPER FILE 01",
           "body": "Collect all three words",
           "next": "NEXT: KEEPER WREN"
         }

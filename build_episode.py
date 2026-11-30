@@ -48,6 +48,9 @@ INK = (38, 30, 24)
 
 # Shorts safe layout
 AV_X, AV_Y, AV_S = 40, 1250, 330          # avatar box (your avatar video goes here)
+TITLE_Y, STAMP_Y = 740, 360                # opening title card and its stamp
+AV_UNDER = False                           # True: draw the avatar under titles, notes and captions
+AV_W, AV_H = AV_S, AV_S                     # box width/height; an episode can set "avatar_box": [x, y, w, h]
 CAP_CX, CAP_TOP, CAP_W = 520, 1030, 860   # captions
 PHOTO_SRC = (1296, 2304)                  # photos are cover-fit to this before motion
 
@@ -157,6 +160,8 @@ def load_photo(idx, sc):
         bg = bg.crop((l, t, l + tw, t + th)).filter(ImageFilter.GaussianBlur(40))
         bg = Image.blend(Image.new("RGB", (tw, th), (0, 0, 0)), bg, 0.45)
         k = tw * sc.get("contain_width", 0.86) / img.width
+        if sc.get("contain_max_h"):  # keep tall (portrait) photos inside the panel
+            k = min(k, th * sc["contain_max_h"] / img.height)
         fg = img.resize((int(img.width * k), int(img.height * k)), Image.LANCZOS)
         bg.paste(fg, ((tw - fg.width) // 2, int(th * sc.get("contain_y", 0.40) - fg.height / 2)))
         return bg
@@ -254,8 +259,16 @@ AVATAR_MODELS = {   # key: (fal model id, USD per output second)
 AVATAR_DIR = os.path.join(ROOT, "avatar")
 
 
+# per-season host settings (set from the episode file in main)
+HOST_NAME = "HANDLER"
+HOST_IMAGE = "handler"
+FILE_LABEL = "CASE FILE"
+PRESENTED_BY = ""
+AVATAR_PROMPT = ""
+
+
 def handler_image():
-    for n in ("handler.png", "handler.jpg", "handler.jpeg", "handler.webp"):
+    for n in (HOST_IMAGE + ".png", HOST_IMAGE + ".jpg", HOST_IMAGE + ".jpeg", HOST_IMAGE + ".webp"):
         p = os.path.join(ROOT, n)
         if os.path.exists(p):
             return p
@@ -302,7 +315,7 @@ def avatar_clip(model, image, audio_wav, spend):
         aud_url = fal_client.upload_file(audio_wav)
         args = {"image_url": img_url, "audio_url": aud_url}
         if model == "kling":
-            args["prompt"] = "A calm, friendly spy chief speaking to camera with subtle natural head movement."
+            args["prompt"] = AVATAR_PROMPT or "A calm, friendly spy chief speaking to camera with subtle natural head movement."
         req_id = fal_client.submit(fal_id, arguments=args).request_id
         with open(pend, "w") as fh:
             fh.write(req_id)  # ticket saved first, so a timeout never means paying twice
@@ -331,6 +344,13 @@ def avatar_crop(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                           "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
     iw, ih = int(out[0]), int(out[1])
+    if AV_H != AV_W:           # non-square box: largest box-shaped crop, centered, from the top
+        a = AV_W / AV_H
+        if iw / ih > a:
+            cw = int(ih * a)
+            return f"crop={cw}:{ih}:{(iw - cw) // 2}:0"
+        ch = min(ih, int(iw / a))
+        return f"crop={iw}:{ch}:0:0"
     if ih > iw * 1.2:          # tall clip: full width, from near the top
         side = iw
         x, y = 0, int((ih - side) * 0.10)
@@ -342,20 +362,20 @@ def avatar_crop(path):
 
 class AvatarReader:
     """Streams the avatar clip as square frames for the Handler box, in order."""
-    def __init__(self, path, size):
-        self.size = size
-        vf = f"fps={FPS},{avatar_crop(path)},scale={size}:{size}:flags=lanczos"
+    def __init__(self, path, size, height=None):
+        self.size, self.h = size, height or size
+        vf = f"fps={FPS},{avatar_crop(path)},scale={size}:{self.h}:flags=lanczos"
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-f", "rawvideo",
                                    "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.idx, self.last = -1, None
 
     def read(self, idx):
-        n = size = self.size
+        n, size = self.size, self.h
         while self.idx < idx:
             buf = self.p.stdout.read(n * size * 3)
             if len(buf) < n * size * 3:
                 break
-            self.last = Image.frombytes("RGB", (size, size), buf)
+            self.last = Image.frombytes("RGB", (n, size), buf)
             self.idx += 1
         return self.last
 
@@ -363,12 +383,12 @@ class AvatarReader:
 def avatar_box_overlay():
     L = rgba((W, H))
     d = ImageDraw.Draw(L)
-    x, y0, s = AV_X, AV_Y, AV_S
-    d.rounded_rectangle([x, y0, x + s, y0 + s], 26, outline=GOLD, width=5)
+    x, y0, s, sh = AV_X, AV_Y, AV_W, AV_H
+    d.rounded_rectangle([x, y0, x + s, y0 + sh], 26, outline=GOLD, width=5)
     fp = font("archivo", 30)
-    tw = tsize(fp, "HANDLER")[0]
-    d.rounded_rectangle([x + s / 2 - tw / 2 - 22, y0 + s - 22, x + s / 2 + tw / 2 + 22, y0 + s + 30], 8, fill=GOLD)
-    d.text((x + s / 2 - tw / 2, y0 + s - 18), "HANDLER", font=fp, fill=BLACK)
+    tw = tsize(fp, HOST_NAME)[0]
+    d.rounded_rectangle([x + s / 2 - tw / 2 - 22, y0 + sh - 22, x + s / 2 + tw / 2 + 22, y0 + sh + 30], 8, fill=GOLD)
+    d.text((x + s / 2 - tw / 2, y0 + sh - 18), HOST_NAME, font=fp, fill=BLACK)
     return L
 
 
@@ -466,10 +486,28 @@ def static_layer(ep, live_avatar=False):
     d.ellipse([48, 86, 70, 108], fill=RED)
     d.text((86, 78), "SECRET CODE SOCIETY", font=f1, fill=CREAM)
     w1 = tsize(f1, "SECRET CODE SOCIETY")[0]
-    d.text((86 + w1 + 22, 82), f"CASE FILE {ep['case']}", font=f2, fill=GOLD)
+    d.text((86 + w1 + 22, 82), f"{FILE_LABEL} {ep['case']}", font=f2, fill=GOLD)
     # avatar placeholder box
     x, y0, s = AV_X, AV_Y, AV_S
     if live_avatar:
+        return L
+    if AV_W != AV_H and handler_image():
+        # non-square box with no live clip yet: show the host's still picture (preview only)
+        im = Image.open(handler_image()).convert("RGB")
+        a = AV_W / AV_H
+        if im.width / im.height > a:
+            cw = int(im.height * a); im = im.crop(((im.width - cw) // 2, 0, (im.width - cw) // 2 + cw, im.height))
+        else:
+            im = im.crop((0, 0, im.width, int(im.width / a)))
+        im = im.resize((AV_W, AV_H), Image.LANCZOS)
+        m = Image.new("L", (AV_W, AV_H), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, AV_W - 1, AV_H - 1], 26, fill=255)
+        L.paste(im, (AV_X, AV_Y), m)
+        d.rounded_rectangle([AV_X, AV_Y, AV_X + AV_W, AV_Y + AV_H], 26, outline=GOLD, width=5)
+        fp = font("archivo", 30)
+        tw = tsize(fp, HOST_NAME)[0]
+        d.rounded_rectangle([AV_X + AV_W / 2 - tw / 2 - 22, AV_Y + AV_H - 22, AV_X + AV_W / 2 + tw / 2 + 22, AV_Y + AV_H + 30], 8, fill=GOLD)
+        d.text((AV_X + AV_W / 2 - tw / 2, AV_Y + AV_H - 18), HOST_NAME, font=fp, fill=BLACK)
         return L
     d.rounded_rectangle([x, y0, x + s, y0 + s], 26, fill=(22, 20, 18, 235), outline=GOLD, width=5)
     sil = (70, 64, 58, 255)
@@ -479,9 +517,9 @@ def static_layer(ep, live_avatar=False):
     tw = tsize(fa, "AVATAR GOES HERE")[0]
     d.text((x + s / 2 - tw / 2, y0 + 22), "AVATAR GOES HERE", font=fa, fill=(170, 160, 145))
     fp = font("archivo", 30)
-    tw = tsize(fp, "HANDLER")[0]
+    tw = tsize(fp, HOST_NAME)[0]
     d.rounded_rectangle([x + s / 2 - tw / 2 - 22, y0 + s - 22, x + s / 2 + tw / 2 + 22, y0 + s + 30], 8, fill=GOLD)
-    d.text((x + s / 2 - tw / 2, y0 + s - 18), "HANDLER", font=fp, fill=BLACK)
+    d.text((x + s / 2 - tw / 2, y0 + s - 18), HOST_NAME, font=fp, fill=BLACK)
     return L
 
 
@@ -599,13 +637,13 @@ def title_img(ep):
         d.text((W / 2 - tw / 2 - ox, y - oy), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=BLACK)
         return y + th
 
-    y = c("SECRET CODE SOCIETY", f1, 40, GOLD, 4)
+    y = c((PRESENTED_BY.upper() + " PRESENTS") if PRESENTED_BY else "SECRET CODE SOCIETY", f1, 40, GOLD, 4)
     d.line([(W / 2 - 300, y + 26), (W / 2 + 300, y + 26)], fill=GOLD, width=4)
     words = ep["title"].split()
     half = (len(words) + 1) // 2
     y = c(" ".join(words[:half]), f2, y + 56, CREAM, 6)
     y = c(" ".join(words[half:]), f2, y + 20, CREAM, 6)
-    c(f"CASE FILE {ep['case']}", f3, y + 36, GOLD, 4)
+    c(f"{FILE_LABEL} {ep['case']}", f3, y + 36, GOLD, 4)
     return im
 
 
@@ -743,8 +781,19 @@ def main():
     def opt(name, default=None):
         return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else default
     ep = json.load(open(os.path.join(ROOT, ep_path) if not os.path.isabs(ep_path) else ep_path, encoding="utf-8"))
-    global PHOTOS
+    global PHOTOS, HOST_NAME, HOST_IMAGE, FILE_LABEL, PRESENTED_BY
     PHOTOS = os.path.join(ROOT, ep.get("photos_dir", "photos"))
+    HOST_NAME = ep.get("host_name", "HANDLER").upper()
+    HOST_IMAGE = ep.get("host_image", "handler")
+    FILE_LABEL = ep.get("file_label", "CASE FILE").upper()
+    PRESENTED_BY = ep.get("presented_by", "")
+    global AV_X, AV_Y, AV_W, AV_H, AVATAR_PROMPT, AV_UNDER, CAP_TOP, TITLE_Y, STAMP_Y
+    TITLE_Y, STAMP_Y = ep.get("title_y", TITLE_Y), ep.get("stamp_y", STAMP_Y)
+    AVATAR_PROMPT = ep.get("avatar_prompt", "")
+    AV_UNDER = bool(ep.get("avatar_under_overlays"))
+    CAP_TOP = ep.get("caption_top", CAP_TOP)
+    if ep.get("avatar_box"):
+        AV_X, AV_Y, AV_W, AV_H = ep["avatar_box"]
     load_env()
     use_eleven = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
     print("voice:", "ElevenLabs" if use_eleven else "offline placeholder (no ELEVENLABS_API_KEY in .env)")
@@ -799,11 +848,11 @@ def main():
             write_wav(wav, narr[: int(total * SR)])
             clip = avatar_clip(model, img, wav, spend)
             if clip:
-                reader = AvatarReader(clip, AV_S)
+                reader = AvatarReader(clip, AV_W, AV_H)
     static = static_layer(ep, live_avatar=reader is not None)
     box_overlay = avatar_box_overlay() if reader else None
-    box_mask = Image.new("L", (AV_S, AV_S), 0)
-    ImageDraw.Draw(box_mask).rounded_rectangle([0, 0, AV_S - 1, AV_S - 1], 26, fill=255)
+    box_mask = Image.new("L", (AV_W, AV_H), 0)
+    ImageDraw.Draw(box_mask).rounded_rectangle([0, 0, AV_W - 1, AV_H - 1], 26, fill=255)
     files = []
     for si, (sc, tl) in enumerate(zip(scenes, timeline)):
         photo = load_photo(si, sc)
@@ -873,6 +922,11 @@ def main():
             fr = photo.resize((W, H), Image.BILINEAR, box=(cx - sw / 2, cy - shh / 2, cx + sw / 2, cy + shh / 2))
             fr = fr.convert("RGBA")
             fr.alpha_composite(static)
+            if reader is not None and AV_UNDER:  # big host window: titles, notes and captions go on top of it
+                af = reader.read(int((tl["start"] + t) * FPS))
+                if af is not None:
+                    fr.paste(af, (AV_X, AV_Y), box_mask)
+                fr.alpha_composite(box_overlay)
             if lab is not None:
                 pl = ease((t - 0.25) / 0.35)
                 if pl > 0:
@@ -885,10 +939,10 @@ def main():
                 ty = o["type"]
                 if ty == "title":
                     a = ease(dt / 0.5)
-                    paste(fr, o["img"], W / 2, 740 - 30 * (1 - a), 1.0, a)
+                    paste(fr, o["img"], W / 2, TITLE_Y - 30 * (1 - a), 1.0, a)
                 elif ty == "stamp":
                     s, a = stamp_anim(dt)
-                    paste(fr, o["img"], W / 2 + 200, 360, s, a)
+                    paste(fr, o["img"], W / 2 + 200, STAMP_Y, s, a)
                 elif ty == "bignum":
                     s, a = stamp_anim(dt)
                     paste(fr, o["img"], W / 2, 650, s, a)
@@ -916,7 +970,7 @@ def main():
                     break
             # avatar (live clip) or placeholder talk bars
             gfr = int((tl["start"] + t) * FPS)
-            if reader is not None:
+            if reader is not None and not AV_UNDER:
                 af = reader.read(gfr)
                 if af is not None:
                     fr.paste(af, (AV_X, AV_Y), box_mask)
@@ -925,7 +979,7 @@ def main():
             d = ImageDraw.Draw(fr)
             nb, bw, gap = 9, 16, 9
             bx = AV_X + AV_S / 2 - (nb * bw + (nb - 1) * gap) / 2
-            for b in (range(nb) if reader is None else []):
+            for b in (range(nb) if reader is None and AV_W == AV_H else []):
                 hgt = 6 + lvl * 52 * (0.55 + 0.45 * abs(math.sin(gfr * 0.9 + b * 1.7)))
                 x0 = bx + b * (bw + gap)
                 d.rounded_rectangle([x0, AV_Y + AV_S - 48 - hgt, x0 + bw, AV_Y + AV_S - 48], 4, fill=GOLD)
@@ -1002,7 +1056,7 @@ def main():
     with open(out[:-4] + ".srt", "w", encoding="utf-8") as fh, \
             open(out[:-4] + "_script.txt", "w", encoding="utf-8") as sh:
         k = 1
-        sh.write(f"SECRET CODE SOCIETY - CASE FILE {ep['case']}: {ep['title']}\n\n")
+        sh.write(f"SECRET CODE SOCIETY - {FILE_LABEL} {ep['case']}: {ep['title']}\n\n")
         for si, (sc, tl) in enumerate(zip(scenes, timeline)):
             chunks, b = chunk_bounds(sc, tl)
             b = b + tl["start"]
@@ -1010,7 +1064,7 @@ def main():
                 fh.write(f"{k}\n{ts(b[ci])} --> {ts(b[ci + 1])}\n{' '.join(c).replace('*', '')}\n\n")
                 k += 1
             sh.write(f"[{ts(tl['start'])[:-4]}] SCENE {si + 1} - photo: {sc['photo']}\n")
-            sh.write(f"HANDLER: {sc['say']}\n\n")
+            sh.write(f"{HOST_NAME}: {sc['say']}\n\n")
     print("done:", out)
 
 

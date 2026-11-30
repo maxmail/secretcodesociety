@@ -79,12 +79,12 @@
       ],
       "pan": [
         [
-          0.45,
-          0.5
+          0.85,
+          0.55
         ],
         [
-          0.55,
-          0.5
+          0.8,
+          0.55
         ]
       ]
     },
@@ -108,7 +108,8 @@
           0.5,
           0.42
         ]
-      ]
+      ],
+      "fit": "contain"
     },
     {
       "photo": "s05_artifact",
@@ -167,7 +168,8 @@
           "at_word": "Eight plus five",
           "sfx": "thud"
         }
-      ]
+      ],
+      "fit": "contain"
     },
     {
       "photo": "s07_decoder",
