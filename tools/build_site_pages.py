@@ -55,7 +55,7 @@ FOOT = """
 
 MISSIONS = [
     {
-        "slug": "museum", "agent": "handler", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
+        "slug": "museum", "playlist": "PLAEHEA8HZM04", "videos": ['xDxtzUY_DQc', 'WJAbFLX9_Lc', 'n2-RgmfZplQ', 'i3AD1rv8S3s', '2WYUSlHqeT0', 'cVArW-B_N_k', 'huJxh79KwjY'], "agent": "handler", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
         "host": "Handler", "host_img": "/img/handler.jpg", "bg": "/img/caseboard.jpg", "label": "Case file",
         "body_class": "",
         "lede": "A guest ledger from 1929 has vanished from a history museum, and a villain called The Eraser "
@@ -77,7 +77,7 @@ MISSIONS = [
         "cert": "/downloads/mission-1-certificate.pdf",
     },
     {
-        "slug": "zoo", "agent": "wren", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
+        "slug": "zoo", "playlist": "PLEa-T6icvY2k", "videos": ['XR6eZLalmPw', 'FvtwiVIfEXM', 'jV5isVZn1YY', 'Ih3f8mKtypw', 'KbPQN5Qd_tM', 'YnWEAbov-Wc', 'x2mU25XCbKg'], "agent": "wren", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
         "host": "Keeper Wren", "host_img": "/img/keeper_wren.jpg", "bg": "/img/zoo-caseboard.jpg",
         "label": "Zoo file", "body_class": "zoo",
         "lede": "The keepers' field guide, every page they ever wrote about the animals, has disappeared. "
@@ -100,7 +100,7 @@ MISSIONS = [
         "cert": "/downloads/mission-2-certificate.pdf",
     },
     {
-        "slug": "library", "agent": "quill", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
+        "slug": "library", "playlist": "PLT0UrGcZ_Odo", "videos": ['IsiXRgLF4h0', 'ZWsAYXhbP-0', 'NaR3uxRajNI', 'St3C9BWSO-c', 'Til6N6xeg9Q', 'uLjkqzrYze8', 'fsADvBnl1Kg'], "agent": "quill", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
         "host": "Librarian Quill", "host_img": "/img/quill.jpg", "bg": "/img/library-caseboard.jpg",
         "label": "Library file", "body_class": "library",
         "lede": "The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is "
@@ -139,7 +139,7 @@ def mission_page(m):
         <h1><small>MISSION {m['no']} &middot; {e(m['series']).upper()}</small>{e(m['name'])}</h1>{pres}
         <p class="lede">{e(m['lede'])}</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">Watch the episodes</a>
+          <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={m['playlist']}" target="_blank" rel="noopener">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
         <p class="meet">New here? <a href="/agents/#{m['agent']}">Watch {e(m['host'])}'s Agent File</a> to find out why this mission matters.</p>
@@ -156,11 +156,14 @@ def mission_page(m):
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The {len(m['files'])} {m['label'].lower()}s</h2>
-    <p class="intro">Watch them in order. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
     <ol class="files">
 """
     for i, (t, d, _) in enumerate(m["files"], 1):
-        out += f'      <li><span class="n">{m["label"]} {i:02d}</span><strong>{e(t)}</strong>{e(d)}</li>\n'
+        url = f"https://www.youtube.com/watch?v={m['videos'][i - 1]}&amp;list={m['playlist']}"
+        out += (f'      <li><a href="{url}" target="_blank" rel="noopener"><span class="n">{m["label"]} {i:02d}</span>'
+                f'<strong>{e(t)}</strong>{e(d)}<span class="play" aria-hidden="true">&#9654; Watch</span>'
+                f'<span class="sr"> (opens YouTube in a new tab)</span></a></li>\n')
     out += """    </ol>
   </div>
 </section>
@@ -328,10 +331,11 @@ def educators_page():
     out += FOOT.format(scripts="")
     return out
 
-YT = "https://www.youtube.com/@SecretCodeSociety"   # swap for the Agent Files playlist once uploaded
+AGENT_PL = "PLSGc3oVCrX6s"
+YT = f"https://www.youtube.com/playlist?list={AGENT_PL}"
 
 AGENTS = [
-    {"id": "handler", "no": 1, "name": "Handler", "role": "Chief of the Secret Code Society",
+    {"id": "handler", "video": "clH_YThddlg", "no": 1, "name": "Handler", "role": "Chief of the Secret Code Society",
      "img": "/img/handler.jpg", "flash": "/img/agent-handler.jpg",
      "flash_alt": "A boy at a desk at night, working out a code from old letters",
      "mission": ("museum", 1, "The Museum Files"), "first": "Age 10",
@@ -339,7 +343,7 @@ AGENTS = [
               "written in a code nobody could read. It took him a whole summer, one letter at a time, but he "
               "cracked it, and found a family story no one had heard in a hundred years.",
      "why": "A story nobody remembers is a story that's lost."},
-    {"id": "wren", "no": 2, "name": "Keeper Wren", "role": "Zookeeper and field-guide keeper",
+    {"id": "wren", "video": "o7uvIG0DGLg", "no": 2, "name": "Keeper Wren", "role": "Zookeeper and field-guide keeper",
      "img": "/img/keeper_wren.jpg", "flash": "/img/agent-wren.jpg",
      "flash_alt": "Little green frogs sitting on a lily pad in a creek",
      "mission": ("zoo", 2, "The Zoo Files"), "first": "Age 8",
@@ -347,7 +351,7 @@ AGENTS = [
               "the little green frogs. Then one summer the creek dried up, and the frogs were gone. That's when "
               "she decided to spend her life helping people really see animals.",
      "why": "When people really see animals, they want to protect them."},
-    {"id": "quill", "no": 3, "name": "Librarian Quill", "role": "Librarian, with Hoot the owl",
+    {"id": "quill", "video": "6YqpDssv0HI", "no": 3, "name": "Librarian Quill", "role": "Librarian, with Hoot the owl",
      "img": "/img/quill.jpg", "flash": "/img/agent-quill.jpg",
      "flash_alt": "A barn owl at a rainy library window at night",
      "mission": ("library", 3, "The Library Files"), "first": "Read it 3 times",
@@ -373,7 +377,7 @@ def agents_page():
         <h1><small>START HERE &middot; THE AGENT FILES</small>Meet the Agents</h1>
         <p class="lede">Before your first mission, open the three Agent Files. Find out who your handlers are, why they joined the Secret Code Society, and who they're up against. Each file ends with one coded word. Crack all three and you can take the Agent Oath.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="{YT}" rel="noopener">Watch the Agent Files</a>
+          <a class="btn btn-primary" href="{YT}" target="_blank" rel="noopener">Watch the Agent Files</a>
           <a class="btn btn-ghost" href="#oath">Take the oath</a>
         </div>
       </div>
@@ -410,7 +414,7 @@ def agents_page():
             <div><dt>Hosts</dt><dd><a href="/missions/{slug}/">Mission {mno} &middot; {e(series)}</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="{YT}" rel="noopener">Watch Agent File {a['no']:02d}</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}" target="_blank" rel="noopener">&#9654; Watch Agent File {a['no']:02d}</a>
         </div>
       </article>
 """

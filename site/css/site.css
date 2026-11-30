@@ -210,3 +210,10 @@ body.library .files .n{color:var(--accent)}
 .agents-strip img{width:84px;height:84px;border-radius:50%;border:3px solid var(--brass);flex:none}
 .agents-strip strong{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem}
 .agents-strip span{font-size:.92rem;color:var(--muted)}
+
+/* clickable case file tiles */
+.files li a{display:block;color:inherit;text-decoration:none;height:100%}
+.files li:has(a){padding:0;transition:transform .15s ease,box-shadow .15s ease}
+.files li a{padding:1.1rem 1.2rem 1.2rem}
+.files li:has(a):hover{transform:rotate(0) translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.files .play{display:block;width:max-content;margin-top:.8rem;font-family:var(--body);font-weight:800;font-size:.85rem;color:var(--paper);background:var(--accent);padding:.3rem .65rem;border-radius:4px}
