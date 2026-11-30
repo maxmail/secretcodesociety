@@ -29,7 +29,7 @@ def card():
     d.text((px + pw / 2, py + ph / 2 + 18), "PASTE YOU", font=f(TYPE, 30), fill=(150, 140, 120), anchor="mm")
     x0, x1 = px + pw + 40, CW - 40
     y = 215
-    for lab in ("AGENT NAME", "AGENT NUMBER", "SWORN IN (DATE)"):
+    for lab in ("AGENT NAME", "AGENT NUMBER", "OATH AFFIRMED (DATE)"):
         d.text((x0, y), lab, font=f(MB, 26), fill=RED, anchor="ls")
         d.line([x0, y + 62, x1, y + 62], fill=INK, width=3)
         y += 112

@@ -299,7 +299,7 @@ def educators_page():
 <section class="lab" aria-labelledby="run-h">
   <div class="wrap">
     <h2 id="run-h">Three ways to run a mission</h2>
-    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Agent Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Agent Oath. Print the free <a href="/downloads/agent-id-cards.pdf" download>Agent ID cards</a> to swear them in.</p>
+    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Agent Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Agent Oath. Print the free <a href="/downloads/agent-id-cards.pdf" download>Agent ID cards</a> for students to fill in once they affirm the oath.</p>
     <div class="steps">
       <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Agent Log while you take attendance.</p></div>
       <div class="step"><h3 style="color:var(--ink)">One class period</h3><p style="color:#5a4f3c">Watch all seven episodes in about 45 minutes, decoding as you go, and finish with the passphrase.</p></div>
@@ -457,12 +457,12 @@ def agents_page():
       </div>
       <div class="card">
         <h3>Say the oath</h3>
-        <p style="font-family:var(--body);margin-top:0">Put your three words in the order Librarian Quill says them in the oath, then swear in.</p>
-        <form data-check="{h('LOOKTHINKREMEMBER')}" data-reveal="sworn" data-ok="You're sworn in, Agent! Print your Agent ID card below." data-no="Not yet. Listen to the end of Agent File 03 for the order.">
+        <p style="font-family:var(--body);margin-top:0">Put your three words in the order Librarian Quill says them in the oath, then click “I affirm!”</p>
+        <form data-check="{h('LOOKTHINKREMEMBER')}" data-reveal="sworn" data-ok="Oath affirmed. Welcome to the Society, Agent! Print your Agent ID card below." data-no="Not yet. Listen to the end of Agent File 03 for the order.">
           <div class="answer">
             <label class="sr" for="pass">The three words</label>
             <input id="pass" autocomplete="off" maxlength="24" placeholder="Three words">
-            <button type="submit">Swear in</button>
+            <button type="submit">I affirm!</button>
           </div>
         </form>
         <div class="status" role="status"></div>
