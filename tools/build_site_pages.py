@@ -335,7 +335,7 @@ AGENT_PL = "PLSGc3oVCrX6s"
 YT = f"https://www.youtube.com/playlist?list={AGENT_PL}"
 
 AGENTS = [
-    {"id": "handler", "video": "clH_YThddlg", "no": 1, "name": "Handler", "role": "Chief of the Secret Code Society",
+    {"id": "handler", "video": "gRl5Jbtr_9k", "no": 1, "name": "Handler", "role": "Chief of the Secret Code Society",
      "img": "/img/handler.jpg", "flash": "/img/agent-handler.jpg",
      "flash_alt": "A boy at a desk at night, working out a code from old letters",
      "mission": ("museum", 1, "The Museum Files"), "first": "Age 10",
@@ -343,7 +343,7 @@ AGENTS = [
               "written in a code nobody could read. It took him a whole summer, one letter at a time, but he "
               "cracked it, and found a family story no one had heard in a hundred years.",
      "why": "A story nobody remembers is a story that's lost."},
-    {"id": "wren", "video": "o7uvIG0DGLg", "no": 2, "name": "Keeper Wren", "role": "Zookeeper and field-guide keeper",
+    {"id": "wren", "video": "l_geoBsHgVc", "no": 2, "name": "Keeper Wren", "role": "Zookeeper and field-guide keeper",
      "img": "/img/keeper_wren.jpg", "flash": "/img/agent-wren.jpg",
      "flash_alt": "Little green frogs sitting on a lily pad in a creek",
      "mission": ("zoo", 2, "The Zoo Files"), "first": "Age 8",
@@ -351,7 +351,7 @@ AGENTS = [
               "the little green frogs. Then one summer the creek dried up, and the frogs were gone. That's when "
               "she decided to spend her life helping people really see animals.",
      "why": "When people really see animals, they want to protect them."},
-    {"id": "quill", "video": "6YqpDssv0HI", "no": 3, "name": "Librarian Quill", "role": "Librarian, with Hoot the owl",
+    {"id": "quill", "video": "onAckEpO_tU", "no": 3, "name": "Librarian Quill", "role": "Librarian, with Hoot the owl",
      "img": "/img/quill.jpg", "flash": "/img/agent-quill.jpg",
      "flash_alt": "A barn owl at a rainy library window at night",
      "mission": ("library", 3, "The Library Files"), "first": "Read it 3 times",
