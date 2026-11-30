@@ -9,7 +9,7 @@ CUR = ' aria-current="page"'
 
 
 def header(current, bg, body_class=""):
-    nav = [("/agents/", "Agents", "agents"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
+    nav = [("/agents/", "Keepers", "agents"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
            ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues")]
     links = "\n".join(
         f'        <a href="{u}"{CUR if k == current else ""}>{t}</a>' for u, t, k in nav)
@@ -81,7 +81,7 @@ MISSIONS = [
         "host": "Keeper Wren", "host_img": "/img/keeper_wren.jpg", "bg": "/img/zoo-caseboard.jpg",
         "label": "Zoo file", "body_class": "zoo",
         "lede": "The keepers' field guide, every page they ever wrote about the animals, has disappeared. "
-                "Keeper Wren needs agents to crack codes hidden in true animal facts before The Eraser wipes "
+                "Keeper Wren needs Code Keepers to crack codes hidden in true animal facts before The Eraser wipes "
                 "them away.",
         "host_line": "Your guide: Keeper Wren",
         "presented": "Presented by Zoos4You",
@@ -104,7 +104,7 @@ MISSIONS = [
         "host": "Librarian Quill", "host_img": "/img/quill.jpg", "bg": "/img/library-caseboard.jpg",
         "label": "Library file", "body_class": "library",
         "lede": "The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is "
-                "a dog-eared bookmark. Librarian Quill and Hoot the owl need agents to crack codes hidden in "
+                "a dog-eared bookmark. Librarian Quill and Hoot the owl need Code Keepers to crack codes hidden in "
                 "how libraries really work.",
         "host_line": "Your guide: Librarian Quill",
         "presented": None,
@@ -142,7 +142,7 @@ def mission_page(m):
           <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={m['playlist']}" target="_blank" rel="noopener">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
-        <p class="meet">New here? <a href="/agents/#{m['agent']}">Watch {e(m['host'])}'s Agent File</a> to find out why this mission matters.</p>
+        <p class="meet">New here? <a href="/agents/#{m['agent']}">Watch {e(m['host'])}'s Keeper File</a> to find out why this mission matters.</p>
       </div>
       <div class="host">
         <img src="{m['host_img']}" alt="{e(m['host'])}, host of {e(m['series'])}" width="640" height="640">
@@ -170,7 +170,7 @@ def mission_page(m):
 
 <section class="lab" aria-labelledby="check-h">
   <div class="wrap">
-    <h2 id="check-h">Check your work, agent</h2>
+    <h2 id="check-h">Check your work, Code Keeper</h2>
     <p class="intro">Decoded a clue? Check it here. Your answers stay on your device.</p>
     <div class="checkers">
       <div class="card">
@@ -209,7 +209,7 @@ def mission_page(m):
     <div class="kit">
       <a href="/downloads/secret-code-society-decoder.pdf" download><strong>Decoder</strong><span>Print on cardstock, cut out both wheels and join them with a paper brad.</span><em>PDF &middot; 2 pages</em></a>
       <a href="{m['cert']}" download><strong>Certificate</strong><span>Solved the passphrase? Print your Mission Complete certificate.</span><em>PDF &middot; 1 page</em></a>
-      <a href="{m['guide']}" download><strong>Educator guide</strong><span>Lesson plan, discussion questions, Agent Log, field-trip sheet and answer key.</span><em>PDF &middot; 7 pages</em></a>
+      <a href="{m['guide']}" download><strong>Educator guide</strong><span>Lesson plan, discussion questions, Code Keeper Log, field-trip sheet and answer key.</span><em>PDF &middot; 7 pages</em></a>
     </div>
   </div>
 </section>
@@ -223,7 +223,7 @@ def educators_page():
     e = html.escape
     out = HEAD.format(title="Free educator guides | Secret Code Society",
                       desc="Free educator guides for Secret Code Society missions: lesson plans, discussion questions, "
-                           "student Agent Logs, field-trip sheets and answer keys for grades 3 to 8.",
+                           "student Code Keeper Logs, field-trip sheets and answer keys for grades 3 to 8.",
                       og="/img/handler.jpg", body_class="")
     out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
     out += TOP.format(links=header("educators", ""))
@@ -249,7 +249,7 @@ def educators_page():
     <ul class="intro" style="columns:2;max-width:760px;padding-left:1.1rem">
       <li>How the mission works</li><li>Decoder how-to with a worked example</li>
       <li>Learning goals</li><li>Episode-by-episode guide</li>
-      <li>Discussion questions</li><li>Student Agent Log</li>
+      <li>Discussion questions</li><li>Student Code Keeper Log</li>
       <li>Field-trip sheet and answer key</li>
     </ul>
     <div class="guides">
@@ -299,9 +299,9 @@ def educators_page():
 <section class="lab" aria-labelledby="run-h">
   <div class="wrap">
     <h2 id="run-h">Three ways to run a mission</h2>
-    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Agent Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Agent Oath. Print the free <a href="/downloads/agent-id-cards.pdf" download>Agent ID cards</a> for students to fill in once they affirm the oath.</p>
+    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Keeper Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Code Keeper's Oath. Print the free <a href="/downloads/code-keeper-id-cards.pdf" download>Code Keeper ID cards</a> for students to fill in once they affirm the oath.</p>
     <div class="steps">
-      <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Agent Log while you take attendance.</p></div>
+      <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Code Keeper Log while you take attendance.</p></div>
       <div class="step"><h3 style="color:var(--ink)">One class period</h3><p style="color:#5a4f3c">Watch all seven episodes in about 45 minutes, decoding as you go, and finish with the passphrase.</p></div>
       <div class="step"><h3 style="color:var(--ink)">Field trip</h3><p style="color:#5a4f3c">Watch episodes 1 and 2 before the trip, then use the field-trip sheet on site to find the real objects, animals and shelves.</p></div>
     </div>
@@ -365,19 +365,19 @@ AGENTS = [
 
 def agents_page():
     e = html.escape
-    out = HEAD.format(title="Meet the Agents | Secret Code Society",
-                      desc="Meet Handler, Keeper Wren and Librarian Quill. Watch the three Agent Files, decode one word "
-                           "from each, and take the Agent Oath. Free printable Agent ID cards.",
+    out = HEAD.format(title="Meet the Keepers | Secret Code Society",
+                      desc="Meet Handler, Keeper Wren and Librarian Quill. Watch the three Keeper Files, decode one word "
+                           "from each, and take the Code Keeper's Oath. Free printable Code Keeper ID cards.",
                       og="/img/handler.jpg", body_class="")
     out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
     out += TOP.format(links=header("agents", ""))
     out += f"""    <div class="phero-inner">
       <div>
         <p class="crumb"><a href="/">Home</a> / Agents</p>
-        <h1><small>START HERE &middot; THE AGENT FILES</small>Meet the Agents</h1>
-        <p class="lede">Before your first mission, open the three Agent Files. Find out who your handlers are, why they joined the Secret Code Society, and who they're up against. Each file ends with one coded word. Crack all three and you can take the Agent Oath.</p>
+        <h1><small>START HERE &middot; THE KEEPER FILES</small>Meet the Keepers</h1>
+        <p class="lede">Before your first mission, open the three Keeper Files. Meet the Code Keepers who lead the Secret Code Society, find out why they joined, and who they're up against. Each file ends with one coded word. Crack all three and you can take the Code Keeper's Oath.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="{YT}" target="_blank" rel="noopener">Watch the Agent Files</a>
+          <a class="btn btn-primary" href="{YT}" target="_blank" rel="noopener">Watch the Keeper Files</a>
           <a class="btn btn-ghost" href="#oath">Take the oath</a>
         </div>
       </div>
@@ -393,7 +393,7 @@ def agents_page():
 <main>
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
-    <h2 id="files-h">The three Agent Files</h2>
+    <h2 id="files-h">The three Keeper Files</h2>
     <p class="intro">Watch them in order. About a minute each.</p>
     <div class="dossiers">
 """
@@ -405,7 +405,7 @@ def agents_page():
           <img class="flash" src="{a['flash']}" alt="{e(a['flash_alt'])}" width="600" height="800" loading="lazy">
         </div>
         <div class="dossier-body">
-          <span class="n">Agent File {a['no']:02d}</span>
+          <span class="n">Keeper File {a['no']:02d}</span>
           <h3>{e(a['name'])}</h3>
           <p class="role">{e(a['role'])}</p>
           <p>{e(a['story'])}</p>
@@ -414,7 +414,7 @@ def agents_page():
             <div><dt>Hosts</dt><dd><a href="/missions/{slug}/">Mission {mno} &middot; {e(series)}</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}" target="_blank" rel="noopener">&#9654; Watch Agent File {a['no']:02d}</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}" target="_blank" rel="noopener">&#9654; Watch Keeper File {a['no']:02d}</a>
         </div>
       </article>
 """
@@ -427,7 +427,7 @@ def agents_page():
         <h3 id="eraser-h">The Eraser</h3>
         <p>Nobody knows who The Eraser is. Nobody has ever seen him. He leaves notes behind, and every note says the same thing in a different way: he wants the world to forget its stories, its animals and its books.</p>
         <p class="note">&ldquo;THE WORLD WILL FORGET.&rdquo;</p>
-        <p>That's why the Secret Code Society needs agents like you.</p>
+        <p>That's why the Secret Code Society needs Code Keepers like you.</p>
       </div>
     </article>
   </div>
@@ -435,17 +435,17 @@ def agents_page():
 
 <section class="lab" id="oath" aria-labelledby="oath-h">
   <div class="wrap">
-    <h2 id="oath-h">Take the Agent Oath</h2>
-    <p class="intro">Each Agent File ends with a code card. Set your decoder, crack the word, and check it here. Your answers stay on your device.</p>
+    <h2 id="oath-h">Take the Code Keeper's Oath</h2>
+    <p class="intro">Each Keeper File ends with a code card. Set your decoder, crack the word, and check it here. Your answers stay on your device.</p>
     <div class="checkers">
       <div class="card">
         <h3>Check a word</h3>
         <form data-check="" data-ok="Correct! That's one word of the oath." data-no="Not quite. Check the key number and count again.">
-          <label for="ep">Agent File</label>
+          <label for="ep">Keeper File</label>
           <select id="ep">
 """
     for a, w in zip(AGENTS, ("REMEMBER", "LOOK", "THINK")):
-        out += f'            <option value="{h(w)}">Agent File {a["no"]:02d}: {e(a["name"])}</option>\n'
+        out += f'            <option value="{h(w)}">Keeper File {a["no"]:02d}: {e(a["name"])}</option>\n'
     out += f"""          </select>
           <div class="answer">
             <label class="sr" for="clue">Your decoded word</label>
@@ -458,7 +458,7 @@ def agents_page():
       <div class="card">
         <h3>Say the oath</h3>
         <p style="font-family:var(--body);margin-top:0">Put your three words in the order Librarian Quill says them in the oath, then click “I affirm!”</p>
-        <form data-check="{h('LOOKTHINKREMEMBER')}" data-reveal="sworn" data-ok="Oath affirmed. Welcome to the Society, Agent! Print your Agent ID card below." data-no="Not yet. Listen to the end of Agent File 03 for the order.">
+        <form data-check="{h('LOOKTHINKREMEMBER')}" data-reveal="sworn" data-ok="Oath affirmed. Welcome to the Society, Code Keeper! Print your Code Keeper ID card below." data-no="Not yet. Listen to the end of Keeper File 03 for the order.">
           <div class="answer">
             <label class="sr" for="pass">The three words</label>
             <input id="pass" autocomplete="off" maxlength="24" placeholder="Three words">
@@ -470,7 +470,7 @@ def agents_page():
     </div>
     <div id="sworn" class="sworn" hidden>
       <p class="oath">&ldquo;I will look closely, think carefully, and never let the world forget.&rdquo;</p>
-      <a class="btn btn-primary" href="/downloads/agent-id-cards.pdf" download>Print your Agent ID card</a>
+      <a class="btn btn-primary" href="/downloads/code-keeper-id-cards.pdf" download>Print your Code Keeper ID card</a>
       <a class="btn btn-ghost dark" href="/#missions">Start Mission 1</a>
     </div>
   </div>

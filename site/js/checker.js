@@ -19,7 +19,7 @@
       var ok = (await hash(g)) === want;
       if (ok) {
         out.className = "status ok";
-        out.textContent = form.getAttribute("data-ok") || "Correct, agent!";
+        out.textContent = form.getAttribute("data-ok") || "Correct, Code Keeper!";
         var rv = form.getAttribute("data-reveal");
         if (rv && document.getElementById(rv)) document.getElementById(rv).hidden = false;
       } else {

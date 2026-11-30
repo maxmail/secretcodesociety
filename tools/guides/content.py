@@ -320,8 +320,8 @@ LIBRARY = {
              "school or public library.",
              [("In the classroom", [
                  "One episode a day as a 5-minute lesson starter, or all seven in one 45-minute class.",
-                 "Print a decoder for each student (cardstock works best) and the Agent Log.",
-                 "Practice with the code 5 · 11 · 9 · 18 · 24 and key A = 5. The answer is AGENT.",
+                 "Print a decoder for each student (cardstock works best) and the Code Keeper Log.",
+                 "Practice with the code 15 · 9 · 9 · 20 · 9 · 22 and key A = 5. The answer is KEEPER.",
               ]),
               ("With a library visit", [
                  "Watch Library Files 01 and 02 before the visit so students know how the decoder works.",
@@ -334,7 +334,7 @@ LIBRARY = {
                  "Hand out Mission Complete certificates (free on secretcodesociety.com).",
                  "Action project: help every student who doesn't have one sign up for a library card.",
               ])]),
-    "hunt": ("Library Hunt: Agent Field Notes", [
+    "hunt": ("Library Hunt: Field Notes", [
         ("Library card", "Ask how to get a library card. What do you need to sign up?"),
         ("Call number", "Find a nonfiction book about animals. Write its call number."),
         ("Fiction shelf", "Find a fiction book. Write the author's last name and where it sits."),

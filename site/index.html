@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Code Society | Crack the code. Discover the history.</title>
-<meta name="description" content="Short mysteries for young agents at museums, zoos and more. Watch an episode, crack the coded clue with your decoder, and learn something true. Free printable decoder and educator guides.">
+<meta name="description" content="Short mysteries for young Code Keepers at museums, zoos and more. Watch an episode, crack the coded clue with your decoder, and learn something true. Free printable decoder and educator guides.">
 <meta property="og:title" content="Secret Code Society">
-<meta property="og:description" content="Crack the code. Discover something true. Short mysteries for young agents at museums, zoos and more, with a free printable decoder.">
+<meta property="og:description" content="Crack the code. Discover something true. Short mysteries for young Code Keepers at museums, zoos and more, with a free printable decoder.">
 <meta property="og:image" content="/img/handler.jpg">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/site.css">
@@ -19,7 +19,7 @@
     <div class="top">
       <a class="mark" href="/"><img src="/img/handler.jpg" alt="">Secret Code Society</a>
       <nav aria-label="Main">
-        <a href="/agents/">Agents</a>
+        <a href="/agents/">Keepers</a>
         <a href="#missions">Missions</a>
         <a href="#try">Try the decoder</a>
         <a href="/educators/">Educators</a>
@@ -29,9 +29,9 @@
     <div class="hero-inner">
       <div>
         <h1>Secret Code<span>Society</span></h1>
-        <p class="lede">Crack the code. Discover something true. Short mysteries for young agents at museums, zoos and more. Every episode ends with a coded clue you solve with your own decoder.</p>
+        <p class="lede">Crack the code. Discover something true. Short mysteries for young Code Keepers at museums, zoos and more. Every episode ends with a coded clue you solve with your own decoder.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/agents/">New agent? Start here</a>
+          <a class="btn btn-primary" href="/agents/">New Code Keeper? Start here</a>
           <a class="btn btn-ghost" href="#missions">Choose a mission</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the free decoder</a>
         </div>
@@ -47,7 +47,7 @@
 <main>
 <section class="lab" id="try" aria-labelledby="try-h">
   <div class="wrap">
-    <h2 id="try-h">Try it right now, agent</h2>
+    <h2 id="try-h">Try it right now, Code Keeper</h2>
     <p class="intro">Every episode ends with a code card like this one. Turn the number wheel until the key number sits under the letter A, then read the letter above each number.</p>
     <div class="lab-grid">
       <div class="wheel">
@@ -69,7 +69,7 @@
       </div>
       <div class="card">
         <h3>Practice clue</h3>
-        <div class="code" aria-label="Code: 5, 11, 9, 18, 24">5 · 11 · 9 · 18 · 24</div>
+        <div class="code" aria-label="Code: 15, 9, 9, 20, 9, 22">15 · 9 · 9 · 20 · 9 · 22</div>
         <div>Key: A = 5</div>
         <div class="keyrow">
           <button type="button" id="minus" aria-label="Turn dial back one">&minus;</button>
@@ -100,14 +100,14 @@
 
 <section id="agents" aria-labelledby="agents-h">
   <div class="wrap">
-    <h2 id="agents-h">Meet your handlers</h2>
-    <p class="intro">Every agent starts with the three Agent Files. Find out why Handler, Keeper Wren and Librarian Quill joined the Secret Code Society, crack one word from each, and take the Agent Oath.</p>
+    <h2 id="agents-h">Meet the Keepers</h2>
+    <p class="intro">Every Code Keeper starts with the three Keeper Files. Find out why Handler, Keeper Wren and Librarian Quill joined the Secret Code Society, crack one word from each, and take the Code Keeper's Oath.</p>
     <div class="agents-strip">
       <a href="/agents/#handler"><img src="/img/handler.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Handler</strong><span>The boy who cracked his grandmother's letters</span></div></a>
       <a href="/agents/#wren"><img src="/img/keeper_wren.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Keeper Wren</strong><span>The girl who drew the creek frogs</span></div></a>
       <a href="/agents/#quill"><img src="/img/quill.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Librarian Quill</strong><span>The reader who got a visit from an owl</span></div></a>
     </div>
-    <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/agents/">Open the Agent Files</a></p>
+    <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/agents/">Open the Keeper Files</a></p>
   </div>
 </section>
 
@@ -167,7 +167,7 @@
         <li>Printable decoder for every child, free for home and classroom use</li>
       </ul>
       <p><a class="btn btn-primary" href="/educators/">Free educator guides</a></p>
-      <p class="intro">Each guide has an episode-by-episode lesson plan, a student Agent Log, a field-trip sheet and an answer key. Print the decoder on cardstock and join the wheels with a paper brad.</p>
+      <p class="intro">Each guide has an episode-by-episode lesson plan, a student Code Keeper Log, a field-trip sheet and an answer key. Print the decoder on cardstock and join the wheels with a paper brad.</p>
     </div>
     <div id="venues">
       <h2>Bring a mission to your venue</h2>
@@ -220,7 +220,7 @@
     var g = document.getElementById("guess").value.trim().toUpperCase().replace(/[^A-Z]/g,"");
     var r = document.getElementById("result");
     if(!g){ r.className="no"; r.textContent="Type the word you decoded, then check it."; return; }
-    if(g === "AGENT"){ r.className="ok"; r.textContent="Correct, agent. Pick a mission and start with episode 1."; }
+    if(g === "KEEPER"){ r.className="ok"; r.textContent="Correct, Code Keeper! Pick a mission and start with episode 1."; }
     else { r.className="no"; r.textContent="Not quite. Set the dial to A = 5 and read the letter above each number."; }
   };
   document.getElementById("yr").textContent = new Date().getFullYear();

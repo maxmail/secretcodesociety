@@ -99,13 +99,13 @@ def visit_plan(m, edition, st):
             "change, so confirm the route with museum staff before your visit.", st["body"]))
         plan = [
             ("Before the visit (classroom, 20–30 min)", [
-                "Print a decoder for each student (cardstock works best) and the Agent Log.",
-                "Practice with the code 5 · 11 · 9 · 18 · 24 and key A = 5. The answer is AGENT.",
+                "Print a decoder for each student (cardstock works best) and the Code Keeper Log.",
+                "Practice with the code 15 · 9 · 9 · 20 · 9 · 22 and key A = 5. The answer is KEEPER.",
                 "Watch Case Files 01 and 02 and decode both clues together.",
                 "Review museum manners and the firearm safety rule on the Notes page.",
             ]),
             ("At the museum (60–90 min)", [
-                "Split into small agent teams with an adult. Each team carries decoders, Agent Logs and the Gallery Hunt.",
+                "Split into small teams with an adult. Each team carries decoders, Code Keeper Logs and the Gallery Hunt.",
                 "Follow the trail in episode order: the Mason Hotel and J.M. Davis panel, the stein "
                 "collection and coffee shop mural, the World War I posters, the John Rogers statuary, "
                 "the music boxes, the Cooweescoowee District (Cherokee) exhibit, and the outlaw and "
@@ -127,8 +127,8 @@ def visit_plan(m, edition, st):
         plan = [
             ("In the classroom", [
                 "One episode a day as a 5-minute lesson starter, or all seven in one 45-minute class.",
-                "Print a decoder for each student (cardstock works best) and the Agent Log.",
-                "Practice with the code 5 · 11 · 9 · 18 · 24 and key A = 5. The answer is AGENT.",
+                "Print a decoder for each student (cardstock works best) and the Code Keeper Log.",
+                "Practice with the code 15 · 9 · 9 · 20 · 9 · 22 and key A = 5. The answer is KEEPER.",
             ]),
             ("With a museum visit", [
                 "Watch Case Files 01 and 02 before the trip so students know how the decoder works.",
@@ -150,8 +150,8 @@ def visit_plan(m, edition, st):
         plan = [
             ("In the classroom", [
                 "One episode a day as a 5-minute lesson starter, or all seven in one 45-minute class.",
-                "Print a decoder for each student (cardstock works best) and the Agent Log.",
-                "Practice with the code 5 · 11 · 9 · 18 · 24 and key A = 5. The answer is AGENT.",
+                "Print a decoder for each student (cardstock works best) and the Code Keeper Log.",
+                "Practice with the code 15 · 9 · 9 · 20 · 9 · 22 and key A = 5. The answer is KEEPER.",
             ]),
             ("With a zoo visit", [
                 "Watch Zoo Files 01 and 02 before the trip so students know how the decoder works.",
@@ -175,13 +175,13 @@ def hunt(m, edition, st):
     out = []
     if m.get("hunt"):
         out.append(Paragraph(m["hunt"][0], st["h1"]))
-        out.append(Paragraph("Agent name: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
+        out.append(Paragraph("Code Keeper: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
         out.append(Spacer(1, 6))
         rows = m["hunt"][1]
     elif m["slug"] == "museum":
         title = "Gallery Hunt" if edition == "jmdavis" else "Museum Hunt"
-        out.append(Paragraph(f"{title}: Agent Field Notes", st["h1"]))
-        out.append(Paragraph("Agent name: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
+        out.append(Paragraph(f"{title}: Field Notes", st["h1"]))
+        out.append(Paragraph("Code Keeper: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
         out.append(Spacer(1, 6))
         if edition == "jmdavis":
             rows = [
@@ -204,8 +204,8 @@ def hunt(m, edition, st):
                 ("Make a key", "Find a year on any label. Make a key number from it, Handler-style."),
             ]
     else:
-        out.append(Paragraph("Zoo Observation: Agent Field Notes", st["h1"]))
-        out.append(Paragraph("Agent name: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
+        out.append(Paragraph("Zoo Observation: Field Notes", st["h1"]))
+        out.append(Paragraph("Code Keeper: ______________________________ &nbsp;&nbsp; Team: ______________", st["body"]))
         out.append(Spacer(1, 6))
         rows = [
             ("Giraffe", "How does its long neck help it? Watch how it eats."),
@@ -230,9 +230,9 @@ def hunt(m, edition, st):
 
 
 def agent_log(m, st):
-    out = [Paragraph("Agent Log", st["h1"]),
+    out = [Paragraph("Code Keeper Log", st["h1"]),
            Paragraph(f"Mission {m['mission_no']}: {m['mission']} &nbsp;&nbsp;•&nbsp;&nbsp; "
-                     "Agent name: ______________________________", st["body"]),
+                     "Code Keeper: ______________________________", st["body"]),
            Paragraph("For each episode, write the key number, set your dial so A lines up with it, "
                      "then write the letter that sits above each number.", st["small"]),
            Spacer(1, 8)]
@@ -343,7 +343,7 @@ def build_guide(m, edition, path):
                            "episodes were filmed.", st["body"]))
     quick = [["What students do", "Watch, decode, discuss, and close the case"],
              ["Time", "5 minutes per episode, or one 45-minute class"],
-             ["Materials", "A printable decoder (free online), a pencil, and the Agent Log in this guide"],
+             ["Materials", "A printable decoder (free online), a pencil, and the Code Keeper Log in this guide"],
              ["Watch", "youtube.com/@SecretCodeSociety"],
              ["Access", "Closed captions on every episode; pause and replay as often as needed"]]
     t = Table([[Paragraph(f"<b>{a}</b>", st["cellb"]), Paragraph(b, st["cell"])] for a, b in quick],
@@ -369,8 +369,8 @@ def build_guide(m, edition, path):
         "For each number in the code, find it on the inner wheel and write the letter above it.",
     ], st)
     s.append(Paragraph("Worked example, key A = 5:", st["h3"]))
-    s.append(Boxes([5, 11, 9, 18, 24], size=28, show_letters="AGENT"))
-    s.append(Paragraph("With A over 5, the letter over 11 is G, over 9 is E, over 18 is N, and over 24 is T.",
+    s.append(Boxes([15, 9, 9, 20, 9, 22], size=28, show_letters="KEEPER"))
+    s.append(Paragraph("With A over 5, the letter over 15 is K, over 9 is E, over 20 is P, and over 22 is R.",
                        st["small"]))
     s.append(Paragraph("No decoder handy? Write A to Z in a row, then write the numbers under it, "
                        "starting with the key under A and wrapping from 26 back to 1.", st["small"]))
@@ -445,7 +445,7 @@ def build_certificate(m, path):
     c.setFont("Anton", 50); c.setFillColor(INK)
     c.drawCentredString(c_w / 2, c_h - 2.6 * inch, "MISSION COMPLETE")
     c.setFont("Mont", 14); c.setFillColor(INK)
-    c.drawCentredString(c_w / 2, c_h - 3.15 * inch, "This certifies that agent")
+    c.drawCentredString(c_w / 2, c_h - 3.15 * inch, "This certifies that Code Keeper")
     c.setStrokeColor(INK); c.setLineWidth(1); c.line(c_w / 2 - 3 * inch, c_h - 4.05 * inch, c_w / 2 + 3 * inch, c_h - 4.05 * inch)
     c.setFont("Mont", 14)
     c.drawCentredString(c_w / 2, c_h - 4.55 * inch,
