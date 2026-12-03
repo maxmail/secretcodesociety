@@ -217,3 +217,21 @@ body.library .files .n{color:var(--accent)}
 .files li a{padding:1.1rem 1.2rem 1.2rem}
 .files li:has(a):hover{transform:rotate(0) translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .files .play{display:block;width:max-content;margin-top:.8rem;font-family:var(--body);font-weight:800;font-size:.85rem;color:var(--paper);background:var(--accent);padding:.3rem .65rem;border-radius:4px}
+
+/* progress tracker */
+.progress{margin:1.6rem 0 0;max-width:520px}
+.progress-bar{height:14px;background:rgba(242,230,201,.15);border:2px solid var(--brass);border-radius:999px;overflow:hidden}
+.progress-bar span{display:block;height:100%;width:0;background:var(--brass);transition:width .4s ease}
+.progress-text{font-family:var(--type);color:var(--paper);margin:.5rem 0 0;font-size:1rem}
+.progress.done .progress-bar span{background:#5fa35f}
+.files li.solved .n::after{content:" \2713 DECODED";color:#2d6a2d}
+.dossier.solved .n::after{content:" \2713 WORD DECODED";color:#5fa35f}
+/* hints */
+.hint{margin-top:2rem;background:#fffaf0;border-left:6px solid var(--accent,var(--brass));padding:1rem 1.3rem;max-width:760px;font-family:var(--body);color:var(--ink)}
+.hint summary{cursor:pointer;font-weight:800;font-size:1.05rem;min-height:44px;display:flex;align-items:center}
+.hint ol{margin:.6rem 0 .2rem;padding-left:1.3rem;line-height:1.55}
+.hint li{margin:.35rem 0}
+/* home extras */
+.mprog{font-family:var(--type);font-size:.95rem;margin:.2rem 0 .8rem;color:var(--brass)}
+.mprog.done{color:#5fa35f}
+.grownups{background:rgba(212,166,58,.1);border-left:4px solid var(--brass);padding:.8rem 1rem;font-size:1rem}

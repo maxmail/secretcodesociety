@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Code Society | Crack the code. Discover the history.</title>
 <meta name="description" content="Short mysteries for young Code Keepers at museums, zoos and more. Watch an episode, crack the coded clue with your decoder, and learn something true. Free printable decoder and educator guides.">
+<link rel="canonical" href="https://secretcodesociety.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Secret Code Society">
+<meta property="og:url" content="https://secretcodesociety.com/">
 <meta property="og:title" content="Secret Code Society">
 <meta property="og:description" content="Crack the code. Discover something true. Short mysteries for young Code Keepers at museums, zoos and more, with a free printable decoder.">
-<meta property="og:image" content="/img/handler.jpg">
+<meta property="og:image" content="https://secretcodesociety.com/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Secret Code Society: free mysteries for young Code Keepers">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
@@ -19,7 +27,7 @@
     <div class="top">
       <a class="mark" href="/"><img src="/img/handler.jpg" alt="">Secret Code Society</a>
       <nav aria-label="Main">
-        <a href="/agents/">Keepers</a>
+        <a href="/keepers/">Keepers</a>
         <a href="#missions">Missions</a>
         <a href="#try">Try the decoder</a>
         <a href="/educators/">Educators</a>
@@ -31,7 +39,7 @@
         <h1>Secret Code<span>Society</span></h1>
         <p class="lede">Crack the code. Discover something true. Short mysteries for young Code Keepers at museums, zoos and more. Every episode ends with a coded clue you solve with your own decoder.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/agents/">New Code Keeper? Start here</a>
+          <a class="btn btn-primary" href="/keepers/">New Code Keeper? Start here</a>
           <a class="btn btn-ghost" href="#missions">Choose a mission</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the free decoder</a>
         </div>
@@ -103,11 +111,11 @@
     <h2 id="agents-h">Meet the Keepers</h2>
     <p class="intro">Every Code Keeper starts with the three Keeper Files. Find out why Handler, Keeper Wren and Librarian Quill joined the Secret Code Society, crack one word from each, and take the Code Keeper's Oath.</p>
     <div class="agents-strip">
-      <a href="/agents/#handler"><img src="/img/handler.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Handler</strong><span>The boy who cracked his grandmother's letters</span></div></a>
-      <a href="/agents/#wren"><img src="/img/keeper_wren.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Keeper Wren</strong><span>The girl who drew the creek frogs</span></div></a>
-      <a href="/agents/#quill"><img src="/img/quill.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Librarian Quill</strong><span>The reader who got a visit from an owl</span></div></a>
+      <a href="/keepers/#handler"><img src="/img/handler.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Handler</strong><span>The boy who cracked his grandmother's letters</span></div></a>
+      <a href="/keepers/#wren"><img src="/img/keeper_wren.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Keeper Wren</strong><span>The girl who drew the creek frogs</span></div></a>
+      <a href="/keepers/#quill"><img src="/img/quill.jpg" alt="" width="640" height="640" loading="lazy"><div><strong>Librarian Quill</strong><span>The reader who got a visit from an owl</span></div></a>
     </div>
-    <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/agents/">Open the Keeper Files</a></p>
+    <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/keepers/">Open the Keeper Files</a></p>
   </div>
 </section>
 
@@ -122,6 +130,7 @@
           <span class="tag">Mission 1 &middot; The Museum Files &middot; with Handler</span>
           <h3>The Missing Ledger</h3>
           <p>A 1929 guest ledger has vanished from a history museum. Follow the trail through steins, wartime posters, music boxes and more.</p>
+          <p class="mprog" data-mission="/missions/museum/" hidden></p>
           <a class="btn" href="/missions/museum/">Open Mission 1</a>
         </div>
       </li>
@@ -131,6 +140,7 @@
           <span class="tag">Mission 2 &middot; The Zoo Files &middot; with Keeper Wren</span>
           <h3>The Missing Field Guide</h3>
           <p>The keepers' field guide is gone. Crack codes hidden in true animal facts, from a giraffe's neck to a tortoise's hundred years.</p>
+          <p class="mprog" data-mission="/missions/zoo/" hidden></p>
           <a class="btn" href="/missions/zoo/">Open Mission 2</a>
         </div>
       </li>
@@ -140,6 +150,7 @@
           <span class="tag">Mission 3 &middot; The Library Files &middot; with Librarian Quill</span>
           <h3>The Book of Lost Codes</h3>
           <p>The rarest book in the library has vanished. Follow call numbers, catalog records and a wise owl named Hoot to crack the case.</p>
+          <p class="mprog" data-mission="/missions/library/" hidden></p>
           <a class="btn" href="/missions/library/">Open Mission 3</a>
         </div>
       </li>
@@ -166,6 +177,7 @@
         <li>Learn real history and real science from real places</li>
         <li>Printable decoder for every child, free for home and classroom use</li>
       </ul>
+      <p class="grownups"><strong>For grown-ups:</strong> everything here is free, with no sign-up and no account. Episodes play on YouTube, and your child's answers are saved only on this device. Most kids can start alone; younger Code Keepers do best with a buddy for the first clue.</p>
       <p><a class="btn btn-primary" href="/educators/">Free educator guides</a></p>
       <p class="intro">Each guide has an episode-by-episode lesson plan, a student Code Keeper Log, a field-trip sheet and an answer key. Print the decoder on cardstock and join the wheels with a paper brad.</p>
     </div>
@@ -224,6 +236,16 @@
     else { r.className="no"; r.textContent="Not quite. Set the dial to A = 5 and read the letter above each number."; }
   };
   document.getElementById("yr").textContent = new Date().getFullYear();
+  // show progress saved on this device on each mission card
+  document.querySelectorAll(".mprog").forEach(function(el){
+    try {
+      var p = JSON.parse(localStorage.getItem("scs:summary:" + el.getAttribute("data-mission")) || "null");
+      if (!p || (!p.done && !p.closed)) return;
+      el.textContent = p.closed ? "\u2713 Case closed" : p.done + " of " + p.total + " clues decoded";
+      el.classList.toggle("done", p.closed);
+      el.hidden = false;
+    } catch(e) {}
+  });
 })();
 </script>
 </body>

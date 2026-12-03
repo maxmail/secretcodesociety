@@ -1,4 +1,5 @@
-"""Generates the mission and educator pages. Run from the site folder: python3 _build_pages.py"""
+"""Generates the mission, educator and Keepers pages. Run from the site folder: python3 ../tools/build_site_pages.py
+Link-preview images come from ../tools/make_og_images.py."""
 import hashlib
 import html
 
@@ -6,10 +7,15 @@ def h(w):
     return hashlib.sha256(("scs:" + w).encode()).hexdigest()[:16]
 
 CUR = ' aria-current="page"'
+SITE = "https://secretcodesociety.com"
+
+
+def og(name):
+    return f"{SITE}/img/og/{name}.jpg"
 
 
 def header(current, bg, body_class=""):
-    nav = [("/agents/", "Keepers", "agents"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
+    nav = [("/keepers/", "Keepers", "keepers"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
            ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues")]
     links = "\n".join(
         f'        <a href="{u}"{CUR if k == current else ""}>{t}</a>' for u, t, k in nav)
@@ -22,9 +28,17 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Secret Code Society">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
@@ -129,7 +143,7 @@ def mission_page(m):
     e = html.escape
     title = f"Mission {m['no']}: {m['name']} | Secret Code Society"
     desc = f"{m['series']} with {m['host']}: seven short episodes, a free decoder, an answer checker and a free educator guide."
-    out = HEAD.format(title=e(title), desc=e(desc), og=m["host_img"], body_class=m["body_class"])
+    out = HEAD.format(title=e(title), desc=e(desc), url=f"{SITE}/missions/{m['slug']}/", og=og("mission-" + m["slug"]), body_class=m["body_class"])
     out += f'<header class="phero" style="--bg:url({m["bg"]})">\n'
     out += TOP.format(links=header("missions", m["bg"]))
     pres = f'\n        <span class="presented">{m["presented"]}</span>' if m["presented"] else ""
@@ -142,7 +156,7 @@ def mission_page(m):
           <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={m['playlist']}" target="_blank" rel="noopener">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
-        <p class="meet">New here? <a href="/agents/#{m['agent']}">Watch {e(m['host'])}'s Keeper File</a> to find out why this mission matters.</p>
+        <p class="meet">New here? <a href="/keepers/#{m['agent']}">Watch {e(m['host'])}'s Keeper File</a> to find out why this mission matters.</p>
       </div>
       <div class="host">
         <img src="{m['host_img']}" alt="{e(m['host'])}, host of {e(m['series'])}" width="640" height="640">
@@ -157,11 +171,15 @@ def mission_page(m):
   <div class="wrap">
     <h2 id="files-h">The {len(m['files'])} {m['label'].lower()}s</h2>
     <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <div class="progress" data-progress="{len(m['files'])}" data-final="{h(m['pass'].replace(' ', ''))}" aria-live="polite">
+      <div class="progress-bar"><span></span></div>
+      <p class="progress-text">0 of {len(m['files'])} clues decoded</p>
+    </div>
     <ol class="files">
 """
     for i, (t, d, _) in enumerate(m["files"], 1):
         url = f"https://www.youtube.com/watch?v={m['videos'][i - 1]}&amp;list={m['playlist']}"
-        out += (f'      <li><a href="{url}" target="_blank" rel="noopener"><span class="n">{m["label"]} {i:02d}</span>'
+        out += (f'      <li data-h="{h(m["files"][i - 1][2])}"><a href="{url}" target="_blank" rel="noopener"><span class="n">{m["label"]} {i:02d}</span>'
                 f'<strong>{e(t)}</strong>{e(d)}<span class="play" aria-hidden="true">&#9654; Watch</span>'
                 f'<span class="sr"> (opens YouTube in a new tab)</span></a></li>\n')
     out += """    </ol>
@@ -205,6 +223,16 @@ def mission_page(m):
       </div>
     </div>
 
+    <details class="hint">
+      <summary>Stuck? Get a hint</summary>
+      <ol>
+        <li>Listen for the <strong>key number</strong> near the end of the episode. Pause and replay if you need to.</li>
+        <li>Turn your decoder until that number sits right under the letter <strong>A</strong>.</li>
+        <li>For each number on the code card, find it on the number wheel and write down the letter above it.</li>
+        <li>Still stuck? Work with a buddy, or try the <a href="/#try">practice clue</a> first.</li>
+      </ol>
+    </details>
+
     <h2 style="margin-top:4rem">Your mission kit</h2>
     <div class="kit">
       <a href="/downloads/secret-code-society-decoder.pdf" download><strong>Decoder</strong><span>Print on cardstock, cut out both wheels and join them with a paper brad.</span><em>PDF &middot; 2 pages</em></a>
@@ -224,7 +252,7 @@ def educators_page():
     out = HEAD.format(title="Free educator guides | Secret Code Society",
                       desc="Free educator guides for Secret Code Society missions: lesson plans, discussion questions, "
                            "student Code Keeper Logs, field-trip sheets and answer keys for grades 3 to 8.",
-                      og="/img/handler.jpg", body_class="")
+                      url=f"{SITE}/educators/", og=og("educators"), body_class="")
     out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
     out += TOP.format(links=header("educators", ""))
     out += """    <div class="phero-inner">
@@ -299,7 +327,7 @@ def educators_page():
 <section class="lab" aria-labelledby="run-h">
   <div class="wrap">
     <h2 id="run-h">Three ways to run a mission</h2>
-    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/agents/">Keeper Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Code Keeper's Oath. Print the free <a href="/downloads/code-keeper-id-cards.pdf" download>Code Keeper ID cards</a> for students to fill in once they affirm the oath.</p>
+    <p class="intro"><strong>Start with Day 0.</strong> Before Mission 1, play the three <a href="/keepers/">Keeper Files</a> (about a minute each). Students meet Handler, Keeper Wren and Librarian Quill, decode one word from each, and take the Code Keeper's Oath. Print the free <a href="/downloads/code-keeper-id-cards.pdf" download>Code Keeper ID cards</a> for students to fill in once they affirm the oath.</p>
     <div class="steps">
       <div class="step"><h3 style="color:var(--ink)">Lesson starters</h3><p style="color:#5a4f3c">Play one episode a day. Students decode the clue in their Code Keeper Log while you take attendance.</p></div>
       <div class="step"><h3 style="color:var(--ink)">One class period</h3><p style="color:#5a4f3c">Watch all seven episodes in about 45 minutes, decoding as you go, and finish with the passphrase.</p></div>
@@ -363,17 +391,17 @@ AGENTS = [
 ]
 
 
-def agents_page():
+def keepers_page():
     e = html.escape
     out = HEAD.format(title="Meet the Keepers | Secret Code Society",
                       desc="Meet Handler, Keeper Wren and Librarian Quill. Watch the three Keeper Files, decode one word "
                            "from each, and take the Code Keeper's Oath. Free printable Code Keeper ID cards.",
-                      og="/img/handler.jpg", body_class="")
+                      url=f"{SITE}/keepers/", og=og("keepers"), body_class="")
     out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
-    out += TOP.format(links=header("agents", ""))
+    out += TOP.format(links=header("keepers", ""))
     out += f"""    <div class="phero-inner">
       <div>
-        <p class="crumb"><a href="/">Home</a> / Agents</p>
+        <p class="crumb"><a href="/">Home</a> / Keepers</p>
         <h1><small>START HERE &middot; THE KEEPER FILES</small>Meet the Keepers</h1>
         <p class="lede">Before your first mission, open the three Keeper Files. Meet the Code Keepers who lead the Secret Code Society, find out why they joined, and who they're up against. Each file ends with one coded word. Crack all three and you can take the Code Keeper's Oath.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
@@ -395,11 +423,15 @@ def agents_page():
   <div class="wrap">
     <h2 id="files-h">The three Keeper Files</h2>
     <p class="intro">Watch them in order. About a minute each.</p>
+    <div class="progress" data-progress="3" data-final="{h('LOOKTHINKREMEMBER')}" data-final-label="Oath affirmed" aria-live="polite">
+      <div class="progress-bar"><span></span></div>
+      <p class="progress-text">0 of 3 oath words decoded</p>
+    </div>
     <div class="dossiers">
 """
-    for a in AGENTS:
+    for a, word in zip(AGENTS, ("REMEMBER", "LOOK", "THINK")):
         slug, mno, series = a["mission"]
-        out += f"""      <article class="dossier" id="{a['id']}">
+        out += f"""      <article class="dossier" id="{a['id']}" data-h="{h(word)}">
         <div class="dossier-pics">
           <img class="portrait" src="{a['img']}" alt="{e(a['name'])}" width="640" height="640" loading="lazy">
           <img class="flash" src="{a['flash']}" alt="{e(a['flash_alt'])}" width="600" height="800" loading="lazy">
@@ -482,11 +514,11 @@ def agents_page():
 
 
 if __name__ == "__main__":
+    import os
     for m in MISSIONS:
-        import os
         os.makedirs(f"missions/{m['slug']}", exist_ok=True)
         open(f"missions/{m['slug']}/index.html", "w").write(mission_page(m))
     open("educators/index.html", "w").write(educators_page())
-    os.makedirs("agents", exist_ok=True)
-    open("agents/index.html", "w").write(agents_page())
+    os.makedirs("keepers", exist_ok=True)
+    open("keepers/index.html", "w").write(keepers_page())
     print("pages written")

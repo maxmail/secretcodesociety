@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/agents", "destination": "/keepers/", "permanent": true },
+    { "source": "/agents/", "destination": "/keepers/", "permanent": true },
+    { "source": "/agents/:path*", "destination": "/keepers/", "permanent": true }
+  ]
+}
