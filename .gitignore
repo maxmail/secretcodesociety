@@ -33,3 +33,6 @@ agents/_incoming/
 agents/photos/*/*.zip
 agents/photos/*.png
 agents/scripts_src/*.before_*
+
+# Keeper numbers: never commit (public repo)
+private/

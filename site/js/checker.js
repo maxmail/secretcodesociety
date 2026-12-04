@@ -47,7 +47,7 @@
       try { localStorage.setItem("scs:summary:" + location.pathname.replace(/\/+$/, "/"), JSON.stringify({ done: done, total: total, closed: !!closed })); } catch (e) {}
       box.querySelector(".progress-text").textContent = closed
         ? "✓ " + (box.getAttribute("data-final-label") || "Case closed!") + " " + done + " of " + total + " " + unit + " decoded."
-        : done + " of " + total + " " + unit + " decoded" + (done === total ? ". Now try the final step!" : "");
+        : done + " of " + total + " " + unit + " decoded" + (done === total ? (final ? ". Now try the final step!" : ". All files decoded!") : "");
     });
     // a reveal (like the oath) stays open once earned
     document.querySelectorAll("form[data-reveal]").forEach(function (form) {

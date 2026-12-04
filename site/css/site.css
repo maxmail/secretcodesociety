@@ -296,3 +296,5 @@ body.library .files .n{color:var(--accent)}
   body.decoder-open .player .nowplaying{font-size:.8rem;margin:.3rem 0 0;white-space:nowrap}
 }
 @media (max-width:370px){.dbody{grid-template-columns:175px 1fr}}
+.decoder-toggle[hidden]{display:none}
+.files .play.soon{background:transparent;color:#5a4f3c;border:2px dashed #b8ab8f}

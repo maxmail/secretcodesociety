@@ -598,6 +598,89 @@ def keepers_page():
     return out
 
 
+def vault_page():
+    e = html.escape
+    out = HEAD.format(title="Keeper Vault | Secret Code Society",
+                      desc="Keeper-Only bonus files for Code Keepers with a Starter Kit. Enter the Keeper number from your kit to open the vault.",
+                      url=f"{SITE}/vault/", og=og("keepers"), body_class="")
+    out = out.replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"')
+    out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
+    out += TOP.format(links=header("vault", ""))
+    out += """    <div class="phero-inner">
+      <div>
+        <p class="crumb"><a href="/">Home</a> / Keeper Vault</p>
+        <h1><small>KEEPER-ONLY FILES &middot; STARTER KIT</small>The Keeper Vault</h1>
+        <p class="lede">Some files are only for Code Keepers with a real decoder. Your Keeper number is on the back of your decoder and on the card in your sealed dossier. Enter it to open the vault.</p>
+      </div>
+      <div class="host">
+        <img src="/img/decoder.jpg" alt="A gold Secret Code Society decoder wheel" width="900" height="900">
+        <p>Your decoder is your key</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="unlock" aria-labelledby="unlock-h">
+  <div class="wrap">
+    <h2 id="unlock-h">Open the vault</h2>
+    <div class="checkers" style="grid-template-columns:1fr">
+      <div class="card" style="max-width:560px">
+        <h3>Keeper number</h3>
+        <form id="vault-form">
+          <div class="answer">
+            <label class="sr" for="keeper">Keeper number</label>
+            <input id="keeper" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="OWL-1234">
+            <button type="submit">Open</button>
+          </div>
+        </form>
+        <div class="status" id="vault-status" role="status"></div>
+        <p style="font-family:var(--body);font-size:.95rem;color:#5a4f3c;margin-bottom:0">Keeper numbers come with the Code Keeper Starter Kit. Once the vault opens, this device remembers it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="season" id="vault-open" aria-labelledby="files-h" hidden>
+  <div class="wrap">
+    <h2 id="files-h">Keeper-Only files</h2>
+    <p class="intro">Watch, decode and check your word. New files appear here as they're released.</p>
+    <div class="progress" data-progress="1" aria-live="polite">
+      <div class="progress-bar"><span></span></div>
+      <p class="progress-text">0 of 1 clues decoded</p>
+    </div>
+    <div id="vault-files"></div>
+  </div>
+</section>
+
+<section class="lab" id="vault-check" aria-labelledby="check-h" hidden>
+  <div class="wrap">
+    <h2 id="check-h">Check your word, Code Keeper</h2>
+    <div class="checkers" style="grid-template-columns:1fr">
+      <div class="card" style="max-width:560px">
+        <h3>Check a Keeper-Only clue</h3>
+        <form data-check="" data-ok="Correct! You're in the inner circle, Code Keeper." data-no="Not quite. Check the key number and count again.">
+          <label for="ep">File</label>
+          <select id="ep"></select>
+          <div class="answer">
+            <label class="sr" for="clue">Your decoded word</label>
+            <input id="clue" autocomplete="off" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    out += decoder_panel("", "Correct! You're in the inner circle, Code Keeper.", "Not quite. Check the key number and count again.")
+    out = out.replace('<button type="button" class="decoder-toggle" id="decoder-toggle"', '<button type="button" class="decoder-toggle" id="decoder-toggle" hidden')
+    out += FOOT.format(scripts='<script src="/js/vault.js"></script>\n')
+    return out
+
+
 if __name__ == "__main__":
     import os
     for m in MISSIONS:
@@ -606,4 +689,6 @@ if __name__ == "__main__":
     open("educators/index.html", "w").write(educators_page())
     os.makedirs("keepers", exist_ok=True)
     open("keepers/index.html", "w").write(keepers_page())
+    os.makedirs("vault", exist_ok=True)
+    open("vault/index.html", "w").write(vault_page())
     print("pages written")

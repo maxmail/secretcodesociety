@@ -1,0 +1,178 @@
+{
+  "case": "01",
+  "file_label": "KEEPER-ONLY FILE",
+  "title": "THE DECODER'S SECRET HISTORY",
+  "presented_by": "",
+  "host_name": "HANDLER",
+  "host_image": "handler",
+  "output": "keeper_only/KeeperOnly01_Decoder_History.mp4",
+  "photos_dir": "keeper_only/photos/ko01",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "avatar_model": "kling",
+  "avatar_prompt": "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1500,
+  "stamp_y": 1690,
+  "decodes_to": "CIRCLE",
+  "dial_key": 18,
+  "scenes": [
+    {
+      "photo": "s01_vault",
+      "photo_label": "Keeper vault",
+      "photo_note": "A small steel vault door slightly open on a dark wooden desk, a decoder wheel glowing gold inside, warm lamplight. Wide 16:9, no readable text.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "say": "Code Keeper, Handler here. If you're watching this, you have a real decoder in your hands. Welcome to the Keeper-Only files.",
+      "show": "Code Keeper, Handler here. You have a *real decoder* in your hands. Welcome to the *Keeper-Only* files.",
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "KEEPER ONLY",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s02_renaissance_study",
+      "photo_label": "Renaissance study",
+      "photo_note": "A Renaissance-era study in Italy: parchment, quill, compass and drafting tools on a wooden table, candlelight. Wide 16:9, no people, no readable text.",
+      "label": "ITALY, 1467",
+      "say": "Your decoder has a secret history. In 1467, an Italian architect named Leon Battista Alberti built the first cipher wheel.",
+      "show": "Your decoder has a *secret history*. In *1467*, an Italian architect named Leon Battista Alberti built the first *cipher wheel*.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s03_two_disks",
+      "photo_label": "Two brass disks",
+      "photo_note": "Close-up of two round brass disks with letters around their edges, one on top of the other, joined by a center pin, on parchment. Wide 16:9.",
+      "label": "TWO DISKS, ONE PIN",
+      "say": "It was two round disks, one on top of the other, joined by a pin. Turn one disk, and every letter changes. Sound familiar?",
+      "show": "Two round disks, joined by a *pin*. Turn one disk, and *every letter changes*. Sound familiar?",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s04_signal_flags",
+      "photo_label": "Civil War signal station",
+      "photo_note": "A Civil War-era signal station on a hilltop: a signal flag on a pole, a field telescope and a small brass cipher disk on a camp table, morning light. Wide 16:9, no people's faces, no readable text.",
+      "label": "THE CIVIL WAR",
+      "say": "About four hundred years later, in the Civil War, both armies used cipher disks to hide their messages from each other.",
+      "show": "About *400 years* later, in the Civil War, *both armies* used cipher disks to hide their messages.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s05_radio",
+      "photo_label": "1930s radio",
+      "photo_note": "A 1930s wooden table radio in a cozy living room, a child's pencil and notepad with numbers beside it, warm evening light. Wide 16:9, no readable brand names.",
+      "label": "THE 1930s",
+      "say": "In the 1930s, kids mailed away for decoder badges from their favorite radio show. At the end of each show, they decoded a secret message about the next adventure.",
+      "show": "In the *1930s*, kids mailed away for *decoder badges*. Each show ended with a *secret message* about the next adventure.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s06_parchment_year",
+      "photo_label": "Year on parchment",
+      "photo_note": "An old parchment page with the numbers 1 4 6 7 written in faded ink, a quill beside it. Wide 16:9.",
+      "label": "KEEPER FACT",
+      "say": "Here's your number. Alberti built his wheel in 1467. Add up the digits: one, plus four, plus six, plus seven.",
+      "show": "Alberti built his wheel in *1467*. Add the digits: *1 + 4 + 6 + 7*.",
+      "hold": 1.8,
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "18",
+          "sub": "1 + 4 + 6 + 7",
+          "at_word": "plus seven",
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "KEEPER CODE",
+      "say": "Set your dial so A lines up with eighteen. Then decode the word that tells you where you stand.",
+      "show": "Set your dial so *A* lines up with *18*. Then decode the word that tells you *where you stand*.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "KEEPER CODE",
+          "code": "20 \u00b7 26 \u00b7 9 \u00b7 20 \u00b7 3 \u00b7 22",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE AND DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "You're part of a story more than five hundred and fifty years old. Keep your decoder safe, Keeper. More Keeper-Only files are coming. Handler out.",
+      "show": "You're part of a story more than *550 years* old. Keep your decoder safe. Handler out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "KEEPER-ONLY FILE 01",
+          "body": "Check your word in the Keeper Vault",
+          "next": "secretcodesociety.com/vault"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    }
+  ]
+}
