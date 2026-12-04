@@ -69,7 +69,7 @@ FOOT = """
 
 MISSIONS = [
     {
-        "slug": "museum", "playlist": "PLAEHEA8HZM04", "videos": ['xDxtzUY_DQc', 'WJAbFLX9_Lc', 'n2-RgmfZplQ', 'i3AD1rv8S3s', '2WYUSlHqeT0', 'cVArW-B_N_k', 'huJxh79KwjY'], "agent": "handler", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
+        "slug": "museum", "embed": True, "playlist": "PLAEHEA8HZM04", "videos": ['xDxtzUY_DQc', 'WJAbFLX9_Lc', 'n2-RgmfZplQ', 'i3AD1rv8S3s', '2WYUSlHqeT0', 'cVArW-B_N_k', 'huJxh79KwjY'], "agent": "handler", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files",
         "host": "Handler", "host_img": "/img/handler.jpg", "bg": "/img/caseboard.jpg", "label": "Case file",
         "body_class": "",
         "lede": "A guest ledger from 1929 has vanished from a history museum, and a villain called The Eraser "
@@ -153,7 +153,7 @@ def mission_page(m):
         <h1><small>MISSION {m['no']} &middot; {e(m['series']).upper()}</small>{e(m['name'])}</h1>{pres}
         <p class="lede">{e(m['lede'])}</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={m['playlist']}" target="_blank" rel="noopener">Watch the episodes</a>
+          {'<a class="btn btn-primary" href="#files-h">Watch the episodes</a>' if m.get("embed") else f'<a class="btn btn-primary" href="https://www.youtube.com/playlist?list={m["playlist"]}" target="_blank" rel="noopener">Watch the episodes</a>'}
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
         <p class="meet">New here? <a href="/keepers/#{m['agent']}">Watch {e(m['host'])}'s Keeper File</a> to find out why this mission matters.</p>
@@ -170,20 +170,44 @@ def mission_page(m):
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The {len(m['files'])} {m['label'].lower()}s</h2>
-    <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <p class="intro">{"Watch them in order, right here. Tap any file to play it." if m.get("embed") else "Watch them in order. Tap a file to play it on YouTube; the next one plays after it."} Each one ends with a coded clue, and the answer tells you where to search next.</p>
     <div class="progress" data-progress="{len(m['files'])}" data-final="{h(m['pass'].replace(' ', ''))}" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of {len(m['files'])} clues decoded</p>
     </div>
-    <ol class="files">
+"""
+    if m.get("embed"):
+        v0 = m["videos"][0]
+        out += f"""    <div class="watch">
+      <div class="player" id="player" data-playlist="{m['playlist']}">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play {e(m['label'])} 01: {e(m['files'][0][0])}">
+            <img id="poster" src="https://i.ytimg.com/vi/{v0}/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">{m['label']} 01: {e(m['files'][0][0])}</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v={v0}&amp;list={m['playlist']}" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Then scroll down to check your answer.</p>
+      </div>
+"""
+    out += """    <ol class="files">
 """
     for i, (t, d, _) in enumerate(m["files"], 1):
         url = f"https://www.youtube.com/watch?v={m['videos'][i - 1]}&amp;list={m['playlist']}"
-        out += (f'      <li data-h="{h(m["files"][i - 1][2])}"><a href="{url}" target="_blank" rel="noopener"><span class="n">{m["label"]} {i:02d}</span>'
-                f'<strong>{e(t)}</strong>{e(d)}<span class="play" aria-hidden="true">&#9654; Watch</span>'
-                f'<span class="sr"> (opens YouTube in a new tab)</span></a></li>\n')
+        vid = m["videos"][i - 1]
+        if m.get("embed"):
+            out += (f'      <li data-h="{h(m["files"][i - 1][2])}"><a href="{url}" target="_blank" rel="noopener" data-vid="{vid}" data-i="{i - 1}" data-title="{m["label"]} {i:02d}: {e(t)}"><span class="n">{m["label"]} {i:02d}</span>'
+                    f'<strong>{e(t)}</strong>{e(d)}<span class="play" aria-hidden="true">&#9654; Play</span></a></li>\n')
+        else:
+            out += (f'      <li data-h="{h(m["files"][i - 1][2])}"><a href="{url}" target="_blank" rel="noopener"><span class="n">{m["label"]} {i:02d}</span>'
+                    f'<strong>{e(t)}</strong>{e(d)}<span class="play" aria-hidden="true">&#9654; Watch</span>'
+                    f'<span class="sr"> (opens YouTube in a new tab)</span></a></li>\n')
     out += """    </ol>
-  </div>
+""" + ("    </div>\n" if m.get("embed") else "") + """  </div>
 </section>
 
 <section class="lab" aria-labelledby="check-h">
@@ -243,7 +267,8 @@ def mission_page(m):
 </section>
 </main>
 """
-    out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n')
+    extra = '<script src="/js/player.js"></script>\n' if m.get("embed") else ""
+    out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n' + extra)
     return out
 
 

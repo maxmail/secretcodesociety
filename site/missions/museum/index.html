@@ -39,7 +39,7 @@
         <h1><small>MISSION 1 &middot; THE MUSEUM FILES</small>The Missing Ledger</h1>
         <p class="lede">A guest ledger from 1929 has vanished from a history museum, and a villain called The Eraser is wiping history away one page at a time. Seven episodes, filmed at a real history museum in Oklahoma.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=PLAEHEA8HZM04" target="_blank" rel="noopener">Watch the episodes</a>
+          <a class="btn btn-primary" href="#files-h">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
         <p class="meet">New here? <a href="/keepers/#handler">Watch Handler's Keeper File</a> to find out why this mission matters.</p>
@@ -56,20 +56,36 @@
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The 7 case files</h2>
-    <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <p class="intro">Watch them in order, right here. Tap any file to play it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
     <div class="progress" data-progress="7" data-final="fca4d72426fc1f66" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of 7 clues decoded</p>
     </div>
+    <div class="watch">
+      <div class="player" id="player" data-playlist="PLAEHEA8HZM04">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play Case file 01: The Missing Ledger">
+            <img id="poster" src="https://i.ytimg.com/vi/xDxtzUY_DQc/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">Case file 01: The Missing Ledger</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v=xDxtzUY_DQc&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Then scroll down to check your answer.</p>
+      </div>
     <ol class="files">
-      <li data-h="1bc2d8ad34e58d84"><a href="https://www.youtube.com/watch?v=xDxtzUY_DQc&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 01</span><strong>The Missing Ledger</strong>A 1929 hotel lobby and the clue that starts it all.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="de8b898c701cfe89"><a href="https://www.youtube.com/watch?v=WJAbFLX9_Lc&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 02</span><strong>The Coffee Shop Clue</strong>A note tucked inside a family-size stein.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="6aa505ab1bf7381a"><a href="https://www.youtube.com/watch?v=n2-RgmfZplQ&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 03</span><strong>The Wartime Code</strong>How cracking one telegram changed history.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="cb8d6b82a710be7d"><a href="https://www.youtube.com/watch?v=i3AD1rv8S3s&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 04</span><strong>Stories in Plaster</strong>Little statues that told big stories.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="512868f9557361ca"><a href="https://www.youtube.com/watch?v=2WYUSlHqeT0&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 05</span><strong>The Secret Song</strong>A music box with a code in its pins.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="2895bba3d85d9b56"><a href="https://www.youtube.com/watch?v=cVArW-B_N_k&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 06</span><strong>The Written Code</strong>Sequoyah and the gift of writing.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="b32c12ed55cf002b"><a href="https://www.youtube.com/watch?v=huJxh79KwjY&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener"><span class="n">Case file 07</span><strong>Case Closed</strong>The ledger is found, and the passphrase is yours.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
+      <li data-h="1bc2d8ad34e58d84"><a href="https://www.youtube.com/watch?v=xDxtzUY_DQc&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="xDxtzUY_DQc" data-i="0" data-title="Case file 01: The Missing Ledger"><span class="n">Case file 01</span><strong>The Missing Ledger</strong>A 1929 hotel lobby and the clue that starts it all.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="de8b898c701cfe89"><a href="https://www.youtube.com/watch?v=WJAbFLX9_Lc&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="WJAbFLX9_Lc" data-i="1" data-title="Case file 02: The Coffee Shop Clue"><span class="n">Case file 02</span><strong>The Coffee Shop Clue</strong>A note tucked inside a family-size stein.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="6aa505ab1bf7381a"><a href="https://www.youtube.com/watch?v=n2-RgmfZplQ&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="n2-RgmfZplQ" data-i="2" data-title="Case file 03: The Wartime Code"><span class="n">Case file 03</span><strong>The Wartime Code</strong>How cracking one telegram changed history.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="cb8d6b82a710be7d"><a href="https://www.youtube.com/watch?v=i3AD1rv8S3s&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="i3AD1rv8S3s" data-i="3" data-title="Case file 04: Stories in Plaster"><span class="n">Case file 04</span><strong>Stories in Plaster</strong>Little statues that told big stories.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="512868f9557361ca"><a href="https://www.youtube.com/watch?v=2WYUSlHqeT0&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="2WYUSlHqeT0" data-i="4" data-title="Case file 05: The Secret Song"><span class="n">Case file 05</span><strong>The Secret Song</strong>A music box with a code in its pins.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="2895bba3d85d9b56"><a href="https://www.youtube.com/watch?v=cVArW-B_N_k&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="cVArW-B_N_k" data-i="5" data-title="Case file 06: The Written Code"><span class="n">Case file 06</span><strong>The Written Code</strong>Sequoyah and the gift of writing.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="b32c12ed55cf002b"><a href="https://www.youtube.com/watch?v=huJxh79KwjY&amp;list=PLAEHEA8HZM04" target="_blank" rel="noopener" data-vid="huJxh79KwjY" data-i="6" data-title="Case file 07: Case Closed"><span class="n">Case file 07</span><strong>Case Closed</strong>The ledger is found, and the passphrase is yours.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -141,5 +157,6 @@
 </footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="/js/checker.js"></script>
+<script src="/js/player.js"></script>
 </body>
 </html>
