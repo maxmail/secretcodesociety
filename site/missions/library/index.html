@@ -39,7 +39,7 @@
         <h1><small>MISSION 3 &middot; THE LIBRARY FILES</small>The Book of Lost Codes</h1>
         <p class="lede">The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is a dog-eared bookmark. Librarian Quill and Hoot the owl need Code Keepers to crack codes hidden in how libraries really work.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=PLT0UrGcZ_Odo" target="_blank" rel="noopener">Watch the episodes</a>
+          <a class="btn btn-primary" href="#files-h">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
         <p class="meet">New here? <a href="/keepers/#quill">Watch Librarian Quill's Keeper File</a> to find out why this mission matters.</p>
@@ -56,20 +56,36 @@
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The 7 library files</h2>
-    <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <p class="intro">Watch them in order, right here. Tap any file to play it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
     <div class="progress" data-progress="7" data-final="b52e146638c0f860" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of 7 clues decoded</p>
     </div>
+    <div class="watch">
+      <div class="player" id="player" data-playlist="PLT0UrGcZ_Odo">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play Library file 01: The Missing Bookmark">
+            <img id="poster" src="https://i.ytimg.com/vi/IsiXRgLF4h0/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">Library file 01: The Missing Bookmark</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v=IsiXRgLF4h0&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Tap Decoder to crack the code.</p>
+      </div>
     <ol class="files">
-      <li data-h="0976b36a0d22ebc1"><a href="https://www.youtube.com/watch?v=IsiXRgLF4h0&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 01</span><strong>The Missing Bookmark</strong>A rare book vanishes, leaving one dog-eared bookmark.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="0d17f59c30527a71"><a href="https://www.youtube.com/watch?v=ZWsAYXhbP-0&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 02</span><strong>The Number Trail</strong>Call numbers lead the way to the ocean shelf.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="fc97f25cc0e2dbe4"><a href="https://www.youtube.com/watch?v=NaR3uxRajNI&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 03</span><strong>Fact or Fiction?</strong>A pirate story and the two halves of every library.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="f588eda2303e8e29"><a href="https://www.youtube.com/watch?v=St3C9BWSO-c&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 04</span><strong>The Catalog Clue</strong>Card catalogs, search screens and the 13-digit ISBN.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="ee8ced0e0adcbb47"><a href="https://www.youtube.com/watch?v=Til6N6xeg9Q&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 05</span><strong>Ask the Expert</strong>The reference desk, and a wise owl named Hoot.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="4f7649a788bf570d"><a href="https://www.youtube.com/watch?v=uLjkqzrYze8&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 06</span><strong>The Oldest Secret</strong>Clay tablets, scrolls and the printing press.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="bf809b6d2738200c"><a href="https://www.youtube.com/watch?v=fsADvBnl1Kg&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener"><span class="n">Library file 07</span><strong>Case Closed</strong>The book comes back, and the passphrase is yours.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
+      <li data-h="0976b36a0d22ebc1"><a href="https://www.youtube.com/watch?v=IsiXRgLF4h0&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="IsiXRgLF4h0" data-i="0" data-title="Library file 01: The Missing Bookmark"><span class="n">Library file 01</span><strong>The Missing Bookmark</strong>A rare book vanishes, leaving one dog-eared bookmark.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="0d17f59c30527a71"><a href="https://www.youtube.com/watch?v=ZWsAYXhbP-0&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="ZWsAYXhbP-0" data-i="1" data-title="Library file 02: The Number Trail"><span class="n">Library file 02</span><strong>The Number Trail</strong>Call numbers lead the way to the ocean shelf.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="fc97f25cc0e2dbe4"><a href="https://www.youtube.com/watch?v=NaR3uxRajNI&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="NaR3uxRajNI" data-i="2" data-title="Library file 03: Fact or Fiction?"><span class="n">Library file 03</span><strong>Fact or Fiction?</strong>A pirate story and the two halves of every library.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="f588eda2303e8e29"><a href="https://www.youtube.com/watch?v=St3C9BWSO-c&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="St3C9BWSO-c" data-i="3" data-title="Library file 04: The Catalog Clue"><span class="n">Library file 04</span><strong>The Catalog Clue</strong>Card catalogs, search screens and the 13-digit ISBN.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="ee8ced0e0adcbb47"><a href="https://www.youtube.com/watch?v=Til6N6xeg9Q&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="Til6N6xeg9Q" data-i="4" data-title="Library file 05: Ask the Expert"><span class="n">Library file 05</span><strong>Ask the Expert</strong>The reference desk, and a wise owl named Hoot.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="4f7649a788bf570d"><a href="https://www.youtube.com/watch?v=uLjkqzrYze8&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="uLjkqzrYze8" data-i="5" data-title="Library file 06: The Oldest Secret"><span class="n">Library file 06</span><strong>The Oldest Secret</strong>Clay tablets, scrolls and the printing press.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="bf809b6d2738200c"><a href="https://www.youtube.com/watch?v=fsADvBnl1Kg&amp;list=PLT0UrGcZ_Odo" target="_blank" rel="noopener" data-vid="fsADvBnl1Kg" data-i="6" data-title="Library file 07: Case Closed"><span class="n">Library file 07</span><strong>Case Closed</strong>The book comes back, and the passphrase is yours.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -133,6 +149,40 @@
 </section>
 </main>
 
+<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
+  Decoder
+</button>
+<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
+  <div class="dhead">
+    <strong>Decoder</strong>
+    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
+  </div>
+  <div class="dbody">
+    <div class="dwheel"></div>
+    <div class="dcontrols">
+      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
+      <div class="keyrow">
+        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
+        <div class="keyval" aria-live="polite">A = 1</div>
+        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
+      </div>
+      <div>
+        <form data-check="" data-ok="Correct! That word points to your next stop." data-no="Not quite. Check the key number and count again.">
+          <label class="sr" for="ep2">Episode</label>
+          <select id="ep2"><option value="0976b36a0d22ebc1">Library file 01: The Missing Bookmark</option><option value="0d17f59c30527a71">Library file 02: The Number Trail</option><option value="fc97f25cc0e2dbe4">Library file 03: Fact or Fiction?</option><option value="f588eda2303e8e29">Library file 04: The Catalog Clue</option><option value="ee8ced0e0adcbb47">Library file 05: Ask the Expert</option><option value="4f7649a788bf570d">Library file 06: The Oldest Secret</option><option value="bf809b6d2738200c">Library file 07: Case Closed</option></select>
+          <div class="answer">
+            <label class="sr" for="clue2">Your decoded word</label>
+            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project &middot; <a href="/educators/">Educators</a> &middot; <a href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">YouTube</a></div>
@@ -141,5 +191,7 @@
 </footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="/js/checker.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/decoder.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
         <span class="presented">Presented by Zoos4You</span>
         <p class="lede">The keepers&#x27; field guide, every page they ever wrote about the animals, has disappeared. Keeper Wren needs Code Keepers to crack codes hidden in true animal facts before The Eraser wipes them away.</p>
         <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
-          <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=PLEa-T6icvY2k" target="_blank" rel="noopener">Watch the episodes</a>
+          <a class="btn btn-primary" href="#files-h">Watch the episodes</a>
           <a class="btn btn-ghost" href="/downloads/secret-code-society-decoder.pdf" download>Download the decoder</a>
         </div>
         <p class="meet">New here? <a href="/keepers/#wren">Watch Keeper Wren's Keeper File</a> to find out why this mission matters.</p>
@@ -57,20 +57,36 @@
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The 7 zoo files</h2>
-    <p class="intro">Watch them in order. Tap a file to play it on YouTube; the next one plays after it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
+    <p class="intro">Watch them in order, right here. Tap any file to play it. Each one ends with a coded clue, and the answer tells you where to search next.</p>
     <div class="progress" data-progress="7" data-final="4b4aaf5fd5588ee0" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of 7 clues decoded</p>
     </div>
+    <div class="watch">
+      <div class="player" id="player" data-playlist="PLEa-T6icvY2k">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play Zoo file 01: The Missing Field Guide">
+            <img id="poster" src="https://i.ytimg.com/vi/XR6eZLalmPw/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">Zoo file 01: The Missing Field Guide</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v=XR6eZLalmPw&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Tap Decoder to crack the code.</p>
+      </div>
     <ol class="files">
-      <li data-h="b5c59c2774bf5a1d"><a href="https://www.youtube.com/watch?v=XR6eZLalmPw&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 01</span><strong>The Missing Field Guide</strong>A giraffe&#x27;s neck holds the first number.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="799332e6c3e8aafa"><a href="https://www.youtube.com/watch?v=FvtwiVIfEXM&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 02</span><strong>Eight Arms</strong>The clever octopus and its three hearts.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="738cae4a6a15da76"><a href="https://www.youtube.com/watch?v=jV5isVZn1YY&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 03</span><strong>The Giant&#x27;s Nose</strong>Elephants, trunks and a very long wait for a baby.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="84edcd24a24985bf"><a href="https://www.youtube.com/watch?v=Ih3f8mKtypw&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 04</span><strong>The Waggle Dance</strong>Honeybees talk in a secret dance.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="86adc28d7adadd58"><a href="https://www.youtube.com/watch?v=KbPQN5Qd_tM&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 05</span><strong>Slow and Steady</strong>Sloths, green fur and tiny moths.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="019ececceecd2566"><a href="https://www.youtube.com/watch?v=YnWEAbov-Wc&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 06</span><strong>Eyes in the Dark</strong>Owls, silent wings and a 270-degree turn.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
-      <li data-h="ae94af20619d6900"><a href="https://www.youtube.com/watch?v=x2mU25XCbKg&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener"><span class="n">Zoo file 07</span><strong>Case Closed</strong>The field guide is found, and the mission is revealed.<span class="play" aria-hidden="true">&#9654; Watch</span><span class="sr"> (opens YouTube in a new tab)</span></a></li>
+      <li data-h="b5c59c2774bf5a1d"><a href="https://www.youtube.com/watch?v=XR6eZLalmPw&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="XR6eZLalmPw" data-i="0" data-title="Zoo file 01: The Missing Field Guide"><span class="n">Zoo file 01</span><strong>The Missing Field Guide</strong>A giraffe&#x27;s neck holds the first number.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="799332e6c3e8aafa"><a href="https://www.youtube.com/watch?v=FvtwiVIfEXM&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="FvtwiVIfEXM" data-i="1" data-title="Zoo file 02: Eight Arms"><span class="n">Zoo file 02</span><strong>Eight Arms</strong>The clever octopus and its three hearts.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="738cae4a6a15da76"><a href="https://www.youtube.com/watch?v=jV5isVZn1YY&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="jV5isVZn1YY" data-i="2" data-title="Zoo file 03: The Giant&#x27;s Nose"><span class="n">Zoo file 03</span><strong>The Giant&#x27;s Nose</strong>Elephants, trunks and a very long wait for a baby.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="84edcd24a24985bf"><a href="https://www.youtube.com/watch?v=Ih3f8mKtypw&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="Ih3f8mKtypw" data-i="3" data-title="Zoo file 04: The Waggle Dance"><span class="n">Zoo file 04</span><strong>The Waggle Dance</strong>Honeybees talk in a secret dance.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="86adc28d7adadd58"><a href="https://www.youtube.com/watch?v=KbPQN5Qd_tM&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="KbPQN5Qd_tM" data-i="4" data-title="Zoo file 05: Slow and Steady"><span class="n">Zoo file 05</span><strong>Slow and Steady</strong>Sloths, green fur and tiny moths.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="019ececceecd2566"><a href="https://www.youtube.com/watch?v=YnWEAbov-Wc&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="YnWEAbov-Wc" data-i="5" data-title="Zoo file 06: Eyes in the Dark"><span class="n">Zoo file 06</span><strong>Eyes in the Dark</strong>Owls, silent wings and a 270-degree turn.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="ae94af20619d6900"><a href="https://www.youtube.com/watch?v=x2mU25XCbKg&amp;list=PLEa-T6icvY2k" target="_blank" rel="noopener" data-vid="x2mU25XCbKg" data-i="6" data-title="Zoo file 07: Case Closed"><span class="n">Zoo file 07</span><strong>Case Closed</strong>The field guide is found, and the mission is revealed.<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -134,6 +150,40 @@
 </section>
 </main>
 
+<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
+  Decoder
+</button>
+<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
+  <div class="dhead">
+    <strong>Decoder</strong>
+    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
+  </div>
+  <div class="dbody">
+    <div class="dwheel"></div>
+    <div class="dcontrols">
+      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
+      <div class="keyrow">
+        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
+        <div class="keyval" aria-live="polite">A = 1</div>
+        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
+      </div>
+      <div>
+        <form data-check="" data-ok="Correct! That word points to your next stop." data-no="Not quite. Check the key number and count again.">
+          <label class="sr" for="ep2">Episode</label>
+          <select id="ep2"><option value="b5c59c2774bf5a1d">Zoo file 01: The Missing Field Guide</option><option value="799332e6c3e8aafa">Zoo file 02: Eight Arms</option><option value="738cae4a6a15da76">Zoo file 03: The Giant&#x27;s Nose</option><option value="84edcd24a24985bf">Zoo file 04: The Waggle Dance</option><option value="86adc28d7adadd58">Zoo file 05: Slow and Steady</option><option value="019ececceecd2566">Zoo file 06: Eyes in the Dark</option><option value="ae94af20619d6900">Zoo file 07: Case Closed</option></select>
+          <div class="answer">
+            <label class="sr" for="clue2">Your decoded word</label>
+            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project &middot; <a href="/educators/">Educators</a> &middot; <a href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">YouTube</a></div>
@@ -142,5 +192,7 @@
 </footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="/js/checker.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/decoder.js"></script>
 </body>
 </html>

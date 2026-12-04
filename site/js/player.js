@@ -57,11 +57,12 @@
     mark(i);
   }
 
-  links.forEach(function (a, i) {
+  document.querySelectorAll("a[data-vid]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      play(i);
-      if (window.innerWidth < 860) player.scrollIntoView({ behavior: "smooth", block: "start" });
+      play(+a.getAttribute("data-i"));
+      var inList = a.closest(".files");
+      if (!inList || window.innerWidth < 860) player.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
   screen.addEventListener("click", function (e) {
@@ -74,7 +75,7 @@
   // start on the first file this Code Keeper hasn't solved yet
   var solved = solvedList(), start = 0;
   for (var i = 0; i < links.length; i++) {
-    if (solved.indexOf(links[i].parentNode.getAttribute("data-h")) === -1) { start = i; break; }
+    if (solved.indexOf(links[i].closest("[data-h]").getAttribute("data-h")) === -1) { start = i; break; }
     if (i === links.length - 1) start = 0;
   }
   cue(start);

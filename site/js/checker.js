@@ -34,9 +34,11 @@
     document.querySelectorAll("[data-progress]").forEach(function (box) {
       var total = +box.getAttribute("data-progress");
       var final = box.getAttribute("data-final");
-      var done = 0;
+      var seen = {}, done = 0;
       document.querySelectorAll("[data-h]").forEach(function (el) {
-        if (solved.indexOf(el.getAttribute("data-h")) !== -1) done++;
+        var k = el.getAttribute("data-h");
+        if (!seen[k] && solved.indexOf(k) !== -1) done++;
+        seen[k] = true;
       });
       var closed = final && solved.indexOf(final) !== -1;
       var unit = total === 3 ? "oath words" : "clues";

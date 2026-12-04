@@ -91,7 +91,7 @@ MISSIONS = [
         "cert": "/downloads/mission-1-certificate.pdf",
     },
     {
-        "slug": "zoo", "playlist": "PLEa-T6icvY2k", "videos": ['XR6eZLalmPw', 'FvtwiVIfEXM', 'jV5isVZn1YY', 'Ih3f8mKtypw', 'KbPQN5Qd_tM', 'YnWEAbov-Wc', 'x2mU25XCbKg'], "agent": "wren", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
+        "slug": "zoo", "embed": True, "playlist": "PLEa-T6icvY2k", "videos": ['XR6eZLalmPw', 'FvtwiVIfEXM', 'jV5isVZn1YY', 'Ih3f8mKtypw', 'KbPQN5Qd_tM', 'YnWEAbov-Wc', 'x2mU25XCbKg'], "agent": "wren", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files",
         "host": "Keeper Wren", "host_img": "/img/keeper_wren.jpg", "bg": "/img/zoo-caseboard.jpg",
         "label": "Zoo file", "body_class": "zoo",
         "lede": "The keepers' field guide, every page they ever wrote about the animals, has disappeared. "
@@ -114,7 +114,7 @@ MISSIONS = [
         "cert": "/downloads/mission-2-certificate.pdf",
     },
     {
-        "slug": "library", "playlist": "PLT0UrGcZ_Odo", "videos": ['IsiXRgLF4h0', 'ZWsAYXhbP-0', 'NaR3uxRajNI', 'St3C9BWSO-c', 'Til6N6xeg9Q', 'uLjkqzrYze8', 'fsADvBnl1Kg'], "agent": "quill", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
+        "slug": "library", "embed": True, "playlist": "PLT0UrGcZ_Odo", "videos": ['IsiXRgLF4h0', 'ZWsAYXhbP-0', 'NaR3uxRajNI', 'St3C9BWSO-c', 'Til6N6xeg9Q', 'uLjkqzrYze8', 'fsADvBnl1Kg'], "agent": "quill", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files",
         "host": "Librarian Quill", "host_img": "/img/quill.jpg", "bg": "/img/library-caseboard.jpg",
         "label": "Library file", "body_class": "library",
         "lede": "The rarest book in the Old Oak Library has vanished from its glass case, and the only clue is "
@@ -137,6 +137,66 @@ MISSIONS = [
         "cert": "/downloads/mission-3-certificate.pdf",
     },
 ]
+
+
+def player_block(playlist, v0, first):
+    """Tap-to-load embedded player (see js/player.js). Opens <div class="watch">; caller closes it."""
+    e = html.escape
+    return f"""    <div class="watch">
+      <div class="player" id="player" data-playlist="{playlist}">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play {e(first)}">
+            <img id="poster" src="https://i.ytimg.com/vi/{v0}/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">{e(first)}</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v={v0}&amp;list={playlist}" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Tap Decoder to crack the code.</p>
+      </div>
+"""
+
+
+def decoder_panel(opts, ok, no):
+    """Floating Decoder button and slide-up panel (see js/decoder.js)."""
+    return f"""
+<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
+  Decoder
+</button>
+<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
+  <div class="dhead">
+    <strong>Decoder</strong>
+    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
+  </div>
+  <div class="dbody">
+    <div class="dwheel"></div>
+    <div class="dcontrols">
+      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
+      <div class="keyrow">
+        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
+        <div class="keyval" aria-live="polite">A = 1</div>
+        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
+      </div>
+      <div>
+        <form data-check="" data-ok="{ok}" data-no="{no}">
+          <label class="sr" for="ep2">Episode</label>
+          <select id="ep2">{opts}</select>
+          <div class="answer">
+            <label class="sr" for="clue2">Your decoded word</label>
+            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+"""
 
 
 def mission_page(m):
@@ -178,22 +238,7 @@ def mission_page(m):
 """
     if m.get("embed"):
         v0 = m["videos"][0]
-        out += f"""    <div class="watch">
-      <div class="player" id="player" data-playlist="{m['playlist']}">
-        <div class="screen" id="screen">
-          <button type="button" class="facade" id="facade" aria-label="Play {e(m['label'])} 01: {e(m['files'][0][0])}">
-            <img id="poster" src="https://i.ytimg.com/vi/{v0}/hqdefault.jpg" alt="" width="480" height="360">
-            <span class="bigplay" aria-hidden="true">&#9654;</span>
-          </button>
-        </div>
-        <p class="nowplaying" id="nowplaying" aria-live="polite">{m['label']} 01: {e(m['files'][0][0])}</p>
-        <div class="player-actions">
-          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
-          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v={v0}&amp;list={m['playlist']}" target="_blank" rel="noopener">Open in YouTube</a>
-        </div>
-        <p class="player-note">Use the full-screen button in the player corner. Then scroll down to check your answer.</p>
-      </div>
-"""
+        out += player_block(m["playlist"], v0, f"{m['label']} 01: {m['files'][0][0]}")
     out += """    <ol class="files">
 """
     for i, (t, d, _) in enumerate(m["files"], 1):
@@ -269,41 +314,7 @@ def mission_page(m):
 """
     if m.get("embed"):
         opts = "".join(f'<option value="{h(w)}">{m["label"]} {i:02d}: {e(t)}</option>' for i, (t, _, w) in enumerate(m["files"], 1))
-        out += f"""
-<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
-  Decoder
-</button>
-<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
-  <div class="dhead">
-    <strong>Decoder</strong>
-    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
-  </div>
-  <div class="dbody">
-    <div class="dwheel"></div>
-    <div class="dcontrols">
-      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
-      <div class="keyrow">
-        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
-        <div class="keyval" aria-live="polite">A = 1</div>
-        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
-      </div>
-      <div>
-        <form data-check="" data-ok="Correct! That word points to your next stop." data-no="Not quite. Check the key number and count again.">
-          <label class="sr" for="ep2">Episode</label>
-          <select id="ep2">{opts}</select>
-          <div class="answer">
-            <label class="sr" for="clue2">Your decoded word</label>
-            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
-            <button type="submit">Check</button>
-          </div>
-        </form>
-        <div class="status" role="status"></div>
-      </div>
-    </div>
-  </div>
-</aside>
-"""
+        out += decoder_panel(opts, "Correct! That word points to your next stop.", "Not quite. Check the key number and count again.")
     extra = '<script src="/js/player.js"></script>\n<script src="/js/decoder.js"></script>\n' if m.get("embed") else ""
     out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n' + extra)
     return out
@@ -484,10 +495,20 @@ def keepers_page():
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The three Keeper Files</h2>
-    <p class="intro">Watch them in order. About a minute each.</p>
+    <p class="intro">Watch them in order, right here. About a minute each.</p>
     <div class="progress" data-progress="3" data-final="{h('LOOKTHINKREMEMBER')}" data-final-label="Oath affirmed" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of 3 oath words decoded</p>
+    </div>
+"""
+    out += player_block(AGENT_PL, AGENTS[0]["video"], "Keeper File 01: Handler")
+    out += '    <ol class="files">\n'
+    for i, (a, word) in enumerate(zip(AGENTS, ("REMEMBER", "LOOK", "THINK"))):
+        url = f"https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}"
+        out += (f'      <li data-h="{h(word)}"><a href="{url}" target="_blank" rel="noopener" data-vid="{a["video"]}" data-i="{i}" data-title="Keeper File {a["no"]:02d}: {e(a["name"])}">'
+                f'<span class="n">Keeper File {a["no"]:02d}</span><strong>{e(a["name"])}</strong>{e(a["role"])}'
+                f'<span class="play" aria-hidden="true">&#9654; Play</span></a></li>\n')
+    out += """    </ol>
     </div>
     <div class="dossiers">
 """
@@ -508,7 +529,7 @@ def keepers_page():
             <div><dt>Hosts</dt><dd><a href="/missions/{slug}/">Mission {mno} &middot; {e(series)}</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}" target="_blank" rel="noopener">&#9654; Watch Keeper File {a['no']:02d}</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={a['video']}&amp;list={AGENT_PL}" target="_blank" rel="noopener" data-vid="{a['video']}" data-i="{a['no'] - 1}">&#9654; Watch Keeper File {a['no']:02d}</a>
         </div>
       </article>
 """
@@ -571,7 +592,9 @@ def keepers_page():
 </section>
 </main>
 """
-    out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n')
+    opts = "".join(f'<option value="{h(w)}">Keeper File {a["no"]:02d}: {e(a["name"])}</option>' for a, w in zip(AGENTS, ("REMEMBER", "LOOK", "THINK")))
+    out += decoder_panel(opts, "Correct! That's one word of the oath.", "Not quite. Check the key number and count again.")
+    out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n<script src="/js/player.js"></script>\n<script src="/js/decoder.js"></script>\n')
     return out
 
 

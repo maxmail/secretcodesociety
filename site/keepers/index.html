@@ -56,10 +56,31 @@
 <section class="season" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">The three Keeper Files</h2>
-    <p class="intro">Watch them in order. About a minute each.</p>
+    <p class="intro">Watch them in order, right here. About a minute each.</p>
     <div class="progress" data-progress="3" data-final="1cd712a443ccf5b2" data-final-label="Oath affirmed" aria-live="polite">
       <div class="progress-bar"><span></span></div>
       <p class="progress-text">0 of 3 oath words decoded</p>
+    </div>
+    <div class="watch">
+      <div class="player" id="player" data-playlist="PLSGc3oVCrX6s">
+        <div class="screen" id="screen">
+          <button type="button" class="facade" id="facade" aria-label="Play Keeper File 01: Handler">
+            <img id="poster" src="https://i.ytimg.com/vi/gRl5Jbtr_9k/hqdefault.jpg" alt="" width="480" height="360">
+            <span class="bigplay" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="nowplaying" id="nowplaying" aria-live="polite">Keeper File 01: Handler</p>
+        <div class="player-actions">
+          <button type="button" class="btn btn-primary" id="nextfile">Next file &#9654;</button>
+          <a class="btn btn-ghost" id="openyt" href="https://www.youtube.com/watch?v=gRl5Jbtr_9k&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener">Open in YouTube</a>
+        </div>
+        <p class="player-note">Use the full-screen button in the player corner. Tap Decoder to crack the code.</p>
+      </div>
+    <ol class="files">
+      <li data-h="d0807ceda0cdd884"><a href="https://www.youtube.com/watch?v=gRl5Jbtr_9k&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="gRl5Jbtr_9k" data-i="0" data-title="Keeper File 01: Handler"><span class="n">Keeper File 01</span><strong>Handler</strong>Chief of the Secret Code Society<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="a8ba9f9a1867128a"><a href="https://www.youtube.com/watch?v=l_geoBsHgVc&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="l_geoBsHgVc" data-i="1" data-title="Keeper File 02: Keeper Wren"><span class="n">Keeper File 02</span><strong>Keeper Wren</strong>Zookeeper and field-guide keeper<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+      <li data-h="706f3203048135dd"><a href="https://www.youtube.com/watch?v=onAckEpO_tU&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="onAckEpO_tU" data-i="2" data-title="Keeper File 03: Librarian Quill"><span class="n">Keeper File 03</span><strong>Librarian Quill</strong>Librarian, with Hoot the owl<span class="play" aria-hidden="true">&#9654; Play</span></a></li>
+    </ol>
     </div>
     <div class="dossiers">
       <article class="dossier" id="handler" data-h="d0807ceda0cdd884">
@@ -77,7 +98,7 @@
             <div><dt>Hosts</dt><dd><a href="/missions/museum/">Mission 1 &middot; The Museum Files</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=gRl5Jbtr_9k&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener">&#9654; Watch Keeper File 01</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=gRl5Jbtr_9k&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="gRl5Jbtr_9k" data-i="0">&#9654; Watch Keeper File 01</a>
         </div>
       </article>
       <article class="dossier" id="wren" data-h="a8ba9f9a1867128a">
@@ -95,7 +116,7 @@
             <div><dt>Hosts</dt><dd><a href="/missions/zoo/">Mission 2 &middot; The Zoo Files</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=l_geoBsHgVc&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener">&#9654; Watch Keeper File 02</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=l_geoBsHgVc&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="l_geoBsHgVc" data-i="1">&#9654; Watch Keeper File 02</a>
         </div>
       </article>
       <article class="dossier" id="quill" data-h="706f3203048135dd">
@@ -113,7 +134,7 @@
             <div><dt>Hosts</dt><dd><a href="/missions/library/">Mission 3 &middot; The Library Files</a></dd></div>
             <div><dt>Clue</dt><dd>Listen for the number in the file</dd></div>
           </dl>
-          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=onAckEpO_tU&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener">&#9654; Watch Keeper File 03</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=onAckEpO_tU&amp;list=PLSGc3oVCrX6s" target="_blank" rel="noopener" data-vid="onAckEpO_tU" data-i="2">&#9654; Watch Keeper File 03</a>
         </div>
       </article>
     </div>
@@ -175,6 +196,40 @@
 </section>
 </main>
 
+<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
+  Decoder
+</button>
+<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
+  <div class="dhead">
+    <strong>Decoder</strong>
+    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
+  </div>
+  <div class="dbody">
+    <div class="dwheel"></div>
+    <div class="dcontrols">
+      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
+      <div class="keyrow">
+        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
+        <div class="keyval" aria-live="polite">A = 1</div>
+        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
+      </div>
+      <div>
+        <form data-check="" data-ok="Correct! That's one word of the oath." data-no="Not quite. Check the key number and count again.">
+          <label class="sr" for="ep2">Episode</label>
+          <select id="ep2"><option value="d0807ceda0cdd884">Keeper File 01: Handler</option><option value="a8ba9f9a1867128a">Keeper File 02: Keeper Wren</option><option value="706f3203048135dd">Keeper File 03: Librarian Quill</option></select>
+          <div class="answer">
+            <label class="sr" for="clue2">Your decoded word</label>
+            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project &middot; <a href="/educators/">Educators</a> &middot; <a href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">YouTube</a></div>
@@ -183,5 +238,7 @@
 </footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="/js/checker.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/decoder.js"></script>
 </body>
 </html>
