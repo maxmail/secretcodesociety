@@ -209,7 +209,7 @@ ZOO = {
          "Zoos4You is a stand-in zoo, so the mission works with any zoo, aquarium or "
          "nature center. Students can look for the same animals, or similar ones, at your local zoo."),
         ("Animal facts",
-         "Facts are written for grades 3–8 and kept simple. Some numbers are averages, such as "
+         "Facts are written for grades 2–5 and kept simple. Some numbers are averages, such as "
          "an elephant's pregnancy of about 22 months, which is a good chance to talk about "
          "“about” and “average”."),
     ],
@@ -313,7 +313,7 @@ LIBRARY = {
          "and public libraries use. Your library's labels may look a little different."),
         ("Example numbers",
          "The ISBN shown in Library File 04, 978-1-234-56789-7, is a common example number, not a "
-         "real book. Facts are simplified for grades 3–8."),
+         "real book. Facts are simplified for grades 2–5."),
     ],
     "plan": ("Ways to run the mission",
              "The mission works in the classroom on its own, and pairs well with a visit to your "

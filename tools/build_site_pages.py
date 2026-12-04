@@ -251,14 +251,14 @@ def educators_page():
     e = html.escape
     out = HEAD.format(title="Free educator guides | Secret Code Society",
                       desc="Free educator guides for Secret Code Society missions: lesson plans, discussion questions, "
-                           "student Code Keeper Logs, field-trip sheets and answer keys for grades 3 to 8.",
+                           "student Code Keeper Logs, field-trip sheets and answer keys for grades 2 to 5.",
                       url=f"{SITE}/educators/", og=og("educators"), body_class="")
     out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
     out += TOP.format(links=header("educators", ""))
     out += """    <div class="phero-inner">
       <div>
         <p class="crumb"><a href="/">Home</a> / Educators</p>
-        <h1><small>FREE FOR CLASSROOMS &middot; GRADES 3&ndash;8</small>Educator guides</h1>
+        <h1><small>FREE FOR CLASSROOMS &middot; GRADES 2&ndash;5</small>Educator guides</h1>
         <p class="lede">Every mission comes with a free guide you can print and teach from tomorrow. Episodes are under a minute each, so a mission fits one class period or a week of lesson starters.</p>
       </div>
       <div class="host">
@@ -344,7 +344,7 @@ def educators_page():
       <dt>Is it free?</dt>
       <dd>Yes. The episodes, decoder, guides and certificates are free for home and classroom use.</dd>
       <dt>What grades is it for?</dt>
-      <dd>Grades 3 to 8. Younger students can decode in pairs; older students can design their own clues with the extension activities.</dd>
+      <dd>Grades 2 to 5. Second graders do best decoding in pairs. Older or advanced students can design their own clues with the extension activities.</dd>
       <dt>Do students need their own decoder?</dt>
       <dd>It helps. Print the two-page decoder on cardstock and join the wheels with a paper brad. Students can also write the alphabet in a row with the numbers underneath.</dd>
       <dt>Are the episodes captioned?</dt>

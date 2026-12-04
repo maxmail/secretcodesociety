@@ -311,7 +311,7 @@ def build_guide(m, edition, path):
         line = m["series"] + (f", presented by {m['presented_by']}" if m.get("presented_by") else "")
         c.drawString(M, H - 2.95 * inch, line)
         c.setFont("Mont", 11); c.setFillColor(colors.HexColor("#d8cdb3"))
-        c.drawString(M, H - 3.35 * inch, f"Hosted by {m['host']}  •  Grades 3–8")
+        c.drawString(M, H - 3.35 * inch, f"Hosted by {m['host']}  •  Grades 2–5")
         c.drawString(M, H - 3.62 * inch, "7 episodes, under 1 minute each")
         if venue:
             c.setFont("MontXB", 10); c.setFillColor(BRASS)
