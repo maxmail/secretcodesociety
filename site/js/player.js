@@ -12,7 +12,7 @@
   var poster = document.getElementById("poster");
   var list = player.getAttribute("data-playlist");
   var links = Array.prototype.slice.call(document.querySelectorAll(".files a[data-vid]"));
-  var select = document.getElementById("ep");
+  var selects = document.querySelectorAll("form[data-check] select");
   var current = 0;
 
   function solvedList() {
@@ -29,7 +29,7 @@
     now.textContent = a.getAttribute("data-title");
     openyt.href = "https://www.youtube.com/watch?v=" + a.getAttribute("data-vid") + "&list=" + list;
     next.hidden = i >= links.length - 1;
-    if (select && select.options[i]) select.selectedIndex = i; // checker follows the file being watched
+    selects.forEach(function (sel) { if (sel.options[i]) sel.selectedIndex = i; }); // checkers follow the file being watched
   }
 
   function cue(i) {

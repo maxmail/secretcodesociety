@@ -267,7 +267,44 @@ def mission_page(m):
 </section>
 </main>
 """
-    extra = '<script src="/js/player.js"></script>\n' if m.get("embed") else ""
+    if m.get("embed"):
+        opts = "".join(f'<option value="{h(w)}">{m["label"]} {i:02d}: {e(t)}</option>' for i, (t, _, w) in enumerate(m["files"], 1))
+        out += f"""
+<button type="button" class="decoder-toggle" id="decoder-toggle" aria-controls="decoder-panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.4"/></svg>
+  Decoder
+</button>
+<aside class="decoder-panel" id="decoder-panel" aria-label="Decoder" hidden>
+  <div class="dhead">
+    <strong>Decoder</strong>
+    <button type="button" class="dclose" aria-label="Close the decoder">&times;</button>
+  </div>
+  <div class="dbody">
+    <div class="dwheel"></div>
+    <div class="dcontrols">
+      <p class="dhelp">Turn until the key number sits under A. Then read the letter above each number.</p>
+      <div class="keyrow">
+        <button type="button" class="minus" aria-label="Turn dial back one">&minus;</button>
+        <div class="keyval" aria-live="polite">A = 1</div>
+        <button type="button" class="plus" aria-label="Turn dial forward one">+</button>
+      </div>
+      <div>
+        <form data-check="" data-ok="Correct! That word points to your next stop." data-no="Not quite. Check the key number and count again.">
+          <label class="sr" for="ep2">Episode</label>
+          <select id="ep2">{opts}</select>
+          <div class="answer">
+            <label class="sr" for="clue2">Your decoded word</label>
+            <input id="clue2" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Decoded word">
+            <button type="submit">Check</button>
+          </div>
+        </form>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+"""
+    extra = '<script src="/js/player.js"></script>\n<script src="/js/decoder.js"></script>\n' if m.get("embed") else ""
     out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n' + extra)
     return out
 
