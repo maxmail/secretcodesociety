@@ -645,9 +645,9 @@ def vault_page():
   <div class="wrap">
     <h2 id="files-h">Keeper-Only files</h2>
     <p class="intro">Watch, decode and check your word. New files appear here as they're released.</p>
-    <div class="progress" data-progress="1" aria-live="polite">
+    <div class="progress" data-progress="4" aria-live="polite">
       <div class="progress-bar"><span></span></div>
-      <p class="progress-text">0 of 1 clues decoded</p>
+      <p class="progress-text">0 of 4 clues decoded</p>
     </div>
     <div id="vault-files"></div>
   </div>
@@ -659,7 +659,7 @@ def vault_page():
     <div class="checkers" style="grid-template-columns:1fr">
       <div class="card" style="max-width:560px">
         <h3>Check a Keeper-Only clue</h3>
-        <form data-check="" data-ok="Correct! You're in the inner circle, Code Keeper." data-no="Not quite. Check the key number and count again.">
+        <form data-check="" data-ok="Correct! Nice decoding, Code Keeper." data-no="Not quite. Check your key number and the code, then count again.">
           <label for="ep">File</label>
           <select id="ep"></select>
           <div class="answer">
@@ -675,7 +675,7 @@ def vault_page():
 </section>
 </main>
 """
-    out += decoder_panel("", "Correct! You're in the inner circle, Code Keeper.", "Not quite. Check the key number and count again.")
+    out += decoder_panel("", "Correct! Nice decoding, Code Keeper.", "Not quite. Check your key number and the code, then count again.")
     out = out.replace('<button type="button" class="decoder-toggle" id="decoder-toggle"', '<button type="button" class="decoder-toggle" id="decoder-toggle" hidden')
     out += FOOT.format(scripts='<script src="/js/vault.js"></script>\n')
     return out

@@ -1,0 +1,192 @@
+{
+  "case": "04",
+  "file_label": "KEEPER-ONLY FILE",
+  "title": "A FRIEND'S WARNING",
+  "presented_by": "",
+  "host_name": "HANDLER",
+  "host_image": "handler",
+  "output": "keeper_only/KeeperOnly04_A_Friends_Warning.mp4",
+  "photos_dir": "keeper_only/photos/ko04",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "avatar_model": "local",
+  "avatar_prompt": "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1500,
+  "stamp_y": 1690,
+  "decodes_to": "KEEPER",
+  "dial_key": 26,
+  "scenes": [
+    {
+      "photo": "s01_letters_lamp",
+      "photo_label": "Letters under lamp",
+      "photo_note": "Old coded letters and the clue card spread on a desk under a green banker's lamp at night. Wide 16:9, nothing readable.",
+      "say": "Code Keeper, Handler here. The word was letters. A Friend knows my family's oldest secret. Now, the last line.",
+      "show": "Code Keeper, Handler here. The word was *letters*. Now, the *last line*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "KEEPER ONLY",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s02_card_back",
+      "photo_label": "Back of the card",
+      "photo_note": "Photo of the printed clue card's BACK side (Keeper Only clue card.pdf, page 2) held in a hand or on a desk, small line of numbers near the bottom. Wide 16:9.",
+      "say": "Turn your card over. Look at the very bottom, where the numbers are tiny. A Friend didn't want just anyone to see them.",
+      "show": "Turn your card *over*. Look at the bottom, where the numbers are *tiny*.",
+      "label": "LINE 3",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s03_rosetta",
+      "photo_label": "Rosetta Stone",
+      "photo_note": "The Rosetta Stone in its museum case (a public-domain or Creative Commons photo), dark stone with three bands of writing. Wide 16:9.",
+      "say": "The final key comes from a stone. In 1799, soldiers in Egypt found a slab of rock covered in three kinds of writing.",
+      "show": "The final key comes from a *stone*. In *1799*, soldiers in Egypt found a rock with *three kinds of writing*.",
+      "label": "EGYPT, 1799",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s04_hieroglyphs",
+      "photo_label": "Hieroglyphs",
+      "photo_note": "A close-up of carved Egyptian hieroglyphs on sandstone, warm side light. Wide 16:9.",
+      "say": "It was the Rosetta Stone. It helped people read Egyptian hieroglyphs again, after more than a thousand years of nobody knowing how.",
+      "show": "The *Rosetta Stone* helped people read *hieroglyphs* again, after more than *1,000 years*.",
+      "label": "THE ROSETTA STONE",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s05_shadow",
+      "photo_label": "Shadow in the doorway",
+      "photo_note": "A long shadow of a figure in a hat falling across an old library floor from a half-open door, eraser shavings scattered on the boards. Wide 16:9, no face, not scary.",
+      "say": "Next to line three, A Friend wrote a warning. The Eraser wasn't always the Eraser. Long ago, he was a...",
+      "show": "A Friend wrote a warning: *The Eraser wasn't always the Eraser.* Long ago, he was a...",
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "HE WASN'T",
+            "ALWAYS THE",
+            "ERASER."
+          ],
+          "sign": "— A FRIEND",
+          "sfx": "type"
+        }
+      ],
+      "hold": 2.2,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s06_year",
+      "photo_label": "Year on stone",
+      "photo_note": "The numbers 1 7 9 9 chiseled into a stone block or written on old parchment. Wide 16:9.",
+      "say": "Here's your number. The stone was found in 1799. Add the digits: one, plus seven, plus nine, plus nine.",
+      "show": "The stone was found in *1799*. Add the digits: *1 + 7 + 9 + 9*.",
+      "label": "KEEPER FACT",
+      "hold": 1.8,
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "26",
+          "sub": "1 + 7 + 9 + 9",
+          "at_word": "plus nine, plus nine",
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "KEEPER CODE",
+      "say": "Set your dial so A lines up with twenty-six. Then decode the tiny line on the back of your card.",
+      "show": "Set your dial so *A* lines up with *26*. Then decode the *tiny line* on the back.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "KEEPER CODE",
+          "code": "LINE 3 ON YOUR CARD",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE AND DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "If your word surprised you, it surprised me too. A Friend is trying to warn us. Keep your decoder close, Keeper. This mystery isn't over. Handler out.",
+      "show": "If your word surprised you, it surprised me too. A Friend is *warning us*. This mystery *isn't over*. Handler out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "KEEPER-ONLY FILE 04",
+          "body": "Check your word in the Keeper Vault",
+          "next": "TO BE CONTINUED"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    }
+  ]
+}

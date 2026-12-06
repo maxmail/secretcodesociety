@@ -1,0 +1,192 @@
+{
+  "case": "02",
+  "file_label": "KEEPER-ONLY FILE",
+  "title": "THE FRIEND'S CARD",
+  "presented_by": "",
+  "host_name": "HANDLER",
+  "host_image": "handler",
+  "output": "keeper_only/KeeperOnly02_The_Friends_Card.mp4",
+  "photos_dir": "keeper_only/photos/ko02",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "avatar_model": "local",
+  "avatar_prompt": "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1500,
+  "stamp_y": 1690,
+  "decodes_to": "ATTIC",
+  "dial_key": 17,
+  "scenes": [
+    {
+      "photo": "s01_dossier",
+      "photo_label": "Sealed dossier",
+      "photo_note": "A sealed manila envelope stamped TOP SECRET on a dark wooden desk, a wax seal, warm lamplight. Wide 16:9, no other readable text.",
+      "say": "Code Keeper, Handler here. You've joined the inner circle. Now, open your sealed dossier, and find the old card covered in numbers.",
+      "show": "Code Keeper, Handler here. Open your *sealed dossier* and find the old card covered in *numbers*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "KEEPER ONLY",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s02_owl_window",
+      "photo_label": "Owl at the window",
+      "photo_note": "A barn owl perched on a rainy library windowsill at night, a small rolled note tied to its leg. Wide 16:9, no readable text.",
+      "say": "Remember the note Hoot carried to Librarian Quill? Keep the books safe. It was signed, A Friend.",
+      "show": "Remember Hoot's note? *Keep the books safe.* It was signed, *A Friend*.",
+      "overlays": [
+        {
+          "type": "note",
+          "after_say": true,
+          "at": 0.1,
+          "lines": [
+            "KEEP",
+            "THE BOOKS",
+            "SAFE."
+          ],
+          "sign": "— A FRIEND",
+          "sfx": "type"
+        }
+      ],
+      "hold": 2.2,
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s03_card_arrives",
+      "photo_label": "Card on Handler's desk",
+      "photo_note": "Photo of the printed Keeper-Only clue card (Keeper Only clue card.pdf, front side) lying on a wooden desk next to an opened envelope and a magnifying glass. Wide 16:9.",
+      "say": "Last week, the card in your dossier arrived at my office. Same handwriting. Same signature. A Friend is writing to us again.",
+      "show": "Last week, this card arrived at my office. *Same handwriting.* *Same signature.* A Friend is writing again.",
+      "label": "FROM: A FRIEND",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s04_telegraph",
+      "photo_label": "Telegraph key",
+      "photo_note": "A brass 1840s telegraph key and coiled wire on a wooden table, an inkwell nearby, soft window light. Wide 16:9, no people, no readable text.",
+      "say": "The card has three lines of numbers, and each line needs its own key. The first key comes from a famous message. In 1844, Samuel Morse sent a telegraph message from Washington, D.C. to Baltimore.",
+      "show": "*Three lines* of numbers. Each needs its own key. In *1844*, Samuel Morse sent a telegraph message from *Washington* to *Baltimore*.",
+      "label": "WASHINGTON, 1844",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s05_dots_dashes",
+      "photo_label": "Telegraph wires",
+      "photo_note": "Old wooden telegraph poles with wires stretching across open countryside toward a distant town, early morning. Wide 16:9, no readable text.",
+      "say": "His dots and dashes raced down a wire. A message that once took days on horseback now took only minutes.",
+      "show": "*Dots and dashes* raced down a wire. Days on horseback became *minutes*.",
+      "label": "DOTS AND DASHES",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s06_year",
+      "photo_label": "Year on paper",
+      "photo_note": "An old telegraph paper strip or notepad with the numbers 1 8 4 4 written in faded ink, a pencil beside it. Wide 16:9.",
+      "say": "Here's your number. Morse sent his message in 1844. Add up the digits: one, plus eight, plus four, plus four.",
+      "show": "Morse's message: *1844*. Add the digits: *1 + 8 + 4 + 4*.",
+      "label": "KEEPER FACT",
+      "hold": 1.8,
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "17",
+          "sub": "1 + 8 + 4 + 4",
+          "at_word": "plus four",
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "KEEPER CODE",
+      "say": "Set your dial so A lines up with seventeen. Then decode line one on your card.",
+      "show": "Set your dial so *A* lines up with *17*. Then decode *line 1* on your card.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "KEEPER CODE",
+          "code": "LINE 1 ON YOUR CARD",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE AND DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "Your word tells you where A Friend's trail begins. Check it in the Keeper Vault, and keep your card safe. You'll need it again. Handler out.",
+      "show": "Your word shows where *A Friend's trail* begins. Keep your card safe. You'll need it again. Handler out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "KEEPER-ONLY FILE 02",
+          "body": "Check your word in the Keeper Vault",
+          "next": "secretcodesociety.com/vault"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "case": "03",
+  "file_label": "KEEPER-ONLY FILE",
+  "title": "THE HANDWRITING",
+  "presented_by": "",
+  "host_name": "HANDLER",
+  "host_image": "handler",
+  "output": "keeper_only/KeeperOnly03_The_Handwriting.mp4",
+  "photos_dir": "keeper_only/photos/ko03",
+  "voice": "en_US-ryan-high",
+  "length_scale": 1.05,
+  "elevenlabs_voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "avatar_model": "local",
+  "avatar_prompt": "A warm, wise spy chief in a trench coat speaking to camera, gentle smile, subtle natural head movement.",
+  "avatar_box": [
+    160,
+    150,
+    760,
+    880
+  ],
+  "avatar_under_overlays": true,
+  "caption_top": 1066,
+  "title_y": 1500,
+  "stamp_y": 1690,
+  "decodes_to": "LETTERS",
+  "dial_key": 9,
+  "scenes": [
+    {
+      "photo": "s01_attic",
+      "photo_label": "Attic",
+      "photo_note": "A dusty attic with sunlight streaming through a small round window onto an old wooden trunk. Wide 16:9, no people, no readable text.",
+      "say": "Code Keeper, Handler here. The word was attic. That stopped me cold. I found my very first code in my grandmother's attic.",
+      "show": "Code Keeper, Handler here. The word was *attic*. I found my very first code in my *grandmother's attic*.",
+      "lead": 1.9,
+      "hold": 0.5,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "at": -1.9
+        },
+        {
+          "type": "stamp",
+          "text": "KEEPER ONLY",
+          "at": -0.9,
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s02_letter_box",
+      "photo_label": "Box of old letters",
+      "photo_note": "An open wooden box full of old folded letters tied with string, yellowed paper, written in rows of numbers and symbols (not readable words). Wide 16:9.",
+      "say": "Inside an old box were letters, all written in code. It took me a whole summer to crack them.",
+      "show": "An old box of *letters*, all in code. It took me a *whole summer* to crack them.",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s03_magnifier",
+      "photo_label": "Comparing handwriting",
+      "photo_note": "A magnifying glass over two handwritten pages side by side on a desk, one old and yellowed, one newer; loopy cursive, nothing readable. Wide 16:9.",
+      "say": "Last night, I set A Friend's card beside those old letters. Look at the loops. Look at the curly K. It's the same handwriting.",
+      "show": "I set A Friend's card beside those old letters. Look at the *loops*. It's the *same handwriting*.",
+      "label": "A MATCH",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s04_jefferson_desk",
+      "photo_label": "1790s desk",
+      "photo_note": "A late-1700s writing desk by a tall window: quill, inkwell, candle and rolled papers, Virginia countryside outside. Wide 16:9, no people, no readable text.",
+      "say": "Line two needs a new key. In the 1790s, Thomas Jefferson designed a cipher machine of his own.",
+      "show": "Line two needs a new key. In the *1790s*, Thomas Jefferson designed a *cipher machine*.",
+      "label": "VIRGINIA, 1790s",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s05_wheel_cipher",
+      "photo_label": "Wheel cipher",
+      "photo_note": "A replica Jefferson wheel cipher: a stack of round wooden disks with letters around their edges, threaded on an iron rod. Wide 16:9.",
+      "say": "He called it a wheel cipher. It was a stack of wooden disks on an iron rod, every disk covered in letters. Spin them, and a secret message lines up.",
+      "show": "A *wheel cipher*: wooden disks on an iron rod. Spin them, and a *secret message* lines up.",
+      "label": "THE WHEEL CIPHER",
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s06_disks",
+      "photo_label": "Disks counted",
+      "photo_note": "A row of 36 small wooden disks laid out on a table, or a close-up of the wheel cipher's stacked disks. Wide 16:9.",
+      "say": "Here's your number. Jefferson's wheel had thirty-six disks. Add the digits: three, plus six.",
+      "show": "Jefferson's wheel had *36 disks*. Add the digits: *3 + 6*.",
+      "label": "KEEPER FACT",
+      "hold": 1.8,
+      "overlays": [
+        {
+          "type": "bignum",
+          "text": "9",
+          "sub": "3 + 6",
+          "at_word": "plus six",
+          "sfx": "thud"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    },
+    {
+      "photo": "s07_decoder",
+      "photo_label": "Decoder",
+      "photo_note": "Copy branding/decoder_generic.png here.",
+      "label": "KEEPER CODE",
+      "say": "Set your dial so A lines up with nine. Then decode line two on your card.",
+      "show": "Set your dial so *A* lines up with *9*. Then decode *line 2* on your card.",
+      "hold": 4.6,
+      "fit": "contain",
+      "contain_width": 0.6,
+      "contain_y": 0.78,
+      "overlays": [
+        {
+          "type": "codecard",
+          "title": "KEEPER CODE",
+          "code": "LINE 2 ON YOUR CARD",
+          "dial": "SET DIAL:  A = ?",
+          "at_word": "decode",
+          "sfx": "whoosh"
+        },
+        {
+          "type": "pause",
+          "text": "PAUSE AND DECODE",
+          "after_say": true,
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "photo": "s08_case_board",
+      "photo_label": "Case board",
+      "photo_note": "Detective case board with photos, notes and red string, warm light. Wide 16:9.",
+      "say": "So A Friend knows my family's oldest secret. Who could that be? Check your word in the Keeper Vault. One more line to go. Handler out.",
+      "show": "A Friend knows my family's *oldest secret*. Who could that be? One more line to go. Handler out.",
+      "hold": 3.0,
+      "fade_out": 0.7,
+      "overlays": [
+        {
+          "type": "outro",
+          "at": 0.0,
+          "head": "KEEPER-ONLY FILE 03",
+          "body": "Check your word in the Keeper Vault",
+          "next": "secretcodesociety.com/vault"
+        }
+      ],
+      "fit": "contain",
+      "contain_width": 0.84,
+      "contain_y": 0.775,
+      "contain_max_h": 0.38
+    }
+  ]
+}

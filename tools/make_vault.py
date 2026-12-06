@@ -32,6 +32,12 @@ WORDS = ["OWL", "FOX", "ELK", "BEE", "MAP", "KEY", "INK", "OAK", "SUN", "GEM",
 VAULT_FILES = [
     {"title": "Keeper-Only File 01: The Decoder's Secret History", "host": "Handler",
      "vid": "", "answer": "CIRCLE"},
+    {"title": "Keeper-Only File 02: The Friend's Card", "host": "Handler",
+     "vid": "", "answer": "ATTIC"},
+    {"title": "Keeper-Only File 03: The Handwriting", "host": "Handler",
+     "vid": "", "answer": "LETTERS"},
+    {"title": "Keeper-Only File 04: A Friend's Warning", "host": "Handler",
+     "vid": "", "answer": "KEEPER"},
 ]
 
 

@@ -255,6 +255,7 @@ AVATAR_MODELS = {   # key: (fal model id, USD per output second)
     "flashtalk": ("fal-ai/flashtalk", 0.02),
     "kling": ("fal-ai/kling-video/ai-avatar/v2/standard", 0.0562),
     "sync3": ("fal-ai/sync-lipsync/v3/image-to-video", 0.1333),
+    "local": (None, 0.0),   # InfiniteTalk in ComfyUI on this PC (tools/local_avatar.py), free
 }
 AVATAR_DIR = os.path.join(ROOT, "avatar")
 
@@ -284,14 +285,17 @@ def write_wav(path, a):
 
 
 def avatar_clip(model, image, audio_wav, spend):
-    """Lip-synced Handler clip from fal.ai. Cached in avatar/, so each clip is paid for once."""
-    fal_id, rate = AVATAR_MODELS[model]
+    """Lip-synced Handler clip from fal.ai, or free on your own GPU with model "local" (ComfyUI).
+    Cached in avatar/, so each clip is paid for (or rendered) once."""
     h = hashlib.md5(open(image, "rb").read() + open(audio_wav, "rb").read()).hexdigest()[:12]
     os.makedirs(AVATAR_DIR, exist_ok=True)
     out = os.path.join(AVATAR_DIR, f"{model}_{h}.mp4")
     if os.path.exists(out):
         print(f"  avatar ({model}): using saved clip {os.path.basename(out)}")
         return out
+    if model == "local":
+        return local_avatar_clip(image, audio_wav, out, h)
+    fal_id, rate = AVATAR_MODELS[model]
     with wave.open(audio_wav) as wf:
         secs = wf.getnframes() / wf.getframerate()
     cost = secs * rate
@@ -337,6 +341,25 @@ def avatar_clip(model, image, audio_wav, spend):
         fh.write("")  # cleared (can't delete files in this folder)
     print(f"  avatar ({model}): saved {os.path.basename(out)}")
     return out
+
+
+def local_avatar_clip(image, audio_wav, out, h):
+    """Free avatar from InfiniteTalk in ComfyUI Desktop (tools/local_avatar.py). Slow: ~1.5 min per second of video."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import local_avatar
+    job_dir = os.path.join(AVATAR_DIR, "local_jobs", h)
+    # keep a copy of the narration with the job, so the clip can be rendered later without rebuilding
+    os.makedirs(job_dir, exist_ok=True)
+    wav_keep = os.path.join(job_dir, "narration.wav")
+    shutil.copyfile(audio_wav, wav_keep)
+    w = 512
+    hgt = max(16, int(round(w * AV_H / AV_W / 16)) * 16)
+    if not local_avatar.reachable():
+        job = local_avatar.prepare(image, wav_keep, job_dir, w, hgt, AVATAR_PROMPT or None)
+        print(f"  avatar (local): ComfyUI isn't answering at {local_avatar.comfy_url()}. Open ComfyUI Desktop and run "
+              f"the same command again ({job['passes']} passes, roughly {job['passes'] * 5} minutes). Using the placeholder box for now.")
+        return None
+    return local_avatar.render(image, wav_keep, out, job_dir, w, hgt, AVATAR_PROMPT or None)
 
 
 def avatar_crop(path):
@@ -849,6 +872,9 @@ def main():
             clip = avatar_clip(model, img, wav, spend)
             if clip:
                 reader = AvatarReader(clip, AV_W, AV_H)
+    if "--avatar-only" in args:
+        print("avatar step done (--avatar-only), skipping the video build")
+        return
     static = static_layer(ep, live_avatar=reader is not None)
     box_overlay = avatar_box_overlay() if reader else None
     box_mask = Image.new("L", (AV_W, AV_H), 0)
