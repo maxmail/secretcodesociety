@@ -72,6 +72,14 @@
         out.className = "status ok";
         out.textContent = form.getAttribute("data-ok") || "Correct, Code Keeper!";
         if (solved.indexOf(want) === -1) { solved.push(want); save(solved); }
+        // remember the decoded word itself (for the case board and the Code Keeper Log)
+        try {
+          var WK = "scs:words:" + location.pathname.replace(/\/+$/, "/");
+          var words = JSON.parse(localStorage.getItem(WK) || "{}");
+          words[want] = g;
+          localStorage.setItem(WK, JSON.stringify(words));
+        } catch (err) { /* private mode */ }
+        document.dispatchEvent(new CustomEvent("scs:solved", { detail: { hash: want, word: g } }));
         var rv = form.getAttribute("data-reveal");
         if (rv && document.getElementById(rv)) document.getElementById(rv).hidden = false;
         render();

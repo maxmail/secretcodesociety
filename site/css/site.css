@@ -296,3 +296,70 @@ body.library .files .n{color:var(--accent)}
   body.decoder-open .player .nowplaying{font-size:.8rem;margin:.3rem 0 0;white-space:nowrap}
 }
 @media (max-width:370px){.dbody{grid-template-columns:175px 1fr}}
+
+/* case board (mission pages) */
+.board{margin-top:3.5rem;background:#4a3524 url(/img/caseboard.jpg) center/cover;background-blend-mode:multiply;padding:2.2rem 1.6rem 2.4rem;border-radius:10px;box-shadow:inset 0 0 0 6px #2b1d12,0 14px 34px rgba(60,40,10,.25);color:var(--paper)}
+.board h2{color:var(--paper)}
+.board .intro{color:#eadcb8}
+.pins{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem}
+.pin{position:relative;background:var(--paper);color:var(--ink);padding:1.4rem 1.1rem 1.1rem;font-family:var(--type);font-size:.95rem;line-height:1.4;box-shadow:0 8px 18px rgba(0,0,0,.45);transition:transform .2s ease}
+.pin:nth-child(odd){transform:rotate(-1deg)}.pin:nth-child(even){transform:rotate(.8deg)}
+.pin::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e46a5f,#8f1c15);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.pin .n{display:block;color:var(--signal);font-size:.8rem;letter-spacing:.06em}
+.pin strong{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;margin:.2rem 0 .6rem;line-height:1.05}
+.pin .word{display:block;font-family:var(--display);font-size:1.9rem;letter-spacing:.12em;color:#8a7a5c;min-height:2.3rem}
+.pin.done .word{color:var(--ink)}
+.pin .word b{color:var(--signal);font-weight:400;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.pin .msg{font-family:var(--body);font-size:.9rem;margin:.6rem 0 0;color:#3f3527;border-top:2px dashed #cdbb93;padding-top:.6rem}
+.pin.done::after{content:"\2713 DECODED";position:absolute;top:.55rem;right:.7rem;font-family:var(--type);font-size:.75rem;color:#2d6a2d}
+.pin.next{outline:3px solid var(--brass);outline-offset:3px}
+.pin.pinned{transform:scale(1.06) rotate(0)}
+.check-this{margin-top:.8rem;font-family:var(--body);font-weight:700;font-size:.9rem;background:transparent;border:2px solid var(--ink);border-radius:6px;padding:.45rem .8rem;cursor:pointer;color:var(--ink)}
+.check-this:hover{background:var(--brass)}
+.phrase{margin-top:2.4rem;background:rgba(20,18,16,.72);border:2px solid var(--brass);border-radius:8px;padding:1.4rem 1.4rem 1.2rem}
+.phrase h3{color:var(--brass);font-size:1.9rem}
+.phrase p{color:#eadcb8}
+.example{background:rgba(242,230,201,.08);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0 1.2rem}
+.exlabel{display:block;font-family:var(--type);font-size:.85rem;color:var(--muted);margin-bottom:.4rem}
+.exrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.exw,.expass{font-family:var(--display);font-size:1.5rem;letter-spacing:.08em;background:var(--paper);color:var(--ink);padding:.15rem .6rem;border-radius:4px}
+.exw b{color:var(--signal);font-weight:400;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.expass{background:var(--brass)}
+.arrow{font-size:1.6rem;color:var(--brass)}
+.tiles{display:flex;flex-wrap:wrap;gap:.55rem}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:70px;background:rgba(242,230,201,.12);border:2px dashed var(--muted);border-radius:6px}
+.tile b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;color:var(--muted)}
+.tile small{font-family:var(--type);font-size:.7rem;color:var(--muted);margin-top:.15rem}
+.tile.done{background:var(--brass);border:2px solid var(--brass)}
+.tile.done b,.tile.done small{color:var(--ink)}
+.phrase-status{font-family:var(--type);margin-bottom:0}
+@media (max-width:520px){.pins{grid-template-columns:1fr 1fr;gap:1rem .8rem}.pin{padding:1.2rem .75rem .8rem;font-size:.85rem}.pin strong{font-size:1.1rem}.pin .word{font-size:1.4rem;letter-spacing:.06em}.pin .msg{font-size:.8rem}.pin.done::after{content:"\2713";font-size:1rem}.check-this{font-size:.8rem;padding:.4rem .5rem}.tiles{gap:.25rem}.tile{width:34px;height:48px}.tile b{font-size:1.35rem}.phrase{padding:1.2rem .9rem 1rem}.board{padding:1.8rem .8rem 2rem}}
+
+/* My Code Keeper Log */
+.loghead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.logname{font-family:var(--type);font-size:.95rem;display:flex;flex-direction:column;gap:.3rem}
+.logname input{font-family:var(--display);font-size:1.5rem;padding:.4rem .7rem;border:2px solid var(--ink);border-radius:6px;min-width:260px;background:#fff}
+.printdate{display:none}
+.logcard{background:#fffaf0;border-top:6px solid var(--brass);padding:1.4rem 1.5rem;box-shadow:0 8px 22px rgba(60,40,10,.14);margin-bottom:1.4rem;font-family:var(--body)}
+.logcard.done{border-top-color:#5fa35f}
+.logcard .n{font-family:var(--type);font-size:.85rem;color:var(--signal);letter-spacing:.05em}
+.logcard h3{font-size:2rem;margin:.2rem 0 .3rem;color:var(--ink)}
+.logcard .oath{font-family:var(--type);font-size:1.1rem}
+.mstatus{font-weight:800;margin:.2rem 0 .8rem}
+.logcard.done .mstatus{color:#2d6a2d}
+.loglist{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.6rem}
+@media (max-width:720px){.loglist{grid-template-columns:1fr}}
+.loglist li{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px dashed #d8c9a5;padding:.3rem 0;font-size:.95rem}
+.loglist li b{font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:1.15rem;color:#9a8c6e}
+.loglist li.ok b{color:var(--ink)}
+.logactions{display:flex;flex-wrap:wrap;gap:.7rem}
+.logsum{font-family:var(--type);font-size:1.1rem}
+.lognote{font-size:.95rem;color:#5a4f3c}
+@media print{
+  body{background:#fff;color:#000}
+  .phero,footer,.logactions,.lognote,#printlog{display:none!important}
+  .lab{background:#fff}
+  .logcard{box-shadow:none;border:1px solid #999;border-top-width:6px;break-inside:avoid}
+  .logname input{border:none;border-bottom:2px solid #000;border-radius:0}
+  .printdate{display:block;font-family:var(--type);margin:0}
+}

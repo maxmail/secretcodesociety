@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Code Keeper Log | Secret Code Society</title>
+<meta name="description" content="Your Code Keeper Log: the oath, the missions you've solved and the certificates you've earned. Saved on this device, printable for home or class.">
+<link rel="canonical" href="https://secretcodesociety.com/log/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Secret Code Society">
+<meta property="og:url" content="https://secretcodesociety.com/log/">
+<meta property="og:title" content="My Code Keeper Log | Secret Code Society">
+<meta property="og:description" content="Your Code Keeper Log: the oath, the missions you've solved and the certificates you've earned. Saved on this device, printable for home or class.">
+<meta property="og:image" content="https://secretcodesociety.com/img/og/keepers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Code Keeper Log | Secret Code Society">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="">
+<header class="phero" style="--bg:url(/img/caseboard.jpg)">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="/"><img src="/img/handler.jpg" alt="">Secret Code Society</a>
+      <nav aria-label="Main">
+        <a href="/keepers/">Keepers</a>
+        <a href="/#missions">Missions</a>
+        <a href="/#try">Try the decoder</a>
+        <a href="/educators/">Educators</a>
+        <a href="/#venues">For venues</a>
+        <a href="/log/" aria-current="page">My log</a>
+      </nav>
+    </div>
+    <div class="phero-inner">
+      <div>
+        <p class="crumb"><a href="/">Home</a> / My log</p>
+        <h1><small>YOUR RECORD &middot; SAVED ON THIS DEVICE</small>My Code Keeper Log</h1>
+        <p class="lede">Everything you've cracked, all in one place: your oath, your missions, your decoded words and the certificates you've earned. Print it to keep a record at home or in class.</p>
+        <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
+          <button type="button" class="btn btn-primary" id="printlog">Print my log</button>
+          <a class="btn btn-ghost" href="/#missions">Find a mission</a>
+        </div>
+      </div>
+      <div class="host">
+        <img src="/img/handler.jpg" alt="Handler" width="640" height="640">
+        <p>Keep up the good work, Code Keeper</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="lab logpage" aria-labelledby="log-h">
+  <div class="wrap">
+    <div class="loghead">
+      <h2 id="log-h">Code Keeper Log</h2>
+      <label class="logname">Code Keeper name <input id="kname" maxlength="40" autocomplete="off" placeholder="Your name"></label>
+      <p class="printdate">Printed <span id="pdate"></span></p>
+    </div>
+    <div class="logcard" id="log-oath"></div>
+    <div id="log-missions"></div>
+    <p class="lognote">Your log is saved in this browser only, so it shows the progress made on this device. Nothing is sent anywhere. Using a school computer? Print your log before you leave.</p>
+  </div>
+</section>
+</main>
+<script id="logdata" type="application/json">{"keepers": {"path": "/keepers/", "files": ["d0807ceda0cdd884", "a8ba9f9a1867128a", "706f3203048135dd"], "final": "1cd712a443ccf5b2"}, "missions": [{"path": "/missions/museum/", "no": 1, "name": "The Missing Ledger", "series": "The Museum Files", "label": "Case file", "files": ["1bc2d8ad34e58d84", "de8b898c701cfe89", "6aa505ab1bf7381a", "cb8d6b82a710be7d", "512868f9557361ca", "2895bba3d85d9b56", "b32c12ed55cf002b"], "titles": ["The Missing Ledger", "The Coffee Shop Clue", "The Wartime Code", "Stories in Plaster", "The Secret Song", "The Written Code", "Case Closed"], "final": "fca4d72426fc1f66", "cert": "/downloads/mission-1-certificate.pdf"}, {"path": "/missions/zoo/", "no": 2, "name": "The Missing Field Guide", "series": "The Zoo Files", "label": "Zoo file", "files": ["b5c59c2774bf5a1d", "799332e6c3e8aafa", "738cae4a6a15da76", "84edcd24a24985bf", "86adc28d7adadd58", "019ececceecd2566", "ae94af20619d6900"], "titles": ["The Missing Field Guide", "Eight Arms", "The Giant's Nose", "The Waggle Dance", "Slow and Steady", "Eyes in the Dark", "Case Closed"], "final": "4b4aaf5fd5588ee0", "cert": "/downloads/mission-2-certificate.pdf"}, {"path": "/missions/library/", "no": 3, "name": "The Book of Lost Codes", "series": "The Library Files", "label": "Library file", "files": ["0976b36a0d22ebc1", "0d17f59c30527a71", "fc97f25cc0e2dbe4", "f588eda2303e8e29", "ee8ced0e0adcbb47", "4f7649a788bf570d", "bf809b6d2738200c"], "titles": ["The Missing Bookmark", "The Number Trail", "Fact or Fiction?", "The Catalog Clue", "Ask the Expert", "The Oldest Secret", "Case Closed"], "final": "b52e146638c0f860", "cert": "/downloads/mission-3-certificate.pdf"}]}</script>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr">2026</span> Secret Code Society, a Choice Pursuits Technologies project &middot; <a href="/educators/">Educators</a> &middot; <a href="https://www.youtube.com/@SecretCodeSociety" rel="noopener">YouTube</a></div>
+    <div><a href="mailto:info@secretcodesociety.com">info@secretcodesociety.com</a></div>
+  </div>
+</footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script src="/js/log.js"></script>
+</body>
+</html>

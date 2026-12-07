@@ -16,7 +16,7 @@ def og(name):
 
 def header(current, bg, body_class=""):
     nav = [("/keepers/", "Keepers", "keepers"), ("/#missions", "Missions", "missions"), ("/#try", "Try the decoder", "try"),
-           ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues")]
+           ("/educators/", "Educators", "educators"), ("/#venues", "For venues", "venues"), ("/log/", "My log", "log")]
     links = "\n".join(
         f'        <a href="{u}"{CUR if k == current else ""}>{t}</a>' for u, t, k in nav)
     return links
@@ -87,6 +87,16 @@ MISSIONS = [
             ("The Written Code", "Sequoyah and the gift of writing.", "READ"),
             ("Case Closed", "The ledger is found, and the passphrase is yours.", "YOU"),
         ],
+        "board": [
+            "Good work. Next, we search the old coffee shop where Mr. Davis kept his steins. Open Case File 02.",
+            "The Eraser is heading for a wall of World War One posters. Open Case File 03.",
+            "Someone has been watching us. Next stop: a gallery of little plaster statues. Open Case File 04.",
+            "Every statue has a story. Now listen closely, because the next clue is hidden in a song. Open Case File 05.",
+            "The music box gave up its secret. Next, a code that's really a way of writing. Open Case File 06.",
+            "One case left, Code Keeper. Let's find that ledger. Open Case File 07.",
+            "The ledger is safe, and you're the reason. Now build your passphrase below.",
+        ],
+        "pass_example": (["CAT", "OWL", "DOG"], "COD"),
         "guide": "/downloads/mission-1-museum-educator-guide.pdf",
         "cert": "/downloads/mission-1-certificate.pdf",
     },
@@ -199,6 +209,45 @@ def decoder_panel(opts, ok, no):
 """
 
 
+def board_block(m):
+    """Interactive case board: one pinned card per file, Handler's note after each solve, passphrase tiles."""
+    e = html.escape
+    n = len(m["files"])
+    out = f"""
+    <section class="board" id="board" aria-labelledby="board-h">
+      <h2 id="board-h">Your case board</h2>
+      <p class="intro">Every clue you crack gets pinned here, with a note from {e(m['host'])} about where to go next. The first letter of each word goes into your passphrase.</p>
+      <ol class="pins">
+"""
+    for i, ((t, _, w), note) in enumerate(zip(m["files"], m["board"]), 1):
+        blank = " ".join("_" * len(w))
+        out += f"""        <li class="pin" data-h="{h(w)}">
+          <span class="n">{m['label']} {i:02d}</span>
+          <strong>{e(t)}</strong>
+          <span class="word" data-blank="{blank}">{blank}</span>
+          <p class="msg" hidden>{e(note)}</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+"""
+    ex_words, ex_pass = m["pass_example"]
+    ex = "".join(f'<span class="exw"><b>{w[0]}</b>{w[1:]}</span>' for w in ex_words)
+    tiles = "".join(f'<span class="tile" data-h="{h(w)}"><b>?</b><small>{i:02d}</small></span>' for i, (_, _, w) in enumerate(m["files"], 1))
+    out += f"""      </ol>
+      <div class="phrase">
+        <h3>Building the passphrase</h3>
+        <p>{e(m['pass_rule'])} Your passphrase has {n} letters, one from each file.</p>
+        <div class="example" aria-label="Example with practice words">
+          <span class="exlabel">How it works (practice words, not the real answers):</span>
+          <div class="exrow">{ex}<span class="arrow" aria-hidden="true">&rarr;</span><span class="expass">{ex_pass}</span></div>
+        </div>
+        <div class="tiles" aria-label="Your passphrase so far">{tiles}</div>
+        <p class="phrase-status" aria-live="polite"></p>
+      </div>
+    </section>
+"""
+    return out
+
+
 def mission_page(m):
     e = html.escape
     title = f"Mission {m['no']}: {m['name']} | Secret Code Society"
@@ -291,7 +340,7 @@ def mission_page(m):
         <div class="status" role="status"></div>
       </div>
     </div>
-
+""" + (board_block(m) if m.get("board") else "") + """
     <details class="hint">
       <summary>Stuck? Get a hint</summary>
       <ol>
@@ -316,6 +365,8 @@ def mission_page(m):
         opts = "".join(f'<option value="{h(w)}">{m["label"]} {i:02d}: {e(t)}</option>' for i, (t, _, w) in enumerate(m["files"], 1))
         out += decoder_panel(opts, "Correct! That word points to your next stop.", "Not quite. Check the key number and count again.")
     extra = '<script src="/js/player.js"></script>\n<script src="/js/decoder.js"></script>\n' if m.get("embed") else ""
+    if m.get("board"):
+        extra += '<script src="/js/board.js"></script>\n'
     out += FOOT.format(scripts='<script src="/js/checker.js"></script>\n' + extra)
     return out
 
@@ -598,6 +649,60 @@ def keepers_page():
     return out
 
 
+def log_page():
+    """My Code Keeper Log: oath, missions, certificates, all read from this device's saved progress."""
+    import json
+    e = html.escape
+    data = {
+        "keepers": {"path": "/keepers/", "files": [h(w) for w in ("REMEMBER", "LOOK", "THINK")], "final": h("LOOKTHINKREMEMBER")},
+        "missions": [{"path": f"/missions/{m['slug']}/", "no": m["no"], "name": m["name"], "series": m["series"],
+                      "label": m["label"], "files": [h(w) for _, _, w in m["files"]],
+                      "titles": [t for t, _, _ in m["files"]],
+                      "final": h(m["pass"].replace(" ", "")), "cert": m["cert"]} for m in MISSIONS],
+    }
+    out = HEAD.format(title="My Code Keeper Log | Secret Code Society",
+                      desc="Your Code Keeper Log: the oath, the missions you've solved and the certificates you've earned. Saved on this device, printable for home or class.",
+                      url=f"{SITE}/log/", og=og("keepers"), body_class="")
+    out += '<header class="phero" style="--bg:url(/img/caseboard.jpg)">\n'
+    out += TOP.format(links=header("log", ""))
+    out += """    <div class="phero-inner">
+      <div>
+        <p class="crumb"><a href="/">Home</a> / My log</p>
+        <h1><small>YOUR RECORD &middot; SAVED ON THIS DEVICE</small>My Code Keeper Log</h1>
+        <p class="lede">Everything you've cracked, all in one place: your oath, your missions, your decoded words and the certificates you've earned. Print it to keep a record at home or in class.</p>
+        <div class="actions" style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem">
+          <button type="button" class="btn btn-primary" id="printlog">Print my log</button>
+          <a class="btn btn-ghost" href="/#missions">Find a mission</a>
+        </div>
+      </div>
+      <div class="host">
+        <img src="/img/handler.jpg" alt="Handler" width="640" height="640">
+        <p>Keep up the good work, Code Keeper</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="lab logpage" aria-labelledby="log-h">
+  <div class="wrap">
+    <div class="loghead">
+      <h2 id="log-h">Code Keeper Log</h2>
+      <label class="logname">Code Keeper name <input id="kname" maxlength="40" autocomplete="off" placeholder="Your name"></label>
+      <p class="printdate">Printed <span id="pdate"></span></p>
+    </div>
+    <div class="logcard" id="log-oath"></div>
+    <div id="log-missions"></div>
+    <p class="lognote">Your log is saved in this browser only, so it shows the progress made on this device. Nothing is sent anywhere. Using a school computer? Print your log before you leave.</p>
+  </div>
+</section>
+</main>
+<script id="logdata" type="application/json">""" + json.dumps(data) + """</script>
+"""
+    out += FOOT.format(scripts='<script src="/js/log.js"></script>\n')
+    return out
+
+
 if __name__ == "__main__":
     import os
     for m in MISSIONS:
@@ -606,4 +711,6 @@ if __name__ == "__main__":
     open("educators/index.html", "w").write(educators_page())
     os.makedirs("keepers", exist_ok=True)
     open("keepers/index.html", "w").write(keepers_page())
+    os.makedirs("log", exist_ok=True)
+    open("log/index.html", "w").write(log_page())
     print("pages written")

@@ -31,6 +31,7 @@
         <a href="/#try">Try the decoder</a>
         <a href="/educators/">Educators</a>
         <a href="/#venues">For venues</a>
+        <a href="/log/">My log</a>
       </nav>
     </div>
     <div class="phero-inner">
@@ -129,6 +130,72 @@
       </div>
     </div>
 
+    <section class="board" id="board" aria-labelledby="board-h">
+      <h2 id="board-h">Your case board</h2>
+      <p class="intro">Every clue you crack gets pinned here, with a note from Handler about where to go next. The first letter of each word goes into your passphrase.</p>
+      <ol class="pins">
+        <li class="pin" data-h="1bc2d8ad34e58d84">
+          <span class="n">Case file 01</span>
+          <strong>The Missing Ledger</strong>
+          <span class="word" data-blank="_ _ _ _ _">_ _ _ _ _</span>
+          <p class="msg" hidden>Good work. Next, we search the old coffee shop where Mr. Davis kept his steins. Open Case File 02.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="de8b898c701cfe89">
+          <span class="n">Case file 02</span>
+          <strong>The Coffee Shop Clue</strong>
+          <span class="word" data-blank="_ _ _">_ _ _</span>
+          <p class="msg" hidden>The Eraser is heading for a wall of World War One posters. Open Case File 03.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="6aa505ab1bf7381a">
+          <span class="n">Case file 03</span>
+          <strong>The Wartime Code</strong>
+          <span class="word" data-blank="_ _ _">_ _ _</span>
+          <p class="msg" hidden>Someone has been watching us. Next stop: a gallery of little plaster statues. Open Case File 04.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="cb8d6b82a710be7d">
+          <span class="n">Case file 04</span>
+          <strong>Stories in Plaster</strong>
+          <span class="word" data-blank="_ _ _ _">_ _ _ _</span>
+          <p class="msg" hidden>Every statue has a story. Now listen closely, because the next clue is hidden in a song. Open Case File 05.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="512868f9557361ca">
+          <span class="n">Case file 05</span>
+          <strong>The Secret Song</strong>
+          <span class="word" data-blank="_ _ _ _ _ _">_ _ _ _ _ _</span>
+          <p class="msg" hidden>The music box gave up its secret. Next, a code that&#x27;s really a way of writing. Open Case File 06.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="2895bba3d85d9b56">
+          <span class="n">Case file 06</span>
+          <strong>The Written Code</strong>
+          <span class="word" data-blank="_ _ _ _">_ _ _ _</span>
+          <p class="msg" hidden>One case left, Code Keeper. Let&#x27;s find that ledger. Open Case File 07.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+        <li class="pin" data-h="b32c12ed55cf002b">
+          <span class="n">Case file 07</span>
+          <strong>Case Closed</strong>
+          <span class="word" data-blank="_ _ _">_ _ _</span>
+          <p class="msg" hidden>The ledger is safe, and you&#x27;re the reason. Now build your passphrase below.</p>
+          <button type="button" class="check-this">Check this clue</button>
+        </li>
+      </ol>
+      <div class="phrase">
+        <h3>Building the passphrase</h3>
+        <p>Write the first letter of every word you decoded, in order. Your passphrase has 7 letters, one from each file.</p>
+        <div class="example" aria-label="Example with practice words">
+          <span class="exlabel">How it works (practice words, not the real answers):</span>
+          <div class="exrow"><span class="exw"><b>C</b>AT</span><span class="exw"><b>O</b>WL</span><span class="exw"><b>D</b>OG</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="expass">COD</span></div>
+        </div>
+        <div class="tiles" aria-label="Your passphrase so far"><span class="tile" data-h="1bc2d8ad34e58d84"><b>?</b><small>01</small></span><span class="tile" data-h="de8b898c701cfe89"><b>?</b><small>02</small></span><span class="tile" data-h="6aa505ab1bf7381a"><b>?</b><small>03</small></span><span class="tile" data-h="cb8d6b82a710be7d"><b>?</b><small>04</small></span><span class="tile" data-h="512868f9557361ca"><b>?</b><small>05</small></span><span class="tile" data-h="2895bba3d85d9b56"><b>?</b><small>06</small></span><span class="tile" data-h="b32c12ed55cf002b"><b>?</b><small>07</small></span></div>
+        <p class="phrase-status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <details class="hint">
       <summary>Stuck? Get a hint</summary>
       <ol>
@@ -142,8 +209,8 @@
     <h2 style="margin-top:4rem">Your mission kit</h2>
     <div class="kit">
       <a href="/downloads/secret-code-society-decoder.pdf" download><strong>Decoder</strong><span>Print on cardstock, cut out both wheels and join them with a paper brad.</span><em>PDF &middot; 2 pages</em></a>
-      <a href="/downloads/mission-1-certificate.pdf" download><strong>Certificate</strong><span>Solved the passphrase? Print your Mission Complete certificate.</span><em>PDF &middot; 1 page</em></a>
-      <a href="/downloads/mission-1-museum-educator-guide.pdf" download><strong>Educator guide</strong><span>Lesson plan, discussion questions, Code Keeper Log, field-trip sheet and answer key.</span><em>PDF &middot; 7 pages</em></a>
+      <a href="{m['cert']}" download><strong>Certificate</strong><span>Solved the passphrase? Print your Mission Complete certificate.</span><em>PDF &middot; 1 page</em></a>
+      <a href="{m['guide']}" download><strong>Educator guide</strong><span>Lesson plan, discussion questions, Code Keeper Log, field-trip sheet and answer key.</span><em>PDF &middot; 7 pages</em></a>
     </div>
   </div>
 </section>
@@ -193,5 +260,6 @@
 <script src="/js/checker.js"></script>
 <script src="/js/player.js"></script>
 <script src="/js/decoder.js"></script>
+<script src="/js/board.js"></script>
 </body>
 </html>
