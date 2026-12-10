@@ -1,0 +1,35 @@
+{
+  "title": "Cipher Division: The 711 Files - File 00: The Stakes",
+  "note": "Every spoken line in File 00, in order. Each line is one audio clip. 'on_camera' lines are the ones the Analyst avatar lip-syncs (AV-01, AV-02).",
+  "voices": {
+    "analyst": "1upbFEufW5k3hHbJpNSl",
+    "tallmadge": "Oci7nhCljxlrS9RfoSdO",
+    "washington": "VAqjR9dWs3wjXHHwj00U"
+  },
+  "model": "eleven_multilingual_v2",
+  "settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.15, "speed": 1.0},
+  "lines": [
+    {"id": "S01-analyst", "scene": 1, "speaker": "analyst",
+     "text": "New York City. September twenty-second, 1776. A schoolteacher is about to be hanged as a spy. He is twenty-one years old."},
+    {"id": "S02-analyst", "scene": 2, "speaker": "analyst",
+     "text": "His name is Nathan Hale. He volunteered to slip behind British lines, and he was caught. Nobody knows what he looked like. No portrait of him exists. And his famous last words? There's no proof he ever said them."},
+    {"id": "S03a-tallmadge", "scene": 3, "speaker": "tallmadge", "real": "Tallmadge to Hale, July 1775",
+     "text": "Was I in your condition, I think the more extensive service would be my choice."},
+    {"id": "S03b-analyst", "scene": 3, "speaker": "analyst",
+     "text": "That letter came from one of Hale's closest friends from Yale. Benjamin Tallmadge helped talk him into the army."},
+    {"id": "S04-analyst", "scene": 4, "speaker": "analyst", "on_camera": "AV-01",
+     "text": "I'm with the Cipher Division. Everything you're about to see really happened. Two years after Hale died, Tallmadge was given a job that could get his friends killed the same way."},
+    {"id": "S05a-analyst", "scene": 5, "speaker": "analyst",
+     "text": "By 1778, the British held New York. George Washington needed eyes inside the city."},
+    {"id": "S05b-washington", "scene": 5, "speaker": "washington", "real": "Washington to Elias Dayton, July 26, 1777",
+     "text": "The necessity of procuring good Intelligence is apparent, and need not be further urged. All that remains for me to add is, that you keep the whole matter as secret as possible."},
+    {"id": "S06-analyst", "scene": 6, "speaker": "analyst",
+     "text": "So Tallmadge went home to Setauket, on Long Island, and recruited people nobody would suspect. A farmer. A tavern keeper. A shopkeeper. A boatman. No uniforms. No training. If they were caught, they would hang, just like Hale."},
+    {"id": "S07-analyst", "scene": 7, "speaker": "analyst",
+     "text": "Now it's July 1780. A French army is crossing the Atlantic to help Washington. The British plan to strike the moment it lands at Newport, Rhode Island. Someone has to get that warning through."},
+    {"id": "S08-analyst", "scene": 8, "speaker": "analyst", "on_camera": "AV-02",
+     "text": "That someone is you. You've been recruited. Your number is seven sixty-four: the next name after the last real agent in the book. Your neighbors can't know. Your family can't know."},
+    {"id": "S09-analyst", "scene": 9, "speaker": "analyst",
+     "text": "If they're caught, they hang. This is how they didn't get caught."}
+  ]
+}

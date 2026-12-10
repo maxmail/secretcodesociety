@@ -209,10 +209,11 @@ def load_env():
             os.environ.setdefault(k.strip(), v)
 
 
-def eleven(text, ep):
-    """ElevenLabs speech + character timing. Cached, so re-runs cost nothing."""
+def eleven(text, ep, voice=None):
+    """ElevenLabs speech + character timing. Cached, so re-runs cost nothing.
+    voice: a scene's own voice ID (multi-voice episodes); it wins over .env and the episode default."""
     key = os.environ["ELEVENLABS_API_KEY"].strip()
-    voice = os.environ.get("ELEVENLABS_VOICE_ID") or ep.get("elevenlabs_voice_id") or "JBFqnCBsd6RMkjVDRZzb"
+    voice = voice or os.environ.get("ELEVENLABS_VOICE_ID") or ep.get("elevenlabs_voice_id") or "JBFqnCBsd6RMkjVDRZzb"
     model = os.environ.get("ELEVENLABS_MODEL") or ep.get("elevenlabs_model") or "eleven_multilingual_v2"
     settings = ep.get("elevenlabs_settings", {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 1.0})
     d = os.path.join(AUDIO, "eleven")
@@ -808,7 +809,7 @@ def main():
         if os.path.exists(own):
             src = own
         elif use_eleven:
-            src, align = eleven(sc["say"], ep)
+            src, align = eleven(sc["say"], ep, voice=ep.get("voices", {}).get(sc.get("speaker", "")))
         else:
             src = tts(sc["say"], ep)
         voice = read_wav(src)
