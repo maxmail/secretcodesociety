@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeper Vault | Code Keeper Society</title>
+<meta name="description" content="Keeper-Only bonus files for Code Keepers with a Starter Kit. Enter the Keeper number from your kit to open the vault.">
+<link rel="canonical" href="https://codekeepersociety.com/vault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Keeper Society">
+<meta property="og:url" content="https://codekeepersociety.com/vault/">
+<meta property="og:title" content="Keeper Vault | Code Keeper Society">
+<meta property="og:description" content="Keeper-Only bonus files for Code Keepers with a Starter Kit. Enter the Keeper number from your kit to open the vault.">
+<meta property="og:image" content="https://codekeepersociety.com/img/og/kit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0d">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/cks.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="hero" style="--bg:url(/img/caseboard.jpg)">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="/"><b>Code <span>Keeper Society</span></b><small>WE KEEP WHAT'S WORTH REMEMBERING</small></a>
+      <nav aria-label="Main">
+        <a href="/kit/">Starter Kit</a>
+        <a href="/vault/" aria-current="page">Keeper Vault</a>
+        <a href="/711/">The 711 Files</a>
+        <a href="/711/#archive">Archive</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <p class="crumb"><a href="/">Home</a> / Keeper Vault</p>
+      <p class="eyebrow">Keeper-Only files &middot; Starter Kit</p>
+      <h1>The Keeper <em>Vault</em></h1>
+      <p class="lede">Some files are only for Code Keepers with a real decoder. Your Keeper number is on the back of your decoder and on the card in your sealed dossier.</p>
+    </div>
+  </div>
+</header>
+<main>
+<section class="paper" id="unlock" aria-labelledby="unlock-h">
+  <div class="wrap">
+    <h2 id="unlock-h">Open the vault</h2>
+    <div class="check vault-form">
+      <h4>Keeper number</h4>
+      <form id="vault-form">
+        <div class="answer">
+          <label class="sr" for="keeper">Keeper number</label>
+          <input id="keeper" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="OWL-1234">
+          <button type="submit">Open</button>
+        </div>
+      </form>
+      <div class="status" id="vault-status" role="status"></div>
+      <p class="muted" style="font-size:.92rem;margin-bottom:0">Keeper numbers come with the Code Keeper Starter Kit. Once the vault opens, this device remembers it. No account needed.</p>
+    </div>
+    <p style="margin-top:2rem">No kit yet? <a href="/kit/">See what's in the Starter Kit</a>.</p>
+  </div>
+</section>
+
+<section id="vault-open" aria-labelledby="files-h" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Unlocked</p>
+    <h2 id="files-h">Keeper-Only files</h2>
+    <p class="muted">Watch, decode, then check your word below. New files appear here as they're released.</p>
+    <div class="progress" data-progress="4" aria-live="polite"><div class="progress-bar"><span></span></div><p class="progress-text">0 of 4 clues decoded</p></div>
+    <div id="vault-files"></div>
+  </div>
+</section>
+
+<section class="paper" id="vault-check" aria-labelledby="check-h" hidden>
+  <div class="wrap">
+    <h2 id="check-h">Check your word, Code Keeper</h2>
+    <div class="check">
+      <form data-check="" data-ok="Correct! Nice decoding, Code Keeper." data-no="Not quite. Check your key number and the code, then count again.">
+        <label for="ep">File</label>
+        <select id="ep"></select>
+        <div class="answer">
+          <label class="sr" for="clue">Your decoded word</label>
+          <input id="clue" autocomplete="off" maxlength="16" placeholder="Decoded word">
+          <button type="submit">Check</button>
+        </div>
+      </form>
+      <div class="status" role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr">2026</span> Code Keeper Society, a Choice Pursuits Technologies project &middot; Free lessons for grades 2&ndash;5 at <a href="https://secretcodesociety.com/">Secret Code Society</a></div>
+    <div><a href="mailto:info@secretcodesociety.com">info@secretcodesociety.com</a> &middot; No accounts, no sign-ups, no tracking cookies.</div>
+  </div>
+</footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script src="/js/cks.js"></script>
+<script src="/js/vault.js"></script>
+</body>
+</html>

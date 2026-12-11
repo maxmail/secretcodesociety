@@ -45,3 +45,6 @@ Without a key, the builder uses a free offline placeholder voice instead (`pip i
 The guest ledger and The Eraser are fictional story elements. The museum facts (99 guns in the Mason Hotel lobby in 1929; Davis's first gun at age seven) come from museum and published sources.
 
 Fonts: Anton, Archivo Black, Anonymous Pro, and Montserrat, all under the SIL Open Font License (licenses are in `fonts/`).
+
+## codekeepersociety.com
+The Code Keeper Society site lives in `site-cks/` and deploys as its own Vercel project (root directory `site-cks`). The pages are generated: edit `tools/build_cks_pages.py`, then run `python3 tools/build_cks_pages.py` from the repo root. The Keeper Vault there reads `site-cks/vault/vault.json`; when the starter-kit branch merges, point `tools/make_vault.py` at that file.
